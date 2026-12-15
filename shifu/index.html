@@ -1,53 +1,116 @@
 <!DOCTYPE html>
 <html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>师父开示 · 一分钟</title>
-<meta name="claude:search" content="A vertical swipe feed of one-minute Buddhist teaching clips, like a short-video app. Swipe up and down to move between clips; each plays full screen with a thin progress bar. Deep green with gold accents.">
-<meta name="theme-color" content="#0f2a22">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<title>师父法语短视频</title>
+<meta name="claude:search" content="像短视频应用一样上下滑动观看的讲经短视频演示页。全屏竖屏，每屏一段楞严经讲解短片，上下滑切换，轻触暂停或继续，底部金色细进度条，播完自动滑到下一段。打开时中间有圆形播放按钮。最新的片段排在最前并标「新」，看过的标「已看」；右侧有全文（可复制）和倍速按钮，顶部可切换中文、英文和按标签筛选。鼠尾草绿底、米色文字、金色细线的封面。">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:dark;--g1:#557158;--g3:#233528;--cream:#f5edd6;--gold:#cfa84f;--dim:rgba(245,237,214,.7)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#0f2a22;color:#f3ead3;font:16px/1.5 "PingFang SC","Noto Sans SC",sans-serif;overflow:hidden}
-#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
-.clip{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;background:#0f2a22}
-video{width:100%;height:100%;object-fit:contain;background:#0f2a22}
-.bar{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);height:3px;background:rgba(243,234,211,.15)}
-.bar i{display:block;height:100%;width:0;background:#c9a24a}
-.cap{position:absolute;left:16px;right:72px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:14px;color:#f3ead3;text-shadow:0 1px 3px #000}
-.cap b{display:block;font-size:15px;color:#e6c878}
-.side{position:absolute;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
-.side button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,162,74,.6);background:rgba(15,42,34,.6);color:#e6c878;font-size:13px}
-#start{position:fixed;inset:auto 0 calc(80px + env(safe-area-inset-bottom)) 0;margin:auto;width:max-content;padding:10px 20px;border-radius:22px;border:1px solid #c9a24a;background:rgba(15,42,34,.85);color:#f3ead3;font-size:15px;z-index:5}
-#hint{position:fixed;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:13px;color:rgba(243,234,211,.7);z-index:4}
+html,body{margin:0;height:100%;background:var(--g3);color:var(--cream);overflow:hidden;font-family:"Noto Serif SC","Songti SC",serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+#feed::-webkit-scrollbar{display:none}
+.clip{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:linear-gradient(180deg,var(--g1),var(--g3))}
+.clip[hidden]{display:none}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.bar{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);height:3px;background:rgba(245,237,214,.15)}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.pause{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:2px solid var(--gold);background:rgba(35,53,40,.6);display:none;place-items:center;pointer-events:none;box-shadow:0 0 24px rgba(207,168,79,.35)}
+.clip.paused .pause{display:grid}
+.pause svg{width:30px;height:30px;fill:var(--cream);margin-left:5px}
+.badge{position:absolute;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:12px;padding:3px 9px;border-radius:12px;background:rgba(35,53,40,.6);color:var(--dim)}
+.badge.new{background:var(--gold);color:#233528;font-weight:700}
+.empty{height:100%;display:grid;place-items:center;text-align:center;padding:30px;font-size:18px;line-height:1.8;color:var(--dim)}
+#filter .lang{border-color:var(--cream)}
+#filter .sep{flex:none;width:1px;background:rgba(245,237,214,.3);margin:4px 2px}
+.rail{position:absolute;right:10px;top:calc(64px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:10px;z-index:2}
+.rail button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(207,168,79,.7);background:rgba(35,53,40,.6);font-size:14px;font-weight:500;line-height:1.1}
+.tags{position:absolute;left:12px;right:74px;top:calc(64px + env(safe-area-inset-top));display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+.tags button,#filter button{border:1px solid rgba(207,168,79,.55);background:rgba(35,53,40,.55);border-radius:20px;padding:5px 11px;font-size:13px;min-height:32px}
+#filter{position:fixed;left:0;right:0;top:0;z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:calc(12px + env(safe-area-inset-top)) 12px 10px;background:linear-gradient(180deg,rgba(35,53,40,.85),transparent)}
+#filter::-webkit-scrollbar{display:none}
+#filter button{flex:none}
+#filter button.on{background:var(--gold);color:#233528;border-color:var(--gold)}
+.hint{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:rgba(245,237,214,.6);animation:up 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes up{50%{transform:translateY(-6px);opacity:.3}}
+#sheet{position:fixed;inset:0;z-index:6;display:none;flex-direction:column;justify-content:flex-end;background:rgba(10,20,14,.5)}
+#sheet.open{display:flex}
+#sheet .box{max-height:78%;display:flex;flex-direction:column;background:#2d4433;border-top:1px solid var(--gold);border-radius:18px 18px 0 0;padding:18px 20px calc(16px + env(safe-area-inset-bottom))}
+#sheet h2{margin:0;font-size:22px;letter-spacing:.08em}
+#sheet .src{margin:4px 0 12px;font-size:13px;color:var(--dim)}
+#sheet .txt{overflow-y:auto;font-size:18px;line-height:1.9;letter-spacing:.03em;user-select:text;-webkit-user-select:text;white-space:pre-wrap}
+#sheet .act{display:flex;gap:10px;margin-top:14px}
+#sheet .act button{flex:1;min-height:46px;border-radius:24px;border:1px solid var(--gold);background:transparent;font-size:16px}
+#sheet .act .copy{background:var(--gold);color:#233528;font-weight:700}
+#cover{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;
+ background:radial-gradient(80% 50% at 50% 30%,rgba(255,240,200,.16),transparent 70%),linear-gradient(180deg,#7d9677,#34473a);cursor:pointer;transition:opacity .5s}
+#cover.gone{opacity:0;pointer-events:none}
+#cover svg.l{width:70px;filter:drop-shadow(0 0 12px rgba(240,210,130,.5))}
+#cover h1{margin:0;font-size:clamp(30px,9vw,42px);letter-spacing:.2em;font-weight:700;line-height:1.1}
+#cover .rule{width:120px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#cover p{margin:0;font-size:15px;letter-spacing:.1em;color:var(--dim)}
+#cover .play{margin-top:26px;width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;background:rgba(35,53,40,.35);box-shadow:0 0 28px rgba(207,168,79,.45);animation:glow 2.4s ease-in-out infinite}
+#cover .play svg{width:34px;height:34px;fill:var(--cream);margin-left:6px}
+#cover small{font-size:14px;letter-spacing:.15em;color:var(--dim)}
+@keyframes glow{50%{box-shadow:0 0 40px rgba(207,168,79,.75)}}
+@media(prefers-reduced-motion:reduce){.hint,#cover .play{animation:none}}
 </style></head><body>
-<div id="hint">上下滑动 · 点画面暂停</div>
+<div id="cover">
+ <svg class="l" viewBox="0 0 64 44"><g fill="none" stroke="#cfa84f" stroke-width="1.6"><path d="M32 4c-7 9-7 22 0 34 7-12 7-25 0-34z"/><path d="M32 38C22 34 14 24 13 13c9 2 16 10 19 25zM32 38c10-4 18-14 19-25-9 2-16 10-19 25z"/><path d="M32 38C20 39 8 34 2 26c10-2 22 2 30 12zM32 38c12 1 24-4 30-12-10-2-22 2-30 12z"/></g></svg>
+ <h1>师父法语</h1>
+ <div class="rule"></div>
+ <p>楞严经 · 一分钟短视频</p>
+ <div class="play"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></div>
+ <small>点击播放</small>
+</div>
+<div id="filter"></div>
 <div id="feed"></div>
-<button id="start">轻点开启声音</button>
+<div id="sheet"><div class="box"><h2 id="sh-t"></h2><p class="src" id="sh-s"></p><div class="txt" id="sh-x"></div><div class="act"><button class="copy" id="sh-c">复制全文</button><button id="sh-close">关闭</button></div></div></div>
 <script>
 {
-const clips=[
- {src:"v06.mp4",t:"钦奉慈严",d:"楞严经 · 1分15秒"},
- {src:"v33.mp4",t:"初学者先把因果过关",d:"楞严经 · 1分钟"}
-];
-const feed=document.getElementById('feed');
-clips.forEach(c=>{
- const s=document.createElement('section');s.className='clip';
- const v=document.createElement('video');fetch(c.src).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);if(s.dataset.on)v.play().catch(()=>{})});v.playsInline=true;v.setAttribute('playsinline','');v.muted=true;v.preload='metadata';
- const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');bar.appendChild(i);
- const cap=document.createElement('div');cap.className='cap';const b=document.createElement('b');b.textContent=c.t;cap.appendChild(b);cap.appendChild(document.createTextNode(c.d));
- const side=document.createElement('div');side.className='side';const rp=document.createElement('button');rp.textContent='重播';side.appendChild(rp);
- v.addEventListener('timeupdate',()=>{i.style.width=(v.currentTime/(v.duration||1)*100)+'%'});
- v.addEventListener('click',()=>{v.paused?v.play():v.pause()});
- rp.addEventListener('click',()=>{v.currentTime=0;v.play()});
- s.append(v,bar,cap,side);feed.appendChild(s);
-});
-const vids=[...document.querySelectorAll('video')];
-let soundOn=false;
-const io=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;const s=v.parentNode;if(e.isIntersecting&&e.intersectionRatio>.6){s.dataset.on=1;v.muted=!soundOn;v.play().catch(()=>{})}else{delete s.dataset.on;v.pause()}})},{threshold:[0,.6,1]});
-vids.forEach(v=>io.observe(v));
-const st=document.getElementById('start');
-st.addEventListener('click',()=>{soundOn=true;vids.forEach(v=>v.muted=false);const cur=vids.find(v=>!v.paused)||vids[0];cur.play().catch(()=>{});st.remove()});
-vids.forEach((v,k)=>v.addEventListener('ended',()=>{const n=feed.children[k+1];if(n)n.scrollIntoView({behavior:'smooth'})}));
+// 每天新加的片段：往这个列表里加一行，写上日期(date)和语言(lang: zh 中文 / en 英文)
+const clips=[{"src": "v06.mp4", "poster": "p06.jpg", "title": "钦奉慈严", "src_note": "楞严经卷一 · 2007年11月12日", "tags": ["楞严经", "尊师重道"], "text": "那这一种规范的弟子相，叫“钦奉慈严”。那什么叫慈啊？过去讲究是慈母严父，也就是说呢如同母亲一样的慈，如同父亲一样的严厉。记住啊，这是弟子对师父的一种心态：又要感受到如同母亲那种慈爱，又要感受到如同父亲那样的严厉，就像我们后面会学到“畏爱兼抱”。当时在场大众都有这种感受，大家又怕佛，又喜欢佛，这叫畏爱兼抱，那这是一个标准的弟子相。那这十方菩萨呢他们来了，这种钦奉，他们这个弟子相都做到了，叫“钦奉”；那么呢他们的心态就是看佛像慈父一样，像慈母一样，像严厉的父亲一样。那么他做得这么好外在的、内在的都达到标准了。", "lang": "zh", "date": "2026-12-15", "id": "lyj06", "order": 0}, {"src": "v33.mp4", "poster": "p33.jpg", "title": "初学者先把因果过关", "src_note": "楞严经卷一 · 2007年11月12日", "tags": ["楞严经", "因果", "初学入门"], "text": "如果说初学者实修的话，首先应该把因果过关。如果因果绝对过关了，绝对的过关了以后呢，他就自然而然地进入戒律状态，自然而然进入发愿状态。那么由于他进入了戒律状态和发愿的状态呢，他所有的善根都依此而建立了。那么有这些善根以后，他将来在成熟的时候、结果的时候，你不修都得得。为什么？因为你造了这个业啊，你必然要受这种业报的，你比如说你造了一心不乱的业，你就要接受一心不乱的果报，到那个时候，想让你乱也不起来。所以说呢，真正会修的人啊，一切都自然成熟。", "lang": "zh", "date": "2026-12-15", "id": "lyj33", "order": 1}];
+const speeds=[1,1.5,2];let sp=0,started=false,lang='zh',filt='全部',secs=[];
+const $=id=>document.getElementById(id);
+const feed=$('feed'),cover=$('cover'),sheet=$('sheet');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seen={};try{seen=JSON.parse(localStorage.getItem('sf_seen')||'{}')}catch(_){}
+const markSeen=id=>{if(seen[id])return;seen[id]=1;try{localStorage.setItem('sf_seen',JSON.stringify(seen))}catch(_){}};
+const newest=clips.reduce((m,c)=>c.date>m?c.date:m,'');
+const dayDiff=(a,b)=>(new Date(a+'T00:00')-new Date(b+'T00:00'))/864e5;
+const md=d=>(+d.slice(5,7))+'月'+(+d.slice(8,10))+'日';
+function list(){return clips.filter(c=>c.lang===lang&&(filt==='全部'||c.tags.includes(filt))).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:a.order-b.order)}
+function drawFilter(){const tags=['全部',...new Set(clips.filter(c=>c.lang===lang).flatMap(c=>c.tags))];
+ $('filter').innerHTML=`<button class="lang${lang==='zh'?' on':''}" data-l="zh">中文</button><button class="lang${lang==='en'?' on':''}" data-l="en">English</button><span class="sep"></span>`+tags.map(t=>`<button class="${t===filt?'on':''}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}
+function badge(c){if(seen[c.id])return `<div class="badge">已看 · ${md(c.date)}</div>`;if(dayDiff(newest,c.date)<=2)return `<div class="badge new">新 · ${md(c.date)}</div>`;return `<div class="badge">${md(c.date)}</div>`}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6)play(e.target)},{root:feed,threshold:[.6]});
+function play(sec){secs.forEach(s=>{const v=s.querySelector('video');if(s===sec){v.playbackRate=speeds[sp];if(started&&!sheet.classList.contains('open')){v.play().then(()=>s.classList.remove('paused')).catch(()=>s.classList.add('paused'))}else s.classList.add('paused')}else{v.pause();v.currentTime=0}})}
+function render(){io.disconnect();const L=list();drawFilter();
+ if(!L.length){feed.innerHTML=`<section class="clip"><div class="empty">${lang==='en'?'English clips are coming soon.<br>英文版准备中，做好后在这里一样上下刷。':'这个标签还没有片段'}</div></section>`;secs=[];return}
+ feed.innerHTML=L.map((c,k)=>`<section class="clip paused" data-id="${c.id}"><video src="${c.src}" poster="${c.poster}" playsinline webkit-playsinline preload="${k?'metadata':'auto'}"></video><div class="tags">${c.tags.map(t=>`<button data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div><div class="rail"><button class="full">全文</button><button class="spd">${speeds[sp]}×</button></div><div class="pause"><svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg></div>${badge(c)}${k==0?'<div class="hint">上滑看下一段</div>':''}<div class="bar"><i></i></div></section>`).join('');
+ secs=[...feed.querySelectorAll('.clip')];
+ secs.forEach(s=>{const c=clips.find(x=>x.id===s.dataset.id),v=s.querySelector('video'),bar=s.querySelector('.bar i');
+  v.addEventListener('timeupdate',()=>{bar.style.width=(v.duration?v.currentTime/v.duration*100:0)+'%';const h=s.querySelector('.hint');if(h&&v.currentTime>3)h.remove();if(v.duration&&v.currentTime/v.duration>.8)markSeen(c.id)});
+  v.addEventListener('ended',()=>{markSeen(c.id);const k=secs.indexOf(s),n=secs[(k+1)%secs.length];if(n===s){v.currentTime=0;v.play().catch(()=>{})}else n.scrollIntoView({behavior:'smooth'})});
+  v.addEventListener('pause',()=>s.classList.add('paused'));v.addEventListener('play',()=>s.classList.remove('paused'));
+  s.addEventListener('click',e=>{const b=e.target.closest('button');
+   if(b){e.stopPropagation();
+    if(b.classList.contains('full')){openSheet(c);return}
+    if(b.classList.contains('spd')){sp=(sp+1)%speeds.length;secs.forEach(x=>{x.querySelector('.spd').textContent=speeds[sp]+'×';x.querySelector('video').playbackRate=speeds[sp]});return}
+    if(b.dataset.t){filt=b.dataset.t;render();return}}
+   if(v.paused){started=true;v.play().catch(()=>{})}else v.pause()});
+  io.observe(s)});
+ // 从最新、还没看过的那一段开始；往下滑是更早的
+ const first=secs.find(s=>!seen[s.dataset.id])||secs[0];feed.scrollTop=first.offsetTop}
+$('filter').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.l){lang=b.dataset.l;filt='全部'}else filt=b.dataset.t;render()});
+function openSheet(c){$('sh-t').textContent=c.title;$('sh-s').textContent=c.src_note;$('sh-x').textContent=c.text;$('sh-c').textContent='复制全文';sheet.classList.add('open');sheet.cid=c;secs.forEach(s=>s.querySelector('video').pause())}
+$('sh-close').addEventListener('click',()=>sheet.classList.remove('open'));
+sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('open')});
+$('sh-c').addEventListener('click',()=>{const c=sheet.cid;const t=c.title+'\n'+c.text+'\n——'+c.src_note;const ok=()=>{$('sh-c').textContent='已复制'};
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok).catch(()=>{const r=document.createRange();r.selectNodeContents($('sh-x'));const g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():$('sh-c').textContent='已选中，长按复制'}catch(_){$('sh-c').textContent='已选中，长按复制'}})});
+render();
+cover.addEventListener('click',()=>{started=true;cover.classList.add('gone');const s=secs.find(x=>x.getBoundingClientRect().top>=-5&&x.getBoundingClientRect().top<innerHeight/2)||secs[0];if(s)play(s)});
 }
-</script></body></html>
+</script>
+</body></html>
