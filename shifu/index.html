@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>师父开示 · 一分钟</title>
+<meta name="claude:search" content="A vertical swipe feed of one-minute Buddhist teaching clips, like a short-video app. Swipe up and down to move between clips; each plays full screen with a thin progress bar. Deep green with gold accents.">
+<meta name="theme-color" content="#0f2a22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0f2a22;color:#f3ead3;font:16px/1.5 "PingFang SC","Noto Sans SC",sans-serif;overflow:hidden}
+#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.clip{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;background:#0f2a22}
+video{width:100%;height:100%;object-fit:contain;background:#0f2a22}
+.bar{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);height:3px;background:rgba(243,234,211,.15)}
+.bar i{display:block;height:100%;width:0;background:#c9a24a}
+.cap{position:absolute;left:16px;right:72px;bottom:calc(18px + env(safe-area-inset-bottom));font-size:14px;color:#f3ead3;text-shadow:0 1px 3px #000}
+.cap b{display:block;font-size:15px;color:#e6c878}
+.side{position:absolute;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.side button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,162,74,.6);background:rgba(15,42,34,.6);color:#e6c878;font-size:13px}
+#start{position:fixed;inset:auto 0 calc(80px + env(safe-area-inset-bottom)) 0;margin:auto;width:max-content;padding:10px 20px;border-radius:22px;border:1px solid #c9a24a;background:rgba(15,42,34,.85);color:#f3ead3;font-size:15px;z-index:5}
+#hint{position:fixed;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:13px;color:rgba(243,234,211,.7);z-index:4}
+</style></head><body>
+<div id="hint">上下滑动 · 点画面暂停</div>
+<div id="feed"></div>
+<button id="start">轻点开启声音</button>
+<script>
+{
+const clips=[
+ {src:"v06.mp4",t:"钦奉慈严",d:"楞严经 · 1分15秒"},
+ {src:"v33.mp4",t:"初学者先把因果过关",d:"楞严经 · 1分钟"}
+];
+const feed=document.getElementById('feed');
+clips.forEach(c=>{
+ const s=document.createElement('section');s.className='clip';
+ const v=document.createElement('video');fetch(c.src).then(r=>r.blob()).then(b=>{v.src=URL.createObjectURL(b);if(s.dataset.on)v.play().catch(()=>{})});v.playsInline=true;v.setAttribute('playsinline','');v.muted=true;v.preload='metadata';
+ const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');bar.appendChild(i);
+ const cap=document.createElement('div');cap.className='cap';const b=document.createElement('b');b.textContent=c.t;cap.appendChild(b);cap.appendChild(document.createTextNode(c.d));
+ const side=document.createElement('div');side.className='side';const rp=document.createElement('button');rp.textContent='重播';side.appendChild(rp);
+ v.addEventListener('timeupdate',()=>{i.style.width=(v.currentTime/(v.duration||1)*100)+'%'});
+ v.addEventListener('click',()=>{v.paused?v.play():v.pause()});
+ rp.addEventListener('click',()=>{v.currentTime=0;v.play()});
+ s.append(v,bar,cap,side);feed.appendChild(s);
+});
+const vids=[...document.querySelectorAll('video')];
+let soundOn=false;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;const s=v.parentNode;if(e.isIntersecting&&e.intersectionRatio>.6){s.dataset.on=1;v.muted=!soundOn;v.play().catch(()=>{})}else{delete s.dataset.on;v.pause()}})},{threshold:[0,.6,1]});
+vids.forEach(v=>io.observe(v));
+const st=document.getElementById('start');
+st.addEventListener('click',()=>{soundOn=true;vids.forEach(v=>v.muted=false);const cur=vids.find(v=>!v.paused)||vids[0];cur.play().catch(()=>{});st.remove()});
+vids.forEach((v,k)=>v.addEventListener('ended',()=>{const n=feed.children[k+1];if(n)n.scrollIntoView({behavior:'smooth'})}));
+}
+</script></body></html>
