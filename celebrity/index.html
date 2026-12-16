@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>名人演讲 · 一分钟短视频</title>
+<style>
+  :root{--sage:#4E6E5D;--deep:#3F5C4D;--cream:#F3EEDC;--gold:#D4A24C}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{background:linear-gradient(180deg,var(--sage),var(--deep));color:var(--cream);
+       font-family:"Noto Serif SC","Songti SC",serif;overflow:hidden}
+  #topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:8px;
+          padding:calc(12px + env(safe-area-inset-top)) 16px 10px;pointer-events:none}
+  #toggle{display:flex;background:rgba(63,92,77,.82);border:1px solid rgba(212,162,76,.55);
+          border-radius:999px;padding:4px;pointer-events:auto;backdrop-filter:blur(6px)}
+  #toggle button{border:0;background:transparent;color:var(--cream);font:inherit;font-size:15px;
+          letter-spacing:.12em;padding:8px 20px;border-radius:999px;cursor:pointer;opacity:.75}
+  #toggle button.on{background:var(--gold);color:#2c2413;opacity:1;font-weight:700}
+  #feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+  #feed::-webkit-scrollbar{display:none}
+  .card{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;
+        display:flex;align-items:center;justify-content:center}
+  .stage{width:100%;max-width:1280px;margin:0 auto}
+  .card video{width:100%;display:block;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .meta{position:absolute;left:18px;top:calc(138px + env(safe-area-inset-top));z-index:5;pointer-events:none;
+        text-shadow:0 1px 6px rgba(0,0,0,.45)}
+  .meta .no{font-size:12px;letter-spacing:.3em;color:var(--gold)}
+  .meta h2{font-size:19px;font-weight:600;letter-spacing:.04em;margin-top:4px;
+           font-family:Palatino,"EB Garamond",Georgia,serif}
+  .meta p{font-size:13px;opacity:.85;margin-top:3px;letter-spacing:.06em}
+  .hint{position:absolute;left:50%;transform:translateX(-50%);
+        bottom:calc(20px + env(safe-area-inset-bottom));font-size:12px;letter-spacing:.35em;
+        opacity:.65;pointer-events:none;white-space:nowrap}
+  #startOverlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;cursor:pointer;background:radial-gradient(ellipse at 50% 38%,#557a67,var(--deep) 70%)}
+  #startOverlay.hide{display:none}
+  #startOverlay .play{width:92px;height:92px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--gold);background:rgba(63,92,77,.6);padding-left:6px}
+  #startOverlay h1{font-size:34px;letter-spacing:.22em;font-weight:700}
+  #startOverlay .sub{font-size:14px;letter-spacing:.2em;opacity:.88}
+  #startOverlay .tap{font-size:15px;letter-spacing:.4em;color:var(--gold)}
+  #swipeHint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(36px + env(safe-area-inset-bottom));z-index:20;font-size:13px;letter-spacing:.3em;opacity:.85;pointer-events:none;white-space:nowrap;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+  #progressBar{position:fixed;left:0;right:0;bottom:0;height:calc(28px + env(safe-area-inset-bottom));z-index:40;cursor:pointer;touch-action:none}
+  #progressTrack{position:absolute;left:0;right:0;bottom:env(safe-area-inset-bottom);height:3px;background:rgba(243,238,220,.28);transition:height .15s}
+  #progress{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold)}
+  #progressKnob{position:absolute;top:50%;left:0;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--cream);transform:translate(-50%,-50%);box-shadow:0 1px 5px rgba(0,0,0,.45);transition:width .15s,height .15s}
+  #progressBar:hover #progressTrack,#progressBar.dragging #progressTrack{height:5px}
+  #progressBar:hover #progressKnob,#progressBar.dragging #progressKnob{width:17px;height:17px}
+  .pauseIcon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(20,32,26,.55);border:1px solid rgba(212,162,76,.8);color:var(--cream);display:none;align-items:center;justify-content:center;font-size:28px;padding-left:5px;pointer-events:none;z-index:6}
+  .card.paused .pauseIcon{display:flex}
+  #actions{position:fixed;right:16px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:20;
+           display:flex;flex-direction:column;gap:12px}
+  #actions button{width:58px;height:58px;border-radius:50%;border:1px solid rgba(212,162,76,.7);
+           background:rgba(63,92,77,.85);color:var(--cream);font:inherit;font-size:14px;
+           letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(6px)}
+  #actions button:active{background:var(--gold);color:#2c2413}
+  #panel{position:fixed;inset:0;z-index:30;display:none}
+  #panel.open{display:block}
+  #panel .mask{position:absolute;inset:0;background:rgba(20,32,26,.55)}
+  #sheet{position:absolute;left:0;right:0;bottom:0;max-height:82dvh;display:flex;flex-direction:column;
+         background:linear-gradient(180deg,#557a67,var(--deep));border:1px solid var(--gold);border-bottom:0;
+         border-radius:18px 18px 0 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom))}
+  #sheet .head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+         border-bottom:1px solid rgba(212,162,76,.45);padding-bottom:12px}
+  #sheet h3{font-size:18px;font-weight:600;font-family:Palatino,"EB Garamond",Georgia,serif}
+  #sheet .who{font-size:13px;opacity:.8;margin-top:3px}
+  #sheet .btns{display:flex;gap:12px;padding-top:14px;border-top:1px solid rgba(212,162,76,.45)}
+  #sheet .btns button{flex:1;border:1px solid var(--gold);background:transparent;color:var(--cream);
+         font:inherit;font-size:16px;padding:13px 0;border-radius:999px;cursor:pointer;letter-spacing:.18em}
+  #copyBtn{background:var(--gold);color:#2c2413;font-weight:700}
+  #copyBtn.done{opacity:.85}
+  #text{overflow-y:auto;padding-top:14px;line-height:1.65}
+  #text .en{font-family:Palatino,"EB Garamond",Georgia,serif;font-size:17px}
+  #text .zh{font-size:15px;opacity:.82;margin:2px 0 14px}
+</style>
+</head>
+<body>
+<div id="startOverlay"><div class="play">▶</div><h1>名人演讲</h1><div class="sub">楞严经 · 名人演讲 · 一分钟短视频</div><div class="tap">点击播放</div></div>
+<div id="topbar"><div style="text-align:center;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.4)"><div style="font-size:20px;font-weight:700;letter-spacing:.18em">名人演讲</div><div style="font-size:12px;letter-spacing:.22em;opacity:.85;margin-top:2px">楞严经 · 名人演讲 · 一分钟短视频</div></div><div id="toggle">
+  <button id="btnEn" class="on">纯英文</button><button id="btnBi">中英对照</button>
+</div></div>
+<div id="feed"></div>
+<div id="actions">
+  <button id="textBtn">全文</button>
+  <button id="speedBtn">1×</button>
+</div>
+<div id="swipeHint">↑ 上滑看下一段</div>
+<div id="progressBar" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressTrack"><div id="progress"></div><div id="progressKnob"></div></div></div>
+<div id="panel">
+  <div class="mask" id="mask"></div>
+  <div id="sheet">
+    <div class="head">
+      <div><h3 id="pTitle"></h3><div class="who" id="pWho"></div></div>
+    </div>
+    <div id="text"></div>
+    <div class="btns"><button id="copyBtn">复制全文</button><button id="closeBtn">关闭</button></div>
+  </div>
+</div>
+<script>
+const DATA = [{"id": "01-jensen-korea-resilience", "title": "Nobody Suffers Better Than I Can", "person": "Jensen Huang（黄仁勋）", "en_file": "01-jensen-korea-resilience-HD.mp4", "bi_file": "01-jensen-korea-resilience-HD-中英.mp4", "pairs": [["There's a little bit of Korean in me.", "我身上有一点韩国人的劲儿。"], ["Resilience, stubbornness, determination, the ability to suffer.", "韧性、倔强、决心，还有吃苦的能力。"], ["Nobody suffers better than I can.", "没人比我更能吃苦。"], ["Only Koreans can suffer better than I can.", "只有韩国人比我更能吃苦。"], ["Suffering. Suffering. In order to do something incredible, you have to suffer.", "吃苦。就是吃苦。想做成一件了不起的事，你就得吃苦。"], ["It's not a walk in the park. If it's a walk in the park, anybody could do it.", "这不是散步。要是散步那么容易，谁都能做。"], ["And in the beginning, the suffering is because I didn't know what I was doing.", "一开始吃苦，是因为我根本不知道自己在做什么。"], ["As the company endeavors, there are setbacks, or people didn't believe in your future", "公司往前走的时候，有挫折，也有人不相信你的未来，"], ["or they didn't believe in you.", "或者不相信你这个人。"], ["Maybe the market didn't believe in you, maybe the customers didn't believe in you.", "也许市场不相信你，也许客户不相信你。"], ["It takes resilience to continue to believe in yourself.", "你得有韧性，继续相信自己。"]]}, {"id": "02-jensen-pain", "title": "Greatness Comes from Character", "person": "Jensen Huang（黄仁勋）", "en_file": "02-jensen-pain-HD.mp4", "bi_file": "02-jensen-pain-HD-中英.mp4", "pairs": [["People with very high expectations have very low resilience.", "期望很高的人，承受挫折的能力往往很低。"], ["I have very low expectations.", "我的期望很低。"], ["And unfortunately, resilience matters in success.", "可惜的是，成功离不开承受挫折的能力。"], ["I don't know how to teach it to you except for I hope suffering happens to you.", "我不知道怎么教你们，只能盼着你们经历苦难。"], ["And greatness is not intelligence, as you know.", "你们知道，伟大不是靠聪明。"], ["Greatness comes from character.", "伟大来自品格。"], ["Character isn't formed out of smart people.", "品格不是聪明人养成的，"], ["It's formed out of people who suffered.", "而是受过苦的人炼成的。"], ["I wish upon you, you know, ample doses of pain and suffering.", "我祝愿你们，经历足够多的痛苦和磨难。"]]}, {"id": "03-musk-liked", "title": "No Need to Be Liked", "person": "Elon Musk（马斯克）", "en_file": "03-musk-liked-HD.mp4", "bi_file": "03-musk-liked-HD-中英.mp4", "pairs": [["I have no problem being hated, by the way.", "顺便说一句，我完全不介意被人讨厌。"], ["I think it's a real weakness to want to be liked.", "我觉得，想被人喜欢，是一个真正的弱点。"], ["A real weakness.", "真正的弱点。"], ["I do not have that.", "我没有这个弱点。"]]}, {"id": "04-musk-contributor", "title": "Be a Net Contributor", "person": "Elon Musk（马斯克）", "en_file": "04-musk-contributor-HD.mp4", "bi_file": "04-musk-contributor-HD-中英.mp4", "pairs": [["I'm a big fan of anyone who wants to build.", "我很欣赏所有想要创造的人。"], ["So I think anyone who wants to make more than they take has my respect.", "任何想要付出多于索取的人，都值得我尊敬。"], ["So that's the main thing is to aim to make more than you take,", "这是你最该追求的：付出多于索取。"], ["be a net contributor to society.", "做一个对社会有净贡献的人。"], ["And it's kind of like the pursuit of happiness.", "这有点像追求幸福。"], ["If you want to create something valuable financially, you don't pursue that.", "如果你想创造财富，不要直接去追钱。"], ["It's best to actually pursue providing useful products and services.", "最好是去提供有用的产品和服务。"], ["If you do that, then money will come as a natural consequence of that,", "这样做，钱自然就会来，"], ["as opposed to pursuing money directly.", "而不是直接去追钱。"]]}, {"id": "05-musk-first-principles", "title": "Reason from First Principles", "person": "Elon Musk（马斯克）", "en_file": "05-musk-first-principles-HD.mp4", "bi_file": "05-musk-first-principles-HD-中英.mp4", "pairs": [["And then I think it's also important to reason from first principles rather than by analogy.", "我认为，用第一性原理思考很重要，而不是靠类比。"], ["So the normal way that we conduct our lives is we reason by analogy.", "我们平常过日子，都是靠类比来想事情。"], ["We're doing this because it's like something else that was done, or it's like what other people are doing.", "我们这样做，是因为以前有人这样做过，或者别人都在这样做。"], ["Me too, type ideas.", "跟风的想法。"], ["Yeah, slight iterations on a theme.", "对，在老题目上稍微改一改。"], ["And it's kind of mentally easier to reason by analogy rather than from first principles.", "靠类比思考，脑子会轻松一些。"], ["But first principles is kind of a physics way of looking at the world.", "但第一性原理，是一种用物理学看世界的方式。"], ["And what that really means is you kind of boil things down to the most fundamental truths", "意思就是，把事情拆到最根本的真相，"], ["and say okay, what are we sure is true, or as sure as possible is true.", "然后问：哪些是我们确定为真的，或者尽量确定为真的。"], ["And then reason up from there.", "再从那里一步步往上推。"], ["That takes a lot more mental energy.", "这要花多得多的脑力。"]]}, {"id": "06-obama-destiny", "title": "Write Your Own Destiny", "person": "Barack Obama（奥巴马）", "en_file": "06-obama-destiny-HD.mp4", "bi_file": "06-obama-destiny-HD-中英.mp4", "pairs": [["Nobody gets to write your destiny but you.", "除了你自己，没有人能书写你的命运。"], ["Your future is in your hands.", "你的未来掌握在你自己手中。"], ["Your life is what you make of it.", "你的人生，由你自己创造。"], ["And nothing, absolutely nothing, is beyond your reach.", "没有什么，绝对没有什么，是你够不着的。"], ["So long as you're willing to dream big,", "只要你敢于怀抱远大的梦想，"], ["so long as you're willing to work hard,", "只要你肯努力，"], ["so long as you're willing to stay focused on your education,", "只要你肯专心学习，"], ["there is not a single thing that any of you cannot accomplish.", "就没有一件事是你们做不成的，"], ["Not a single thing.", "一件都没有。"], ["I believe that.", "我相信这一点。"]]}, {"id": "07-michelle-advantage", "title": "Your Biggest Advantage", "person": "Michelle Obama（米歇尔·奥巴马）", "en_file": "07-michelle-advantage-HD.mp4", "bi_file": "07-michelle-advantage-HD-中英.mp4", "pairs": [["You should never ever be embarrassed by those struggles.", "永远、永远不要为那些挣扎感到羞愧。"], ["You should never view your challenges as a disadvantage.", "永远不要把你遇到的困难看成劣势。"], ["Instead, it's important for you to understand", "相反，你要明白，"], ["that your experience facing and overcoming adversity", "你面对逆境、走出逆境的经历，"], ["is actually one of your biggest advantages.", "其实正是你最大的优势之一。"]]}, {"id": "08-queen-visitors", "title": "We Are All Visitors", "person": "Queen Elizabeth II（女王伊丽莎白二世）", "en_file": "08-queen-visitors-HD.mp4", "bi_file": "08-queen-visitors-HD-中英.mp4", "pairs": [["We are all visitors to this time, this place.", "我们都只是这个时代、这个地方的过客。"], ["We are just passing through.", "我们只是路过。"], ["Our purpose here is to observe,", "我们来到这里，是为了观察、"], ["to learn, to grow, to love.", "学习、成长、去爱……"], ["And then we return home.", "然后，我们回家。"]]}, {"id": "09-denzel-fall-forward", "title": "Fall Forward", "person": "Denzel Washington（丹泽尔·华盛顿）", "en_file": "09-denzel-fall-forward-HD.mp4", "bi_file": "09-denzel-fall-forward-HD-中英.mp4", "pairs": [["But I never understood that concept, having something to fall back on.", "但我一直不理解那个说法：要给自己留个退路。"], ["If I'm going to fall, I don't want to fall back on anything", "如果我要跌倒，我不想靠任何东西兜底，"], ["except my faith. I want to fall forward.", "除了我的信仰。我要向前跌倒。"], ["I figure at least this way, I'll see what I'm going to hit. Fall forward.", "我想，至少这样，我能看见自己会撞上什么。向前跌倒。"], ["This is what I mean.", "我的意思是这样。"], ["Reggie Jackson struck out 2,600 times in his career, the most in the history of baseball.", "雷吉·杰克逊职业生涯被三振了2600次，是棒球史上最多的。"], ["But you don't hear about the strikeouts. People remember the home runs.", "但没人记得那些三振，人们只记得全垒打。"], ["Fall forward.", "向前跌倒。"], ["Thomas Edison conducted 1,000 failed experiments. Did you know that? I didn't know that.", "爱迪生做过1000次失败的实验。你知道吗？我以前不知道。"], ["Because the 1,001st was the light bulb. Fall forward.", "因为第1001次，他发明了电灯泡。向前跌倒。"], ["Every failed experiment is one step closer to success.", "每一次失败的实验，都离成功更近一步。"]]}, {"id": "10-jensen-caltech-superpowers", "title": "Your Ultimate Superpowers", "person": "Jensen Huang（黄仁勋）", "en_file": "10-jensen-caltech-superpowers-HD.mp4", "bi_file": "10-jensen-caltech-superpowers-HD-中英.mp4", "pairs": [["I hope you will see setbacks as new opportunities.", "我希望你们把挫折看成新的机会。"], ["Your pain and suffering will strengthen your character, your resilience and agility, and they are the ultimate superpowers.", "你们的痛苦和磨难，会让你们的品格更坚强、更能扛事、更灵活，这些就是最厉害的本事。"], ["Of all of the things that I value most about my abilities, intelligence is not top of that list.", "在我所有的能力里，我最看重的，聪明排不到第一。"], ["My ability to endure pain and suffering, my ability to work on something for a very, very long period of time.", "我能忍受痛苦和磨难，能在一件事上坚持很久很久。"], ["My ability to handle setbacks and see the opportunity just around the corner.", "我能扛住挫折，还能看见转角处藏着的机会。"]]}];
+let mode = "en";            // en = 纯英文, bi = 中英对照
+let current = 0;            // 当前条目序号
+let speedIdx = 0;
+const SPEEDS = [1, 1.5, 2];
+let muted = false;
+let started = false;
+const feed = document.getElementById("feed");
+let videos = [];
+let dragging = false;
+let wasPlayingBeforeDrag = false;
+const progressBar = document.getElementById("progressBar");
+const progressFill = document.getElementById("progress");
+const progressKnob = document.getElementById("progressKnob");
+
+function setProgressUI(ratio){
+  ratio = Math.max(0, Math.min(1, ratio || 0));
+  progressFill.style.width = (ratio * 100) + "%";
+  progressKnob.style.left = (ratio * 100) + "%";
+  progressBar.setAttribute("aria-valuenow", Math.round(ratio * 100));
+}
+function syncProgress(){
+  const v = videos[current];
+  if (v && v.duration && isFinite(v.duration)) setProgressUI(v.currentTime / v.duration);
+  else setProgressUI(0);
+}
+function seekToClientX(clientX){
+  const v = videos[current];
+  const rect = progressBar.getBoundingClientRect();
+  const ratio = rect.width ? Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) : 0;
+  setProgressUI(ratio);
+  if (v && v.duration && isFinite(v.duration)) v.currentTime = ratio * v.duration;
+  return ratio;
+}
+
+function build(keepIndex){
+  feed.innerHTML = ""; videos = [];
+  dragging = false; progressBar.classList.remove("dragging"); setProgressUI(0);
+  DATA.forEach(function(d, i){
+    const card = document.createElement("section"); card.className = "card";
+    const file = (mode === "en") ? d.en_file : d.bi_file;
+    card.innerHTML =
+      '<div class="meta"><div class="no">' + String(i+1).padStart(2,"0") + " / " + DATA.length + '</div>' +
+      "<h2>" + d.title + "</h2><p>" + d.person + "</p></div>" +
+      '<div class="stage"><video src="' + encodeURI(file) + '" playsinline loop preload="metadata"></video></div>' +
+      '<div class="pauseIcon">▶</div>';
+    const v = card.querySelector("video");
+    v.muted = muted; v.playbackRate = SPEEDS[speedIdx];
+    card.addEventListener("click", function(){
+      if (!started) return;
+      if (v.paused){ v.play().catch(function(){}); } else { v.pause(); }
+    });
+    v.addEventListener("pause", function(){ if (started && !dragging && videos[current] === v) card.classList.add("paused"); });
+    v.addEventListener("play", function(){ card.classList.remove("paused"); });
+    v.addEventListener("timeupdate", function(){
+      if (videos[current] === v && !dragging) syncProgress();
+    });
+    v.addEventListener("loadedmetadata", function(){
+      if (videos[current] === v && !dragging) syncProgress();
+    });
+    feed.appendChild(card); videos.push(v);
+  });
+  document.querySelectorAll(".card").forEach(function(c, i){
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        const v = videos[i]; if (!v) return;
+        if (e.intersectionRatio > 0.6){
+          current = i; v.muted = muted; v.playbackRate = SPEEDS[speedIdx];
+          if (!dragging) syncProgress();
+          document.getElementById("swipeHint").textContent = (i < DATA.length-1) ? "↑ 上滑看下一段" : "已经是最后一段";
+          if (started && !panel.classList.contains("open")) v.play().catch(function(){});
+        } else { v.pause(); }
+      });
+    }, {root: feed, threshold: [0, 0.6, 1]}).observe(c);
+  });
+  if (keepIndex && current > 0){
+    feed.scrollTo({top: current * feed.clientHeight, behavior: "instant"});
+  }
+}
+
+function setMode(m){
+  if (mode === m) return;
+  mode = m;
+  document.getElementById("btnEn").classList.toggle("on", m === "en");
+  document.getElementById("btnBi").classList.toggle("on", m === "bi");
+  build(true);
+}
+document.getElementById("btnEn").addEventListener("click", function(){ setMode("en"); });
+document.getElementById("btnBi").addEventListener("click", function(){ setMode("bi"); });
+
+const speedBtn = document.getElementById("speedBtn");
+speedBtn.addEventListener("click", function(){
+  speedIdx = (speedIdx + 1) % SPEEDS.length;
+  speedBtn.textContent = SPEEDS[speedIdx] + "×";
+  videos.forEach(function(v){ v.playbackRate = SPEEDS[speedIdx]; });
+});
+
+const panel = document.getElementById("panel");
+document.getElementById("textBtn").addEventListener("click", function(){
+  const d = DATA[current];
+  document.getElementById("pTitle").textContent = d.title;
+  document.getElementById("pWho").textContent = d.person;
+  document.getElementById("text").innerHTML = d.pairs.map(function(p){
+    return '<div class="en">' + p[0] + '</div><div class="zh">' + p[1] + "</div>";
+  }).join("");
+  const cb = document.getElementById("copyBtn");
+  cb.textContent = "复制全文"; cb.classList.remove("done");
+  panel.classList.add("open");
+  if (videos[current]) videos[current].pause();
+});
+function closePanel(){ panel.classList.remove("open"); if (started && videos[current]) videos[current].play().catch(function(){}); }
+document.getElementById("closeBtn").addEventListener("click", closePanel);
+document.getElementById("mask").addEventListener("click", closePanel);
+
+document.getElementById("copyBtn").addEventListener("click", function(){
+  const d = DATA[current];
+  const text = d.title + "\n" + d.person + "\n\n" +
+    d.pairs.map(function(p){ return p[0] + "\n" + p[1]; }).join("\n\n");
+  const btn = this;
+  function done(){ btn.textContent = "已复制"; btn.classList.add("done"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+});
+
+document.getElementById("startOverlay").addEventListener("click", function(){
+  started = true; muted = false;
+  this.classList.add("hide");
+  const v = videos[current];
+  if (v){ v.muted = false; v.playbackRate = SPEEDS[speedIdx]; v.play().catch(function(){}); }
+});
+progressBar.addEventListener("pointerdown", function(e){
+  e.preventDefault(); e.stopPropagation();
+  const v = videos[current];
+  dragging = true;
+  wasPlayingBeforeDrag = !!(v && !v.paused);
+  progressBar.classList.add("dragging");
+  try { progressBar.setPointerCapture(e.pointerId); } catch(err){}
+  if (v && wasPlayingBeforeDrag) v.pause();
+  seekToClientX(e.clientX);
+});
+progressBar.addEventListener("pointermove", function(e){
+  if (!dragging) return;
+  e.preventDefault(); e.stopPropagation();
+  seekToClientX(e.clientX);
+});
+function endDrag(e){
+  if (!dragging) return;
+  e.preventDefault(); e.stopPropagation();
+  seekToClientX(e.clientX);
+  dragging = false;
+  progressBar.classList.remove("dragging");
+  const v = videos[current];
+  if (v && wasPlayingBeforeDrag && started && !panel.classList.contains("open"))
+    v.play().catch(function(){});
+  wasPlayingBeforeDrag = false;
+}
+progressBar.addEventListener("pointerup", endDrag);
+progressBar.addEventListener("pointercancel", endDrag);
+progressBar.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); });
+
+build(false);
+</script>
+</body>
+</html>
