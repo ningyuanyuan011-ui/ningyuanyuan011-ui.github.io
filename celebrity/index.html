@@ -330,7 +330,7 @@ function highlightDesk(force){
   if(idx===deskSent&&!force)return; deskSent=idx;
   document.querySelectorAll("#deskText .sent").forEach(function(el,i){
     el.classList.toggle("on",i===idx);
-    if(i===idx&&window.innerWidth>900){const box=document.getElementById("deskText"),r=el.getBoundingClientRect(),br=box.getBoundingClientRect();if(r.top<br.top+70||r.bottom>br.bottom-10)box.scrollBy({top:r.top-br.top-90,behavior:"smooth"});}
+    if(i===idx&&window.innerWidth>900){const box=document.getElementById("deskText"),r=el.getBoundingClientRect(),br=box.getBoundingClientRect();if(r.top<br.top+70||r.bottom>br.bottom-10)box.scrollBy&&box.scrollBy({top:r.top-br.top-90,behavior:"smooth"});}
   });
 }
 build(false);
