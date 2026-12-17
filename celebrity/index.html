@@ -21,8 +21,8 @@
   #feed::-webkit-scrollbar{display:none}
   .card{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;
         display:flex;align-items:center;justify-content:center}
-  .stage{width:100%;max-width:1280px;margin:0 auto}
-  .card video{width:100%;display:block;background:#000;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .stage{height:100dvh;display:flex;align-items:center;justify-content:center}
+  .card video{height:100dvh;width:auto;max-width:100vw;object-fit:contain;display:block;background:#253B2B}
   .meta{position:absolute;left:18px;top:calc(138px + env(safe-area-inset-top));z-index:5;pointer-events:none;
         text-shadow:0 1px 6px rgba(0,0,0,.45)}
   .meta .no{font-size:12px;letter-spacing:.3em;color:var(--gold)}
@@ -75,9 +75,7 @@
 </head>
 <body>
 <div id="startOverlay"><div class="play">▶</div><h1>名人演讲</h1><div class="sub">楞严经 · 名人演讲 · 一分钟短视频</div><div class="tap">点击播放</div></div>
-<div id="topbar"><div style="text-align:center;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.4)"><div style="font-size:20px;font-weight:700;letter-spacing:.18em">名人演讲</div><div style="font-size:12px;letter-spacing:.22em;opacity:.85;margin-top:2px">楞严经 · 名人演讲 · 一分钟短视频</div></div><div id="toggle">
-  <button id="btnEn" class="on">纯英文</button><button id="btnBi">中英对照</button>
-</div></div>
+<div id="topbar"><div style="text-align:center;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.4)"><div style="font-size:20px;font-weight:700;letter-spacing:.18em">名人演讲</div><div style="font-size:12px;letter-spacing:.22em;opacity:.85;margin-top:2px">楞严经 · 名人演讲 · 一分钟短视频</div></div></div>
 <div id="feed"></div>
 <div id="actions">
   <button id="textBtn">全文</button>
@@ -136,7 +134,7 @@ function build(keepIndex){
   dragging = false; progressBar.classList.remove("dragging"); setProgressUI(0);
   DATA.forEach(function(d, i){
     const card = document.createElement("section"); card.className = "card";
-    const file = (mode === "en") ? d.en_file : d.bi_file;
+    const file = d.en_file + "?v=vertical-gold1";
     card.innerHTML =
       '<div class="meta"><div class="no">' + String(i+1).padStart(2,"0") + " / " + DATA.length + '</div>' +
       "<h2>" + d.title + "</h2><p>" + d.person + "</p></div>" +
@@ -176,14 +174,6 @@ function build(keepIndex){
   }
 }
 
-function setMode(m){
-  if (mode === m) return;
-  mode = m;
-  document.getElementById("btnEn").classList.toggle("on", m === "en");
-  document.getElementById("btnBi").classList.toggle("on", m === "bi");
-  build(true);
-}
-document.getElementById("btnEn").addEventListener("click", function(){ setMode("en"); });
 document.getElementById("btnBi").addEventListener("click", function(){ setMode("bi"); });
 
 const speedBtn = document.getElementById("speedBtn");
