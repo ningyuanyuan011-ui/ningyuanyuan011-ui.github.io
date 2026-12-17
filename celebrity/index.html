@@ -110,6 +110,57 @@
     #deskText .en{font-family:Palatino,"EB Garamond",Georgia,serif;font-weight:700;font-size:17px;line-height:1.45}
     #deskText .zh{font-size:14px;opacity:.85;line-height:1.5;margin-top:3px}
   }
+  /* ===== Desktop light version (>900px only; phone unchanged) ===== */
+  @media (min-width:901px){
+    body{display:block;padding:0;height:100dvh;
+      background:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(243,238,220,.10),transparent 60%),
+                 radial-gradient(ellipse at center,transparent 52%,rgba(8,22,16,.55) 100%),
+                 linear-gradient(180deg,#557a67,var(--sage) 45%,var(--deep))}
+    #topbar{position:fixed;top:18px;left:0;right:0;padding:0;pointer-events:none}
+    #topbar>div>div:first-child{font-size:17px!important;letter-spacing:.22em!important;font-weight:600!important;opacity:.95}
+    #topbar>div>div:last-child{font-size:11px!important;letter-spacing:.26em!important;opacity:.65!important;margin-top:5px!important}
+    /* middle phone column, the hero */
+    #feed{position:fixed;left:50%;top:78px;transform:translateX(-50%);
+      height:calc(100dvh - 108px);width:min(440px,calc((100dvh - 108px)*0.5625));
+      border-radius:30px;overflow-y:auto;
+      box-shadow:0 30px 80px rgba(5,16,11,.60),0 4px 18px rgba(5,16,11,.45),0 0 0 1px rgba(212,162,76,.35)}
+    #feed{overflow-x:hidden}
+    .card{height:100%;width:100%;overflow:hidden}
+    .stage{height:100%;width:100%;flex:none}
+    .card video{position:absolute;inset:0;height:100%;width:100%;max-width:100%;object-fit:cover;border-radius:30px}
+    /* left: minimal numbers only */
+    #deskList{display:flex;flex-direction:column;gap:6px;position:fixed;z-index:15;
+      left:calc(50% - min(440px,calc((100dvh - 108px)*0.5625))/2 - 74px);
+      top:50%;transform:translateY(-50%);width:44px;height:auto;overflow:visible;
+      padding:0;background:none;border-radius:0;box-shadow:none}
+    #deskList h3{display:none}
+    #deskList button{width:38px;height:38px;margin:0 auto;padding:0;border:1px solid transparent;
+      border-radius:50%;text-align:center;opacity:.55;background:transparent}
+    #deskList button:hover{opacity:1;background:rgba(243,238,220,.08)}
+    #deskList button.on{opacity:1;color:#FFC83D;border-color:rgba(255,200,61,.65);background:rgba(255,200,61,.10)}
+    #deskList .n{font-size:12px;letter-spacing:.08em;margin:0;opacity:1}
+    #deskList .t,#deskList .w{display:none}
+    /* right: no transcript column */
+    #deskText{display:none}
+    /* right small buttons */
+    #actions{left:calc(50% + min(440px,calc((100dvh - 108px)*0.5625))/2 + 30px);right:auto;
+      bottom:auto;top:50%;transform:translateY(-50%);align-items:flex-start;gap:14px}
+    #actions button{border:1px solid rgba(212,162,76,.55);background:rgba(63,92,77,.55);
+      backdrop-filter:blur(6px);color:var(--cream)}
+    #actions #textBtn{width:auto;height:44px;border-radius:999px;padding:0 20px;font-size:14px;letter-spacing:.10em;white-space:nowrap}
+    #actions #speedBtn{width:44px;height:44px;font-size:13px}
+    /* transcript drawer slides from right */
+    #panel{left:auto;right:0;top:0;bottom:0;width:min(400px,92vw);height:100dvh;transform:none}
+    #panel .mask{position:fixed;inset:0}
+    #sheet{position:absolute;inset:0;height:100%;max-height:none;border-radius:24px 0 0 24px;
+      border:1px solid rgba(212,162,76,.5);border-right:0;
+      box-shadow:-24px 0 60px rgba(5,16,11,.45)}
+    #progressBar{left:50%;right:auto;transform:translateX(-50%);
+      width:min(440px,calc((100dvh - 108px)*0.5625));bottom:30px;
+      border-radius:0 0 30px 30px;overflow:hidden}
+    .meta{display:none}
+    #swipeHint{display:none}
+  }
 </style>
 </head>
 <body>
@@ -117,7 +168,7 @@
 <div id="topbar"><div style="text-align:center;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.4)"><div style="font-size:20px;font-weight:700;letter-spacing:.18em">名人演讲<span class="enOnly"> / Celebrity Talks</span></div><div style="font-size:12px;letter-spacing:.22em;opacity:.85;margin-top:4px">楞严经 · 名人演讲 · 一分钟短视频<span class="enOnly"> · One-Minute Talks</span></div></div></div>
 <aside id="deskList"></aside><div id="feed"></div><aside id="deskText"></aside>
 <div id="actions">
-  <button id="textBtn">全文<span class="enOnly"><br>Text</span></button>
+  <button id="textBtn">全文<span class="enOnly"> Transcript</span></button>
   <button id="speedBtn">1×</button>
 </div>
 <div id="swipeHint">↑ 上滑看下一段</div>
