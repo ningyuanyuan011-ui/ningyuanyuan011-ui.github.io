@@ -71,12 +71,49 @@
   #text{overflow-y:auto;padding-top:14px;line-height:1.65}
   #text .en{font-family:Palatino,"EB Garamond",Georgia,serif;font-size:17px}
   #text .zh{font-size:15px;opacity:.82;margin:2px 0 14px}
+
+  #deskList,#deskText{display:none}
+  @media (min-width:901px){
+    body{background:radial-gradient(ellipse at 50% 38%,rgba(243,238,220,.10),transparent 55%),radial-gradient(ellipse at center,transparent 55%,rgba(10,24,18,.45) 100%),linear-gradient(180deg,var(--sage),var(--deep))}
+    body{display:flex;flex-direction:column;align-items:center;justify-content:center;--col:min(440px,calc((100dvh - 170px)*0.5625))}
+    #feed{width:var(--col);max-width:440px;height:calc(var(--col)*1.7778);margin:0;flex:none;border-radius:28px;box-shadow:0 24px 70px rgba(8,20,14,.55),0 0 0 1px rgba(212,162,76,.35);overflow-y:auto;background:linear-gradient(180deg,var(--sage),var(--deep))}
+    .card{height:100%}
+    .stage{height:100%;width:100%}
+    .card video{height:100%;width:100%;max-width:100%;object-fit:contain;border-radius:28px}
+    #topbar{position:relative;left:auto;right:auto;transform:none;width:var(--col);padding:0 16px 14px;flex:none}
+    #actions{right:calc(50% - var(--col)/2 + 16px);bottom:calc((100dvh - 78px - var(--col)*1.7778)/2 + 64px)}
+    #progressBar{left:50%;right:auto;transform:translateX(-50%);width:var(--col);bottom:calc((100dvh - 78px - var(--col)*1.7778)/2);border-radius:0 0 28px 28px;overflow:hidden}
+    #panel{left:50%;right:auto;transform:translateX(-50%);width:var(--col)}
+    .meta{display:none}
+    #swipeHint{display:none}
+    .meta .no{margin-bottom:6px}
+    .meta h2{font-size:18px;line-height:1.3;max-width:400px}
+    .meta h2.long{font-size:15px}
+    .meta p{margin-top:6px;line-height:1.4}
+    #deskList{display:block;position:fixed;left:max(20px,calc(50% - 680px));top:50%;transform:translateY(-50%);width:min(300px,calc(50% - 262px));z-index:15}
+    #deskList h3{font-size:13px;letter-spacing:.3em;color:var(--gold);margin:0 0 14px 12px;font-weight:600}
+    #deskList button{display:block;width:100%;text-align:left;background:transparent;border:0;border-left:2px solid rgba(243,238,220,.18);color:var(--cream);font:inherit;padding:9px 12px;cursor:pointer;opacity:.78}
+    #deskList button:hover{opacity:1;background:rgba(243,238,220,.06)}
+    #deskList button.on{opacity:1;border-left-color:#FFC83D;color:#FFC83D;background:rgba(255,200,61,.08)}
+    #deskList .n{font-size:12px;letter-spacing:.2em;opacity:.75;margin-right:8px}
+    #deskList .t{font-family:Palatino,"EB Garamond",Georgia,serif;font-size:16px;font-weight:600;line-height:1.3}
+    #deskList .w{display:block;font-size:13px;opacity:.8;margin-top:2px}
+    #deskText{display:block;position:fixed;right:max(20px,calc(50% - 700px));top:50%;transform:translateY(-50%);width:min(360px,calc(50% - 262px));max-height:88dvh;overflow-y:auto;z-index:15;padding:6px 14px 6px 6px;scrollbar-width:thin}
+    #deskText h3{font-family:Palatino,"EB Garamond",Georgia,serif;font-size:20px;line-height:1.3;color:#FFC83D;margin-bottom:4px}
+    #deskText .who{font-size:13px;opacity:.85;margin-bottom:16px}
+    #deskText .sent{padding:9px 12px;border-left:2px solid rgba(243,238,220,.15);cursor:pointer;border-radius:0 10px 10px 0}
+    #deskText .sent:hover{background:rgba(243,238,220,.06)}
+    #deskText .sent.on{border-left-color:#FFC83D;background:rgba(255,200,61,.10)}
+    #deskText .sent.on .en{color:#FFC83D}
+    #deskText .en{font-family:Palatino,"EB Garamond",Georgia,serif;font-weight:700;font-size:17px;line-height:1.45}
+    #deskText .zh{font-size:14px;opacity:.85;line-height:1.5;margin-top:3px}
+  }
 </style>
 </head>
 <body>
 <div id="startOverlay"><div class="play">▶</div><h1>名人演讲</h1><div class="sub">楞严经 · 名人演讲 · 一分钟短视频</div><div class="tap">点击播放</div></div>
 <div id="topbar"><div style="text-align:center;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.4)"><div style="font-size:20px;font-weight:700;letter-spacing:.18em">名人演讲</div><div style="font-size:12px;letter-spacing:.22em;opacity:.85;margin-top:2px">楞严经 · 名人演讲 · 一分钟短视频</div></div></div>
-<div id="feed"></div>
+<aside id="deskList"></aside><div id="feed"></div><aside id="deskText"></aside>
 <div id="actions">
   <button id="textBtn">全文</button>
   <button id="speedBtn">1×</button>
@@ -136,7 +173,7 @@ function build(keepIndex){
     const file = d.en_file + "?v=vertical-gold1";
     card.innerHTML =
       '<div class="meta"><div class="no">' + String(i+1).padStart(2,"0") + " / " + DATA.length + '</div>' +
-      "<h2>" + d.title + "</h2><p>" + d.person + "</p></div>" +
+      "<h2 class=\"" + (d.title.length>28?"long":"") + "\">" + d.title + "</h2><p>" + d.person + "</p></div>" +
       '<div class="stage"><video src="' + encodeURI(file) + '" playsinline loop preload="metadata"></video></div>' +
       '<div class="pauseIcon">▶</div>';
     const v = card.querySelector("video");
@@ -148,7 +185,7 @@ function build(keepIndex){
     v.addEventListener("pause", function(){ if (started && !dragging && videos[current] === v) card.classList.add("paused"); });
     v.addEventListener("play", function(){ card.classList.remove("paused"); });
     v.addEventListener("timeupdate", function(){
-      if (videos[current] === v && !dragging) syncProgress();
+      if (videos[current] === v && !dragging){ syncProgress(); highlightDesk(); }
     });
     v.addEventListener("loadedmetadata", function(){
       if (videos[current] === v && !dragging) syncProgress();
@@ -160,7 +197,7 @@ function build(keepIndex){
       es.forEach(function(e){
         const v = videos[i]; if (!v) return;
         if (e.intersectionRatio > 0.6){
-          current = i; v.muted = muted; v.playbackRate = SPEEDS[speedIdx];
+          current = i; updateDesk(); v.muted = muted; v.playbackRate = SPEEDS[speedIdx];
           if (!dragging) syncProgress();
           document.getElementById("swipeHint").textContent = (i < DATA.length-1) ? "↑ 上滑看下一段" : "已经是最后一段";
           if (started && !panel.classList.contains("open")) v.play().catch(function(){});
@@ -252,7 +289,50 @@ progressBar.addEventListener("pointerup", endDrag);
 progressBar.addEventListener("pointercancel", endDrag);
 progressBar.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); });
 
+const TIMES={"01-jensen-korea-resilience":[0.3,3.3,10.3,13.3,16.3,21.3,24.3,28.3,34.3,36.3,39.3],"02-jensen-pain":[0,3,5,9,12,14,16,19,21],"03-musk-liked":[0,4,7.5,8.5],"04-musk-contributor":[0.3,3.3,12,18.7,26.9,30.5,35.6,41.6,46.6],"05-musk-first-principles":[0,6,10,18,20,25,34,38,44,49,52],"06-obama-destiny":[0,3.5,6.3,9.4,13,14.8,16.6,19.6,24,26.4],"07-michelle-advantage":[0,4.3,9,11.3,15],"08-queen-visitors":[0,4,8,12,17],"09-denzel-fall-forward":[0.4,5.9,12.1,16.3,23.5,26.8,31.9,37.2,40,45.5,53.5],"10-jensen-caltech-superpowers":[0.5,4.3,13.8,22.4,30.7]};
+let deskSent=-1;
+function buildDesk(){
+  const L=document.getElementById("deskList");
+  L.innerHTML="<h3>全部 10 段</h3>"+DATA.map(function(d,i){
+    return '<button data-i="'+i+'"><span class="n">'+String(i+1).padStart(2,"0")+'</span><span class="t">'+d.title+'</span><span class="w">'+d.person+'</span></button>';
+  }).join("");
+  L.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click",function(){
+      const i=+b.dataset.i; current=i; deskSent=-1;
+      updateDesk();
+      feed.scrollTo({top:i*feed.clientHeight,behavior:"smooth"});
+      if(started&&videos[i]){videos.forEach(function(v,j){if(j!==i)v.pause();});videos[i].play().catch(function(){});}
+    });
+  });
+  updateDesk();
+}
+function updateDesk(){
+  document.querySelectorAll("#deskList button").forEach(function(b,i){b.classList.toggle("on",i===current);});
+  const d=DATA[current]; if(!d)return;
+  const T=document.getElementById("deskText");
+  T.innerHTML="<h3>"+d.title+"</h3><div class=\"who\">"+d.person+"</div>"+d.pairs.map(function(p,i){
+    return '<div class="sent" data-i="'+i+'"><div class="en">'+p[0]+'</div><div class="zh">'+p[1]+'</div></div>';
+  }).join("");
+  T.querySelectorAll(".sent").forEach(function(el){
+    el.addEventListener("click",function(){
+      const v=videos[current],t=(TIMES[d.id]||[])[+el.dataset.i];
+      if(v&&t!=null){v.currentTime=t+0.05;if(started)v.play().catch(function(){});}
+    });
+  });
+  deskSent=-1; highlightDesk(true);
+}
+function highlightDesk(force){
+  const d=DATA[current],v=videos[current]; if(!d||!v)return;
+  const ts=TIMES[d.id]||[]; let idx=0;
+  for(let i=0;i<ts.length;i++){if(v.currentTime>=ts[i])idx=i;}
+  if(idx===deskSent&&!force)return; deskSent=idx;
+  document.querySelectorAll("#deskText .sent").forEach(function(el,i){
+    el.classList.toggle("on",i===idx);
+    if(i===idx&&window.innerWidth>900)el.scrollIntoView({block:"nearest",behavior:"smooth"});
+  });
+}
 build(false);
+buildDesk();
 </script>
 </body>
 </html>
