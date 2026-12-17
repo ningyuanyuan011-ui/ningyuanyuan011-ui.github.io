@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打卡台 v1217-2350</title>
+<title>打卡台 v1217-2354</title>
 <meta name="claude:search" content="A gamified time-tracking punch-in board in sage green, cream and gold. Type what you did or will do in plain Chinese, such as the last ten minutes or the next five minutes, and it logs the time or starts a countdown; finishing drops gold coins with a chime. Records can be renamed, resized, deleted or undone, and each hour of work earns a three-minute reward ticket. Like a pomodoro timer crossed with a coin game.">
 <style>
 :root{color-scheme:dark;--bg:light-dark(#5b7762,#24342a);--bg2:light-dark(#4b6652,#1b281f);--cream:#f6efdc;--gold:#e0b54f;--ink:#f6efdc}
@@ -181,12 +181,15 @@ li .adj button{min-height:34px;min-width:40px;font-size:14px}
 button{min-height:44px}
 input,textarea,select{font-size:16px}
 @media(max-width:640px){.stats{flex-wrap:wrap}.pill{padding:8px 10px}.set-grid{grid-template-columns:1fr}.side-form input{flex:1 1 40%}}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:18px;align-items:start;max-width:1280px;margin:0 auto}
+.col-main{min-width:0}.col-side{min-width:0;position:sticky;top:12px}
+.col-side .bigrow{margin-top:0}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.col-side{position:static}}
 </style></head><body>
-<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1217-2350</span></h1><div class="stats"><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><span class="pill" id="tix"></span><span class="pill" id="misc"></span><button class="pill wtop" id="mindBtn" type="button">记妄想</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button></div></header>
+<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1217-2354</span></h1><div class="stats"><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><span class="pill" id="tix"></span><span class="pill" id="misc"></span><button class="pill wtop" id="mindBtn" type="button">记妄想</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button></div></header>
 <main>
-<div id="bgStrip" class="bg-strip" hidden></div>
-<div class="bigrow"><button id="choreBtn" class="gold" type="button">干活模式</button><button id="mindListBtn" class="ghost" type="button">妄想记录</button></div>
-<section id="choreSec" hidden><div id="choreMeta"></div><div id="choreBig"></div><div id="choreCn"></div><div id="choreNext"></div><div class="chore-btns"><button id="chorePrev" class="ghost" type="button">上一句</button><button id="choreReplay" class="ghost" type="button">重播</button><button id="choreNextBtn" class="ghost" type="button">下一句</button><button id="choreStar" class="ghost" type="button">⭐</button><button id="choreKnown" class="gold" type="button">会了</button><button id="choreStop" class="ghost" type="button">停</button></div></section>
+<div class="layout"><div class="col-main">
 <section class="stage">
  <div id="run" hidden>
   <div class="who" id="rwho">正在做</div><div class="rtaskrow"><div id="rtask" class="rtask"></div><button id="catTag" class="ghost cattag" type="button">类别</button><button id="fineToggle" class="ghost finebtn" type="button">带罚款</button></div><div id="fineLive" class="finelive" hidden></div>
@@ -211,7 +214,6 @@ input,textarea,select{font-size:16px}
   <div class="row"><button id="wOpen" class="ghost">转盘</button><button id="quiet" class="ghost">勿扰（上课、出门）</button></div>
  </div>
 </section>
-<section><h2>并行计时</h2><div class="side-form"><input id="sideName" placeholder="名字，如：断食" style="flex:2"><input id="sideMin" type="number" min="1" placeholder="分钟" style="flex:1"><input id="sideEnd" type="time" aria-label="结束时间" style="flex:1"><button id="sideAdd" class="gold" type="button">加一个</button></div><div id="sideList"></div></section>
 <section id="wsec" hidden>
  <h2>转盘</h2>
  <div class="wheelbox"><svg viewBox="0 0 400 400"><g id="wheelG"></g></svg><svg class="ptr" id="ptr" width="30" height="40" viewBox="0 0 30 40"><path d="M15 38 3 6a12 12 0 0 1 24 0z" fill="#f4d98a" stroke="#24342a" stroke-width="2"/></svg><button class="spin" id="spinBtn">转</button></div>
@@ -233,6 +235,12 @@ input,textarea,select{font-size:16px}
  <div class="row"><button id="quit" class="ghost">今天收工</button><button id="endDay" class="ghost">结束今天</button><button id="sumBtn" class="ghost">分类汇总</button><button id="fineBtn" class="ghost">真钱账</button><button id="setBtn" class="ghost">设置</button><button id="copy" class="ghost">复制到表格</button></div>
  <div id="cnote" class="note"></div>
 </section>
+</div><aside class="col-side">
+<div id="bgStrip" class="bg-strip" hidden></div>
+<div class="bigrow"><button id="choreBtn" class="gold" type="button">干活模式</button><button id="mindListBtn" class="ghost" type="button">妄想记录</button></div>
+<section id="choreSec" hidden><div id="choreMeta"></div><div id="choreBig"></div><div id="choreCn"></div><div id="choreNext"></div><div class="chore-btns"><button id="chorePrev" class="ghost" type="button">上一句</button><button id="choreReplay" class="ghost" type="button">重播</button><button id="choreNextBtn" class="ghost" type="button">下一句</button><button id="choreStar" class="ghost" type="button">⭐</button><button id="choreKnown" class="gold" type="button">会了</button><button id="choreStop" class="ghost" type="button">停</button></div></section>
+<section><h2>并行计时</h2><div class="side-form"><input id="sideName" placeholder="名字，如：断食" style="flex:2"><input id="sideMin" type="number" min="1" placeholder="分钟" style="flex:1"><input id="sideEnd" type="time" aria-label="结束时间" style="flex:1"><button id="sideAdd" class="gold" type="button">加一个</button></div><div id="sideList"></div></section>
+</aside></div>
 <p class="foot" id="sync">本设备记录</p>
 </main>
 <div id="ov" class="ov" hidden><div class="ovc" role="alertdialog" aria-labelledby="ovt"><div id="ovt" class="ovt"></div><div id="ovs" class="ovs"></div><div id="ovx"></div><div id="ovb" class="row"></div></div></div>
