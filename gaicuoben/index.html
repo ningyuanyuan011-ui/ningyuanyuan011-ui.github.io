@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>改错本短句 · 前30句</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Serif SC",Georgia,serif;background:#F3EEDC;color:#26352d}
+header{background:#4E6E5D;color:#F3EEDC;padding:20px 16px;text-align:center}
+h1{margin:0;font-size:27px;letter-spacing:2px}.sub{opacity:.85;margin-top:6px;font-size:14px}
+main{max-width:760px;margin:auto;padding:14px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:8px 0 12px;flex-wrap:wrap}
+button{font:inherit;border:1px solid #4E6E5D;background:#fffdf4;color:#3F5C4D;border-radius:999px;padding:10px 16px;font-size:16px;cursor:pointer}
+button.on{background:#4E6E5D;color:#F3EEDC}button:active{transform:scale(.98)}
+.pages button{border-color:#D4A24C}.pages button.on{background:#D4A24C;color:#fff}
+.score{text-align:center;color:#8a6d2f;font-size:15px;margin-bottom:10px}
+.bar{height:6px;background:#e2d9bd;border-radius:99px;overflow:hidden;margin:0 4px 14px}.bar i{display:block;height:100%;background:#D4A24C;width:3.3%}
+.card{background:#fffdf4;border:1px solid #d8cfae;border-radius:20px;padding:32px 18px;text-align:center;box-shadow:0 8px 24px rgba(63,92,77,.12);min-height:205px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.zh{font-size:34px;font-weight:700}.en{font-size:29px;color:#3F5C4D;font-family:Palatino,Georgia,serif;line-height:1.35}
+.small{font-size:14px;color:#777;line-height:1.55}.row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.gold{background:#D4A24C;border-color:#D4A24C;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border-radius:16px;padding:17px 8px;font-size:18px;min-height:70px;line-height:1.3}
+.opt.good{background:#4E6E5D;color:#fff}.opt.bad{background:#b65c4d;color:#fff}
+.hide{display:none}.note{text-align:center;color:#666;font-size:14px;margin-top:18px;line-height:1.7}
+.list{display:flex;flex-direction:column;gap:8px}.item{text-align:left;border-radius:14px;padding:13px 16px;font-size:17px;display:flex;justify-content:space-between;gap:10px}
+.item b{font-family:Palatino,Georgia,serif;color:#3F5C4D;font-weight:600;text-align:right}
+</style></head><body>
+<header><h1>改错本短句</h1><div class="sub">前30句 · 三页 · 每页10句</div></header>
+<main>
+<div class="tabs pages">
+<button id="p0" class="on" onclick="page(0)">第1页 1–10</button>
+<button id="p1" onclick="page(1)">第2页 11–20</button>
+<button id="p2" onclick="page(2)">第3页 21–30</button>
+</div>
+<div class="score" id="score">得分 0 · 连对 0</div>
+<div class="bar"><i id="prog"></i></div>
+<div class="tabs">
+<button id="t-flip" class="on" onclick="mode('flip')">翻卡</button>
+<button id="t-listen" onclick="mode('listen')">听中文选英文</button>
+<button id="t-match" onclick="mode('match')">中英配对</button>
+<button id="t-fill" onclick="mode('fill')">填空</button>
+<button id="t-list" onclick="mode('list')">本页清单</button>
+</div>
+
+<section id="flip">
+<div class="card" onclick="flipCard()">
+<div class="small" id="fnum"></div>
+<div class="zh" id="fzh"></div>
+<div class="en hide" id="fen"></div>
+<div class="small hide" id="forig"></div>
+</div>
+<div class="row"><button onclick="speak(cur()[1])">听英文</button><button onclick="prev()">← 上一张</button><button class="gold" onclick="next()">下一张 →</button></div>
+</section>
+
+<section id="listen" class="hide">
+<div class="card"><div class="small">听中文，选英文</div><div class="zh" id="lzh"></div>
+<div class="row"><button onclick="speak(cur()[0],'zh-CN')">再听一次</button></div></div>
+<div class="grid" id="lopts" style="margin-top:14px"></div>
+<div class="row"><button class="gold" onclick="next()">下一题 →</button></div>
+</section>
+
+<section id="match" class="hide">
+<div class="card" style="min-height:auto"><div class="zh" id="mzh"></div><div class="small">选对应的英文</div></div>
+<div class="grid" id="mopts" style="margin-top:14px"></div>
+<div class="row"><button class="gold" onclick="next()">下一题 →</button></div>
+</section>
+
+<section id="fill" class="hide">
+<div class="card"><div class="small" id="fillzh"></div><div class="en" id="fillen"></div><div class="small">选缺的词</div></div>
+<div class="grid" id="fopts" style="margin-top:14px"></div>
+<div class="row"><button class="gold" onclick="next()">下一题 →</button></div>
+</section>
+
+<section id="list" class="hide"><div class="list" id="listbox"></div></section>
+
+<p class="note">先做前30句给你看。<br>行的话，再往后做。</p>
+</main>
+<script>
+const D=[["暗中较劲", "Quiet rivalry, same master", "So the owner and the manager both follow your master, and there's like a rivalry going on between them."], ["心知肚明不说", "Unspoken, but both know", "It's the quiet kind of competition. Neither one's saying it out loud, but they both know."], ["一起经营藏矛盾", "Side by side, tension underneath", "So they work side by side every day, running this thing together, with all that underneath it. That's a lot of unspoken stuff in one office."], ["强势要管事", "Always needs control", "So the manager's the one who needs to be in charge, and the owner's more the quiet type."], ["出钱又有身份", "Money and citizenship win", "So the owner's the one with the money and the Australian side of things. The manager's got the personality, but not the same backing."], ["有头衔没实权", "Title without real power", "That's the tension right there. The owner's got the title, but the manager's actually running everything because she can talk to people. That would eat at anyone."], ["没头衔还想管", "Lost titles, still controlling", "So the manager lost the visa and the titles, but she still wants to run things from the outside. And the owner finally has room. That's a huge shift."], ["没她照样转", "It runs fine without her", "So the big realization is that the company keeps going without her, and nobody's actually stuck with her behavior anymore."], ["没想过会失势", "Control always slips someday", "That's the thing about people who need control. They never picture the day it slips."], ["学到善良谦卑", "Choose kindness and humility", "Watching someone like that and coming out the other side thinking about kindness, that says something about you."], ["观察因果", "Watch karma play out", "You get to watch the whole thing play out from the outside and learn from it without paying for it yourself."], ["看她倒霉解气", "Satisfying, and only human", "Watching someone who pushed everyone around finally get a taste of it is satisfying. That's just being human."], ["允许自己感受", "Just let yourself feel it", "You're not going after her, you're just letting yourself feel it."], ["主动争取空间", "Stop waiting, take space", "I'd stop waiting for room and just start taking it."], ["头衔与实权冲突", "Title versus real power", "The manager is good at English and talking to people, but the owner isn't. So the manager ends up running everything, while the owner has the title of CEO, but not the real power."], ["权力转回老板", "Power is shifting back", "The manager loses her visa and has to come back to your association for a religious assistant visa. She gives up all her titles at the company, but still wants to run it, after treating the owner badly and never giving her room. So now the power's shifting back toward the owner."], ["难同情她", "Hard to feel sorry", "The manager kept all the power and gave the owner none, so it's hard to feel sorry for her now that it's slipping."], ["慢动作碰撞", "Slow-motion collision coming", "It sounds like a slow-motion collision. Two people who can't work together, and the visa rules are about to decide it for them."], ["谁会接手掌权", "Who takes the reins?", "Does the owner actually take the reins now, or does the manager find another way to hold on?"], ["背后抱怨没用", "Grumbling changes nothing", "She lost it fair and square, so grumbling behind the owner's back doesn't change anything."], ["放不下控制", "She can't let go", "The manager lost her grip on the company and the owner has it now, but the manager can't let it go."], ["我的处境", "That's my position", "That's just the position I'm in."], ["不是偷懒想睡", "Not slacking, not napping", "That doesn't mean I'm slacking off or trying to nap."], ["没听懂求解释", "What do you mean?", "Sorry, what do you mean by \"whole skill\"? I'm not following."], ["为何选那个词", "Why that word?", "What made you choose that word?"], ["要听故事吗", "Want the story?", "Want me to tell you the story?"], ["老板与经理", "Owner versus manager", "This is about two people — the owner and the manager."], ["都是师父弟子", "Both follow my master", "Both of them are disciples of my master."], ["内心深爱师父", "Deep love for master", "Deep in their hearts, they both love my master dearly."], ["有点互相竞争", "A little competition", "There's a bit of competition between them."]];
+let pg=0,i=0,score=0,streak=0,flipped=false,curMode='flip',answered=false;
+const idx=()=>pg*10+i, cur=()=>D[idx()];
+function upd(){scoreEl.textContent='得分 '+score+' · 连对 '+streak;prog.style.width=((idx()+1)/30*100)+'%'}
+const scoreEl=document.getElementById('score'),prog=document.getElementById('prog');
+function speak(t,lang){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang=lang||'en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function page(p){pg=p;i=0;[0,1,2].forEach(x=>document.getElementById('p'+x).classList.toggle('on',x===p));show()}
+function mode(m){curMode=m;['flip','listen','match','fill','list'].forEach(x=>{document.getElementById(x).classList.toggle('hide',x!==m);document.getElementById('t-'+x).classList.toggle('on',x===m)});show()}
+function show(){answered=false;upd();if(curMode==='flip')showFlip();if(curMode==='listen')showListen();if(curMode==='match')showMatch();if(curMode==='fill')showFill();if(curMode==='list')showList()}
+function next(){i++;if(i>9){i=0;if(pg<2){pg++;[0,1,2].forEach(x=>document.getElementById('p'+x).classList.toggle('on',x===pg))}}show()}
+function prev(){i--;if(i<0)i=9;show()}
+function showFlip(){flipped=false;fnum.textContent='第'+(idx()+1)+'句 / 30 · 点卡片看英文';fzh.textContent=cur()[0];fen.textContent=cur()[1];forig.textContent=cur()[2];fen.classList.add('hide');forig.classList.add('hide')}
+function flipCard(){flipped=!flipped;fen.classList.toggle('hide',!flipped);forig.classList.toggle('hide',!flipped);if(flipped)speak(cur()[1])}
+function pickOpts(){let arr=[idx()];while(arr.length<4){let r=pg*10+Math.floor(Math.random()*10);if(!arr.includes(r))arr.push(r)}return arr.sort(()=>Math.random()-.5)}
+function opts(el){el.innerHTML='';pickOpts().forEach(k=>{let b=document.createElement('button');b.className='opt';b.textContent=D[k][1];b.onclick=()=>{if(answered)return;if(k===idx()){answered=true;b.classList.add('good');score+=10;streak++;speak(D[k][1])}else{b.classList.add('bad');streak=0}upd()};el.appendChild(b)})}
+function showListen(){lzh.textContent=cur()[0];opts(lopts);speak(cur()[0],'zh-CN')}
+function showMatch(){mzh.textContent=cur()[0];opts(mopts)}
+function showFill(){fillzh.textContent=cur()[0];let words=cur()[1].replace(/[,.?]/g,'').split(' ');let wi=words.length>2?1:0;let ans=words[wi];fillen.textContent=words.map((w,j)=>j===wi?'____':w).join(' ');
+let pool=[ans];while(pool.length<4){let r=D[pg*10+Math.floor(Math.random()*10)][1].replace(/[,.?]/g,'').split(' ');let w=r[Math.floor(Math.random()*r.length)];if(!pool.includes(w))pool.push(w)}
+fopts.innerHTML='';pool.sort(()=>Math.random()-.5).forEach(w=>{let b=document.createElement('button');b.className='opt';b.textContent=w;b.onclick=()=>{if(answered)return;if(w===ans){answered=true;b.classList.add('good');score+=10;streak++;fillen.textContent=cur()[1];speak(cur()[1])}else{b.classList.add('bad');streak=0}upd()};fopts.appendChild(b)})}
+function showList(){listbox.innerHTML='';for(let j=0;j<10;j++){let k=pg*10+j;let b=document.createElement('button');b.className='item';b.innerHTML='<span>'+(k+1)+'. '+D[k][0]+'</span><b>'+D[k][1]+'</b>';b.onclick=()=>{i=j;mode('flip')};listbox.appendChild(b)}}
+show();
+</script></body></html>
