@@ -239,7 +239,7 @@ function build(keepIndex){
   dragging = false; progressBar.classList.remove("dragging"); setProgressUI(0);
   DATA.forEach(function(d, i){
     const card = document.createElement("section"); card.className = "card";
-    const file = d.en_file + "?v=vertical-gold1";
+    const file = d.en_file + (d.id === "08-queen-visitors" ? "?v=queenfix1" : "?v=vertical-gold1");
     card.innerHTML =
       '<div class="meta"><div class="no">' + String(i+1).padStart(2,"0") + " / " + DATA.length + '</div>' +
       "<h2 class=\"" + (d.title.length>28?"long":"") + "\">" + d.title + "</h2><p>" + d.person + "</p></div>" +
