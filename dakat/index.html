@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打卡台 v1218-1805今晚计划</title>
+<title>打卡台 v1218-2020单任务罚款</title>
 <meta name="theme-color" content="#3F5C4D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="打卡台"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22short_name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%233F5C4D%22%2C%20%22theme_color%22%3A%20%22%233F5C4D%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252736%2527%2520fill%253D%2527%25233F5C4D%2527/%253E%253Ccircle%2520cx%253D%252796%2527%2520cy%253D%252796%2527%2520r%253D%252758%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523D4A24C%2527%2520stroke-width%253D%252710%2527/%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527118%2527%2520font-size%253D%252764%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523F3EEDC%2527%2520font-family%253D%2527serif%2527%253E%25E6%2589%2593%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
 
 <meta name="claude:search" content="A gamified time-tracking punch-in board in sage green, cream and gold. Type what you did or will do in plain Chinese, such as the last ten minutes or the next five minutes, and it logs the time or starts a countdown; finishing drops gold coins with a chime. Records can be renamed, resized, deleted or undone, and each hour of work earns a three-minute reward ticket. Like a pomodoro timer crossed with a coin game.">
@@ -216,37 +216,67 @@ input,textarea,select{font-size:16px}
 #dpDetail{font-size:13.5px;opacity:.92;min-height:20px;margin-top:2px}
 @media(max-width:420px){#dpPie svg{width:132px;height:132px}}
 
-/* 今晚计划 fine-driven main screen v1218-1805 */
+/* 单任务罚款 v1218-2020单任务罚款 */
 #tonight{border:3px solid var(--gold);text-align:center;padding:20px 16px}
 #tonight .tn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
 #tonight .tn-fine{color:#ffd76e}
+#tonight .tn-counters{margin-top:6px;font-size:15px;opacity:.95}
 #tonight .tn-step{font:700 clamp(30px,8vw,44px)/1.25 "Songti SC","Noto Serif SC",serif;margin:14px 0 4px;overflow-wrap:anywhere}
-#tonight .tn-deadline{opacity:.9;font-size:17px}
+#tonight .tn-deadline{opacity:.9;font-size:16px;line-height:1.5}
 #tonight .tn-count{font:800 clamp(52px,15vw,84px)/1.05 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:8px 0}
 #tonight.late{border-color:#e5484d;background:#4a2326}
 #tonight.late .tn-count,#tonight .tn-late{color:#ff6b6b}
-#tonight .tn-late{font-size:22px;font-weight:900;min-height:30px}
+#tonight .tn-late{font-size:20px;font-weight:900;min-height:28px;line-height:1.4}
 #tnDone{width:100%;font-size:28px;padding:18px;border-radius:999px;margin-top:10px}
-#tonight .tn-list{text-align:left;margin:14px auto 0;max-width:520px;display:grid;gap:6px;font-size:15px}
+#tonight .tn-form{display:grid;gap:10px;max-width:560px;margin:12px auto 0;text-align:left}
+#tonight .tn-form label{font-weight:700;font-size:15px;display:grid;gap:4px}
+#tonight .tn-form input,#tonight .tn-ask input{width:100%;box-sizing:border-box;font-size:18px;padding:14px;border-radius:12px;border:0;background:var(--cream);color:#24331f;margin:0}
+#tnStart{width:100%;font-size:26px;padding:18px;border-radius:999px;margin-top:4px}
+#tonight .tn-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+#tonight .tn-btns button{flex:1 1 150px;padding:16px 10px;font-size:19px;border-radius:999px}
+#tnAbandon{border-color:#e5484d;color:#ffb3b3}
+#tonight .tn-ask{max-width:560px;margin:14px auto 0;padding:14px;border:2px solid #e5484d;border-radius:14px;background:rgba(0,0,0,.2)}
+#tonight .tn-ask .tn-ask-q{font-size:24px;font-weight:900;margin-bottom:10px}
+#tonight .tn-ask button{width:100%;padding:14px;font-size:18px;border-radius:999px;margin-top:10px}
+#tnReset{width:100%;font-size:24px;font-weight:900;padding:18px;border-radius:999px;margin-top:16px;background:transparent;border:3px solid var(--gold);color:var(--cream)}
+#tonight .tn-list{text-align:left;margin:14px auto 0;max-width:560px;display:grid;gap:6px;font-size:15px}
 #tonight .tn-row{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(0,0,0,.18)}
 #tonight .tn-row.cur{outline:2px solid var(--gold);font-weight:800}
 #tonight .tn-row.done{opacity:.65}
-#tonight .tn-src{font-size:12px;opacity:.7;margin-top:10px}
+#tonight .tn-src{font-size:12.5px;opacity:.75;margin-top:10px;line-height:1.6}
 </style></head><body>
-<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1218-1805今晚计划</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button></div></header>
+<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1218-2020单任务罚款</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button></div></header>
 <main>
 <div id="viewMain">
 
-<section id="tonight" aria-label="今晚计划">
- <div class="tn-top"><span>今晚计划 · 罚款驱动</span><span class="tn-fine" id="tnFineTop"></span><span id="tnOnTime"></span></div>
- <div class="tn-step" id="tnStep">读取今晚计划…</div>
- <div class="tn-deadline" id="tnDeadline"></div>
- <div class="tn-count" id="tnCount">--:--</div>
- <div class="tn-late" id="tnLate"></div>
- <button id="tnDone" class="gold" type="button">完成 ✓</button>
- <div class="row"><button id="tnUndo" class="ghost" type="button">撤销上一步</button><button id="tnReload" class="ghost" type="button">重新读表格</button></div>
+<section id="tonight" aria-label="单任务罚款">
+ <div class="tn-top"><span>单任务 · 罚款驱动</span><span class="tn-fine" id="tnFineTop"></span><span id="tnBudget"></span></div>
+ <div class="tn-counters" id="tnCounters"></div>
+ <div id="tnForm" class="tn-form">
+  <div class="tn-step" style="text-align:center">下一件做什么？</div>
+  <div class="tn-deadline" style="text-align:center">现在写、现在开始，点「开始」那一刻才起算。没在计时就不罚。</div>
+  <label>任务名字<input id="tnTaskName" type="text" placeholder="如：处理账户" autocomplete="off" enterkeyhint="next"></label>
+  <label>总共几分钟<input id="tnTaskMin" type="number" min="0" step="any" inputmode="decimal" placeholder="如：30" autocomplete="off" enterkeyhint="next"></label>
+  <label>小步（选填）<input id="tnSubsteps" type="text" placeholder="如：账户1 5, 账户2 5" autocomplete="off" enterkeyhint="go"></label>
+  <div class="hint" style="margin:0">小步一个个倒计时，前一步点「完成」下一步才开始。总分钟减去小步之和，剩下的全给最后一步当缓冲。</div>
+  <button id="tnStart" class="gold" type="button">开始 ▶</button>
+ </div>
+ <div id="tnRun" hidden>
+  <div class="tn-step" id="tnStep"></div>
+  <div class="tn-deadline" id="tnDeadline"></div>
+  <div class="tn-count" id="tnCount">--:--</div>
+  <div class="tn-late" id="tnLate"></div>
+  <button id="tnDone" class="gold" type="button">完成 ✓</button>
+  <div class="tn-btns"><button id="tnChange" class="ghost" type="button">改计划</button><button id="tnAbandon" class="ghost" type="button">放弃（没做 ¥1.5）</button></div>
+ </div>
+ <div id="tnAsk" class="tn-ask" hidden>
+  <div class="tn-ask-q">你现在在做什么？</div>
+  <input id="tnAskInput" type="text" placeholder="写下来，填到下一件" autocomplete="off" enterkeyhint="done">
+  <button id="tnAskGo" class="gold" type="button">就做这个，填到下一件</button>
+ </div>
  <div class="tn-list" id="tnList"></div>
- <div class="tn-src" id="tnSrc"></div>
+ <button id="tnReset" type="button">从现在开始 / 归零</button>
+ <div class="tn-src" id="tnSrc">迟做：超时 ¥0.05/分钟，每步最多 ¥1。没做：点放弃，或超时一倍还没点完成，固定 ¥1.5。改计划：没超时前点，今晚免费 3 次，第 4 次起按没做 ¥1.5。今晚罚款上限 ¥10。罚款记进真钱账并同步表格，手机电脑一样。</div>
 </section>
 <section id="dayPanel" aria-label="今日一览">
  <div class="dp-head"><h2>今日一览</h2><div class="dp-tabs" id="dpTabs"><button type="button" data-dp="today" class="on">今天</button><button type="button" data-dp="yesterday">昨天</button><button type="button" data-dp="week">本周</button></div></div>
@@ -1560,7 +1590,7 @@ let lastPush=0,pushTimer=null;
 function stateSnapshot(){
   return {v:1,updatedAt:Date.now(),clientId,
     S:{cur:S.cur,lastEnd:S.lastEnd,workMin:S.workMin,rmin:S.rmin,used:S.used,over:S.over,scat:S.scat,lastTask:S.lastTask,plan:S.plan,hist:S.hist,wheel:S.wheel,chipOrder:S.chipOrder},IMP:JSON.parse(JSON.stringify(IMP)),
-    X:{keywords:X.keywords,mindTags:X.mindTags,mindInterval:X.mindInterval,mindOn:X.mindOn,nextMindAt:X.nextMindAt,sideTimers:X.sideTimers,catByTask:X.catByTask,manualCat:X.manualCat,packs:(X.packs||[]).map(p=>Object.assign({},p,{items:(p.items||[]).map(it=>{const o=Object.assign({},it);if(o.audio&&String(o.audio).startsWith('data:'))delete o.audio;return o})})),chore:X.chore,star:X.star,missed:X.missed}};
+    X:{keywords:X.keywords,mindTags:X.mindTags,mindInterval:X.mindInterval,mindOn:X.mindOn,nextMindAt:X.nextMindAt,sideTimers:X.sideTimers,catByTask:X.catByTask,manualCat:X.manualCat,packs:(X.packs||[]).map(p=>Object.assign({},p,{items:(p.items||[]).map(it=>{const o=Object.assign({},it);if(o.audio&&String(o.audio).startsWith('data:'))delete o.audio;return o})})),chore:X.chore,star:X.star,missed:X.missed,single:X.single||null}};
 }
 function pushState(force){
   if(!window.__gasReady)return;
@@ -1578,9 +1608,9 @@ function applyState(st){
   if(st.S){['cur','lastEnd','workMin','rmin','used','over','scat','lastTask','plan','hist','wheel','chipOrder'].forEach(k=>{if(st.S[k]!==undefined)S[k]=st.S[k]})}
   if(st.IMP)mergeImp(st.IMP);
   syncImpWheel();
-  if(st.X){['keywords','mindTags','mindInterval','mindOn','nextMindAt','sideTimers','catByTask','manualCat','packs','chore','star','missed'].forEach(k=>{if(st.X[k]!==undefined)X[k]=st.X[k]})}
+  if(st.X){['keywords','mindTags','mindInterval','mindOn','nextMindAt','sideTimers','catByTask','manualCat','packs','chore','star','missed','single'].forEach(k=>{if(st.X[k]!==undefined)X[k]=st.X[k]})}
   DEFAULT_PACKS.forEach(dp=>{if(!X.packs.some(p=>p.id===dp.id))X.packs.push(JSON.parse(JSON.stringify(dp)))});
-  migrateWebPacks();mergeDefaultAudio();saveX();lsSet();render();renderSide();renderPacks();renderChore();
+  migrateWebPacks();mergeDefaultAudio();saveX();lsSet();render();renderSide();renderPacks();renderChore();if(typeof tnRender==='function')tnRender();
   const el=$('sync');if(el)el.textContent='已从表格同步状态 · '+hm(Date.now());
 }
 function fetchState(){
@@ -1985,146 +2015,222 @@ function initX(){
 }
 initX();
 
-/* ===== 今晚计划 fine-driven main screen v1218-1805 =====
-   Plan source: Google Sheet tab「今晚计划」(via existing Apps Script backend).
-   Columns: step, deadline, minutes planned, fine/late min, max fine/step (+45s buffer each).
-   Embedded fallback = Darwin 2026-12-18 plan; seeded to the tab on first open if tab is empty for today. */
-const TN_BUFFER_SEC=45, TN_CAP=10;
-const TN_FALLBACK={date:'2026-12-18',cap:10,steps:[
- {step:'把任务发给 Muse',deadline:'18:15',planned:30,fineRate:0.2,maxFine:2},
- {step:'检查名人页：手机 + 电脑',deadline:'18:45',planned:30,fineRate:0.2,maxFine:2},
- {step:'上传英文视频（iPhone + Android）到 Drive「手机英文视频」',deadline:'19:15',planned:30,fineRate:0.2,maxFine:2},
- {step:'晚饭 + 断食片段',deadline:'19:45',planned:45,fineRate:0.2,maxFine:2},
- {step:'看「贪吃周」要点稿',deadline:'20:30',planned:120,fineRate:0.2,maxFine:2},
- {step:'按顺序发布做好的视频',deadline:'22:30',planned:30,fineRate:0.2,maxFine:2},
- {step:'洗漱',deadline:'23:00',planned:60,fineRate:0.2,maxFine:2},
- {step:'读经',deadline:'24:00',planned:60,fineRate:0.2,maxFine:2}
-]};
-const TN_LS=LS+'_tonight';
-let TN={date:TN_FALLBACK.date,cap:TN_CAP,steps:JSON.parse(JSON.stringify(TN_FALLBACK.steps)),done:{},src:'本地兜底计划（表格还没读到）',updatedAt:0};
-try{const _t=JSON.parse(localStorage.getItem(TN_LS)||'null');if(_t&&_t.steps&&_t.steps.length)TN=Object.assign(TN,_t)}catch(_){}
-function tnSave(){try{localStorage.setItem(TN_LS,JSON.stringify(TN))}catch(_){}}
-function tnDeadlineMs(st){
-  const m=String(st.deadline||'').match(/(\d{1,2}):(\d{2})/);if(!m)return 0;
-  const d=String(TN.date||today()).split('-').map(Number);
-  return Date.UTC(d[0],d[1]-1,d[2],Number(m[1]),Number(m[2]))-570*60000; /* Darwin ACST UTC+9:30 */
+/* ===== 单任务罚款 v1218-2020单任务罚款 =====
+   No fixed evening plan. One task is entered right before starting; the clock
+   starts when 开始 is pressed. Substeps count down one by one; leftover minutes
+   (total - substeps sum) go to the last step as buffer.
+   Fines: 迟做 ¥0.05/min over, max ¥1/step. 没做 (放弃, or elapsed >= 2x planned
+   without 完成) flat ¥1.5. 改计划 before time is up: 3 free/evening, 4th+ = 没做 ¥1.5.
+   Evening cap ¥10. Nothing counts while no task is running.
+   State lives in X.single -> existing STATE sync (状态 tab) so phone+computer match,
+   reset time included. Fines go through postMoney -> 真钱账, plus a structured
+   SINGLE_FINE / SINGLE_RESET row in the 今晚计划 tab. Sheet rows are never deleted. */
+const TN_CAP=10,TN_LATE_RATE=0.05,TN_LATE_MAX=1,TN_NOTDONE=1.5,TN_FREE_CHANGE=3;
+function tnFresh(now){return {resetAt:now||Date.now(),date:today(),fined:0,counts:{late:0,notdone:0,change:0},cur:null,history:[],askPending:false}}
+function tnState(){
+  if(!X.single||typeof X.single!=='object')X.single=tnFresh();
+  const s=X.single;
+  if(!s.counts||typeof s.counts!=='object')s.counts={late:0,notdone:0,change:0};
+  ['late','notdone','change'].forEach(k=>{s.counts[k]=Number(s.counts[k])||0});
+  s.fined=Number(s.fined)||0;
+  if(!Array.isArray(s.history))s.history=[];
+  if(!s.resetAt)s.resetAt=Date.now();
+  if(!s.date)s.date=today();
+  return s;
 }
-function tnIdx(){for(let i=0;i<TN.steps.length;i++)if(!TN.done[i])return i;return -1}
-function tnFined(){return r2(Object.values(TN.done).reduce((a,x)=>a+(Number(x.fine)||0),0))}
-function tnLive(i,now){
-  const st=TN.steps[i];if(!st)return{overMin:0,fine:0,leftMs:0};
-  const dl=tnDeadlineMs(st)+TN_BUFFER_SEC*1000;
-  const overMin=Math.max(0,(now-dl)/60000);
-  const capLeft=Math.max(0,(Number(TN.cap)||TN_CAP)-tnFined());
-  const fine=r2(Math.min(Number(st.maxFine)||2,overMin*(Number(st.fineRate)||0.2),capLeft));
-  return{overMin,fine,leftMs:dl-now,dl};
+function tnSave(push){saveX();if(push)pushState(true)}
+function tnCapLeft(){return Math.max(0,r2(TN_CAP-tnState().fined))}
+function tnCharge(raw){const amt=r2(Math.min(Math.max(0,Number(raw)||0),tnCapLeft()));const s=tnState();s.fined=r2(s.fined+amt);return amt}
+function tnFmtMin(m){m=Math.round((Number(m)||0)*100)/100;return m+'分钟'}
+function tnFmtClock(ms){const a=Math.ceil(Math.abs(ms)/1000),h=Math.floor(a/3600),m=Math.floor(a%3600/60),sec=a%60;return (h?h+':'+pad(m):m)+':'+pad(sec)}
+function tnHist(text,kind,fine,now){const s=tnState();s.history.push({ts:now||Date.now(),text,kind:kind||'',fine:Number(fine)||0});if(s.history.length>60)s.history=s.history.slice(-60)}
+function tnParseSubsteps(text){
+  const parts=String(text||'').split(/[,，、;；\n]+/).map(x=>x.trim()).filter(Boolean);
+  const out=[];
+  for(const part of parts){
+    const m=part.match(/^(.*?)[\s:：]*(\d+(?:\.\d+)?)\s*(?:分钟|分|min(?:utes?)?)?$/i);
+    if(!m||!(Number(m[2])>0))return {error:'小步「'+part+'」没看懂：写成「账户1 5」这样（名字 空格 分钟），小步之间用逗号分开'};
+    out.push({name:(m[1]||'').trim()||('第'+(out.length+1)+'步'),min:Number(m[2])});
+  }
+  return {steps:out};
 }
-function tnFmt(ms){const a=Math.ceil(Math.abs(ms)/1000),h=Math.floor(a/3600),m=Math.floor(a%3600/60),sec=a%60;
-  return (h?h+':'+pad(m):m)+':'+pad(sec)}
+function tnLogFine(kind,taskName,step,planMin,actualMin,rawAmt,chargedAmt,reason,now){
+  const s=tnState();
+  const rec={id:'singlefine_'+s.resetAt+'_'+(s.cur?s.cur.id:'x')+'_'+(step?step.idx:0)+'_'+kind,
+    date:today(),time:hm(now),ts:now,
+    task:'[单任务·'+kind+'] '+taskName+(step&&step.name!==taskName?' — '+step.name:''),
+    planMin,actualMin:r2(actualMin),amt:chargedAmt,type:'FINE',fineKind:kind,
+    reason:kind+'：'+reason+(rawAmt>chargedAmt?'（今晚已达¥10上限，实际记¥'+chargedAmt.toFixed(2)+'）':'')};
+  FINES.push(rec);saveFines();postMoney(rec);updateMoneyTop();
+  postTab('今晚计划','SINGLE_FINE',rec.task,
+    JSON.stringify({fineKind:kind,type:kind,task:taskName,step:step?step.name:'',planMin,actualMin:rec.actualMin,rawAmt,amt:chargedAmt,reason:rec.reason,resetAt:s.resetAt,date:today(),ts:now,counts:s.counts,fined:s.fined}),
+    chargedAmt,{id:rec.id+'_tab',l1:kind,l2:planMin,l3:chargedAmt});
+  return rec;
+}
+function tnCurStep(){const s=tnState();return s.cur?s.cur.steps[s.cur.idx]:null}
+function tnStart(name,totalMin,subText){
+  const s=tnState();
+  if(s.cur){pop('已经有一件在计时，先完成、放弃或改计划');return false}
+  name=String(name||'').trim();totalMin=Number(totalMin);
+  if(!name){pop('先写任务名字');const el=$('tnTaskName');if(el)el.focus();return false}
+  if(!(totalMin>0)){pop('写一下总共几分钟');const el=$('tnTaskMin');if(el)el.focus();return false}
+  const parsed=tnParseSubsteps(subText);
+  if(parsed.error){pop(parsed.error);return false}
+  const subs=parsed.steps,sum=r2(subs.reduce((a,x)=>a+x.min,0));
+  if(sum>totalMin){pop('小步加起来 '+tnFmtMin(sum)+'，超过总共 '+tnFmtMin(totalMin)+'，改一下再开始');return false}
+  const buffer=r2(totalMin-sum),now=Date.now();
+  const steps=!subs.length
+    ?[{name,baseMin:totalMin,bufferMin:0,plannedMin:totalMin}]
+    :subs.map((x,i)=>({name:x.name,baseMin:x.min,bufferMin:i===subs.length-1?buffer:0,plannedMin:r2(x.min+(i===subs.length-1?buffer:0))}));
+  steps.forEach((st,i)=>Object.assign(st,{idx:i,status:i===0?'run':'wait',startedAt:i===0?now:0,endedAt:0,overMin:0,fine:0}));
+  s.cur={id:'t'+now+'_'+Math.random().toString(36).slice(2,7),name,totalMin,startedAt:now,idx:0,steps};
+  s.askPending=false;
+  tnHist('开始：'+name+'（共'+tnFmtMin(totalMin)+(subs.length?'，'+subs.length+'小步，缓冲'+tnFmtMin(buffer)+'给最后一步':'')+'）','开始',0,now);
+  tnSave(true);tnRender();
+  pop('开始：'+name+'，第一步「'+steps[0].name+'」'+tnFmtMin(steps[0].plannedMin));
+  return true;
+}
+function tnDone(){
+  const s=tnState(),cur=s.cur;if(!cur)return;
+  const st=cur.steps[cur.idx],now=Date.now(),elapsed=(now-st.startedAt)/60000;
+  if(elapsed>=st.plannedMin*2){tnNotDone('超时一倍还没点完成');return}
+  const over=Math.max(0,elapsed-st.plannedMin);
+  st.endedAt=now;st.overMin=r2(over);
+  let msg;
+  if(over>0){
+    const raw=Math.min(TN_LATE_MAX,over*TN_LATE_RATE),amt=tnCharge(raw);
+    st.fine=amt;st.status='late';s.counts.late++;
+    tnLogFine('迟做',cur.name,st,st.plannedMin,elapsed,raw,amt,'迟了'+over.toFixed(1)+'分钟，¥0.05/分钟，本步最多¥1',now);
+    msg='迟做：'+st.name+'，罚 ¥'+amt.toFixed(2);
+  }else{st.status='done';msg='准时完成：'+st.name}
+  tnHist(msg,st.status==='late'?'迟做':'完成',st.fine,now);
+  if(cur.idx+1<cur.steps.length){
+    cur.idx++;const nx=cur.steps[cur.idx];nx.status='run';nx.startedAt=now;
+    tnSave(true);tnRender();pop(msg+'。下一步「'+nx.name+'」'+tnFmtMin(nx.plannedMin)+'，开始计时');
+  }else{
+    s.cur=null;tnHist('整件完成：'+cur.name,'完成',0,now);
+    tnSave(true);tnRender();pop(msg+'。整件完成：'+cur.name);
+  }
+}
+function tnNotDone(reason){
+  const s=tnState(),cur=s.cur;if(!cur)return;
+  const st=cur.steps[cur.idx],now=Date.now(),elapsed=(now-st.startedAt)/60000;
+  st.status='notdone';st.endedAt=now;st.overMin=r2(Math.max(0,elapsed-st.plannedMin));
+  const amt=tnCharge(TN_NOTDONE);st.fine=amt;s.counts.notdone++;
+  tnLogFine('没做',cur.name,st,st.plannedMin,elapsed,TN_NOTDONE,amt,reason+'，没做固定罚¥1.5（不按分钟）',now);
+  tnHist('没做：'+st.name+'，罚 ¥'+amt.toFixed(2),'没做',amt,now);
+  cur.steps.forEach(x=>{if(x.status==='wait')x.status='skip'});
+  s.cur=null;s.askPending=true;
+  tnSave(true);tnRender();
+  pop('没做：'+st.name+'，罚 ¥'+amt.toFixed(2)+'。你现在在做什么？');
+  const inp=$('tnAskInput');if(inp)inp.focus();
+}
+function tnChange(){
+  const s=tnState(),cur=s.cur;if(!cur)return;
+  const st=cur.steps[cur.idx],now=Date.now(),elapsed=(now-st.startedAt)/60000;
+  if(elapsed>=st.plannedMin*2){tnNotDone('超时一倍还没点完成');return}
+  if(elapsed>=st.plannedMin){pop('已经超时，不能改计划了：完成按迟做罚（最多¥1），放弃按没做罚¥1.5');return}
+  s.counts.change++;
+  const free=s.counts.change<=TN_FREE_CHANGE;
+  let amt=0;
+  if(!free){amt=tnCharge(TN_NOTDONE);s.counts.notdone++}
+  st.status='changed';st.endedAt=now;st.fine=amt;
+  tnLogFine('改计划',cur.name,st,st.plannedMin,elapsed,free?0:TN_NOTDONE,amt,
+    free?('第'+s.counts.change+'次改计划，今晚免费'+TN_FREE_CHANGE+'次内，不罚')
+        :('第'+s.counts.change+'次改计划，免费次数用完，按没做罚¥1.5'),now);
+  tnHist('改计划：'+st.name+(free?'（免费，今晚还剩'+(TN_FREE_CHANGE-s.counts.change)+'次）':'（按没做罚 ¥'+amt.toFixed(2)+'）'),'改计划',amt,now);
+  cur.steps.forEach(x=>{if(x.status==='wait')x.status='skip'});
+  s.cur=null;
+  tnSave(true);tnRender();
+  pop(free?'已改计划，不罚。今晚免费改计划还剩 '+(TN_FREE_CHANGE-s.counts.change)+' 次，写好下一件再开始'
+          :'第 '+s.counts.change+' 次改计划，按没做罚 ¥'+amt.toFixed(2)+'。写好下一件再开始');
+}
+function tnReset(skipConfirm){
+  if(!skipConfirm&&!confirm('从现在开始，全部归零？\n今晚罚款、计数、正在计时的任务都清掉，预算回到¥10，免费改计划回到3次。\n表格里的旧记录不会删。'))return false;
+  const now=Date.now();
+  X.single=tnFresh(now);
+  ['tnTaskName','tnTaskMin','tnSubsteps','tnAskInput'].forEach(id=>{const el=$(id);if(el)el.value=''});
+  postTab('今晚计划','SINGLE_RESET','从现在开始 / 归零',
+    JSON.stringify({resetAt:now,date:today(),cap:TN_CAP,freeChange:TN_FREE_CHANGE}),
+    0,{id:'singlereset_'+now,l1:'归零',l2:TN_CAP,l3:TN_FREE_CHANGE});
+  tnSave(true);tnRender();
+  pop('已归零：罚款 ¥0.00，今晚还剩可罚 ¥10.00，免费改计划 3 次');
+  return true;
+}
 function tnRender(){
   const box=$('tonight');if(!box)return;
-  const now=Date.now(),i=tnIdx(),live=i>=0?tnLive(i,now):{overMin:0,fine:0,leftMs:0};
-  const total=r2(Math.min(Number(TN.cap)||TN_CAP,tnFined()+live.fine));
-  const onTime=Object.values(TN.done).filter(x=>x.onTime).length;
-  $('tnFineTop').textContent='今晚罚款 ¥'+total.toFixed(2)+' / 上限 ¥'+(Number(TN.cap)||TN_CAP).toFixed(2);
-  $('tnOnTime').textContent='准时完成 '+onTime+' / '+TN.steps.length+' 步';
-  box.classList.toggle('late',i>=0&&live.overMin>0);
-  if(i<0){
-    $('tnStep').textContent='今晚全部完成 🎉';
-    $('tnDeadline').textContent='总罚款 ¥'+tnFined().toFixed(2)+'，准时 '+onTime+' 步';
-    $('tnCount').textContent='✓';$('tnLate').textContent='';
-    $('tnDone').hidden=true;
+  const s=tnState(),cur=s.cur,now=Date.now();
+  $('tnFineTop').textContent='今晚罚款 ¥'+s.fined.toFixed(2)+' / 上限 ¥'+TN_CAP.toFixed(2);
+  $('tnBudget').textContent='今晚还剩可罚 ¥'+tnCapLeft().toFixed(2);
+  const freeLeft=Math.max(0,TN_FREE_CHANGE-s.counts.change);
+  $('tnCounters').textContent='迟做 '+s.counts.late+' · 没做 '+s.counts.notdone+' · 改计划 '+s.counts.change+'（免费剩 '+freeLeft+'/'+TN_FREE_CHANGE+'）';
+  $('tnForm').hidden=!!cur;
+  $('tnRun').hidden=!cur;
+  $('tnAsk').hidden=!(s.askPending&&!cur);
+  let late=false;
+  if(cur){
+    const st=cur.steps[cur.idx],elapsed=(now-st.startedAt)/60000,over=elapsed-st.plannedMin;
+    late=over>0;
+    $('tnStep').textContent=(cur.steps.length>1?'第 '+(cur.idx+1)+'/'+cur.steps.length+' 步：':'')+st.name;
+    $('tnDeadline').textContent='任务「'+cur.name+'」共'+tnFmtMin(cur.totalMin)+' · 本步计划 '+tnFmtMin(st.plannedMin)
+      +(st.bufferMin>0?'（小步'+tnFmtMin(st.baseMin)+' + 缓冲'+tnFmtMin(st.bufferMin)+'）':'')
+      +' · '+hm(st.startedAt)+' 开始 · 迟做 ¥0.05/分钟（最多¥1）· 超一倍算没做 ¥1.5';
+    $('tnCount').textContent=(over<=0?'还剩 ':'已超 ')+tnFmtClock(st.plannedMin*60000-(now-st.startedAt));
+    if(over>0){
+      const liveFine=r2(Math.min(TN_LATE_MAX,over*TN_LATE_RATE,tnCapLeft()));
+      const toNotDone=Math.max(0,st.plannedMin*2-elapsed);
+      $('tnLate').textContent='已迟 '+over.toFixed(1)+' 分钟 · 现在完成罚 ¥'+liveFine.toFixed(2)+' · 再 '+toNotDone.toFixed(1)+' 分钟不完成算没做 ¥1.5';
+      $('tnDone').textContent='完成 ✓（迟做罚 ¥'+liveFine.toFixed(2)+'）';
+    }else{
+      $('tnLate').textContent='';
+      $('tnDone').textContent='完成 ✓';
+    }
+    $('tnChange').textContent=freeLeft>0?'改计划（免费剩 '+freeLeft+' 次）':'改计划（按没做 ¥1.5）';
+    $('tnList').innerHTML=cur.steps.map((x,j)=>{
+      const right=x.status==='run'?'← 现在 · 计划'+tnFmtMin(x.plannedMin)
+        :x.status==='wait'?'计划'+tnFmtMin(x.plannedMin)+(x.bufferMin>0?'（含缓冲'+tnFmtMin(x.bufferMin)+'）':'')
+        :x.status==='done'?'✓ 准时'
+        :x.status==='late'?'✓ 迟做'+x.overMin+'分 罚¥'+Number(x.fine).toFixed(2)
+        :x.status==='notdone'?'✗ 没做 罚¥'+Number(x.fine).toFixed(2)
+        :x.status==='changed'?'改计划'+(x.fine>0?' 罚¥'+Number(x.fine).toFixed(2):'（免费）')
+        :'没轮到，不罚';
+      return '<div class="tn-row'+(j===cur.idx?' cur':'')+(x.status!=='run'&&x.status!=='wait'?' done':'')+'"><span>'+esc(x.name)+'</span><span>'+right+'</span></div>';
+    }).join('');
   }else{
-    const st=TN.steps[i];
-    $('tnStep').textContent='第 '+(i+1)+' 步：'+st.step;
-    $('tnDeadline').textContent='截止 '+st.deadline+'（含 45 秒缓冲）· 计划 '+st.planned+' 分钟 · 迟到 ¥'+st.fineRate+'/分钟 · 本步最多罚 ¥'+st.maxFine;
-    $('tnCount').textContent=(live.leftMs>=0?'还剩 ':'已超 ')+tnFmt(live.leftMs);
-    $('tnLate').textContent=live.overMin>0?('已迟到 '+live.overMin.toFixed(1)+' 分钟 · 正在罚 ¥'+live.fine.toFixed(2)):'';
-    $('tnDone').hidden=false;
-    $('tnDone').textContent='完成 ✓'+(live.fine>0?'（罚 ¥'+live.fine.toFixed(2)+'）':'');
+    $('tnList').innerHTML=s.history.slice().reverse().map(h=>
+      '<div class="tn-row"><span>'+hm(h.ts)+' '+esc(h.text)+'</span><span>'+(h.fine>0?'罚¥'+Number(h.fine).toFixed(2):'')+'</span></div>').join('');
   }
-  $('tnList').innerHTML=TN.steps.map((st,j)=>{
-    const d=TN.done[j];
-    const right=d?(d.onTime?'✓ 准时 '+d.finish:'✓ '+d.finish+' 迟'+Number(d.overMin).toFixed(1)+'分 罚¥'+Number(d.fine).toFixed(2)):(j===i?'← 现在':'');
-    return '<div class="tn-row'+(j===i?' cur':'')+(d?' done':'')+'"><span>'+st.deadline+' '+esc(st.step)+'</span><span>'+right+'</span></div>';
-  }).join('');
-  $('tnSrc').textContent='计划来源：'+TN.src+' · 表格「今晚计划」改了会自动更新（每分钟 / 回到页面时重读）· 原打卡台在下面，刷视频/奖励币/今日一览照常';
+  box.classList.toggle('late',late);
 }
-function tnSeedSheet(){
-  if(TN.date!==today())return;
-  const key=TN_LS+'_seeded_'+TN.date;
-  try{if(localStorage.getItem(key))return;localStorage.setItem(key,'1')}catch(_){}
-  postTab('今晚计划','PLAN_HEADER','step|deadline|minutes planned|fine/late min|max fine/step',
-    JSON.stringify({columns:['step','deadline','minutes planned','fine/late min','max fine/step'],bufferSec:TN_BUFFER_SEC,cap:TN.cap,date:TN.date}),
-    TN.steps.length,{id:'plan_header_'+TN.date.replace(/-/g,'')});
-  TN.steps.forEach((st,i)=>{
-    postTab('今晚计划','PLAN_STEP',st.step,
-      JSON.stringify({step:st.step,deadline:st.deadline,'minutes planned':st.planned,'fine/late min':st.fineRate,'max fine/step':st.maxFine,bufferSec:TN_BUFFER_SEC,cap:TN.cap,date:TN.date,order:i,updatedAt:Date.now()}),
-      st.planned,{id:'plan_'+TN.date.replace(/-/g,'')+'_'+i,l1:st.deadline,l2:st.planned,l3:st.fineRate+'/'+st.maxFine});
-  });
-}
-function tnApplyRows(rows){
-  if(!Array.isArray(rows))return false;
-  let best=null;const doneFromSheet={};
-  rows.forEach(r=>{
-    let note=null;try{note=typeof r.note==='string'?JSON.parse(r.note):r.note}catch(_){}
-    if(r.cat==='PLAN_STEP'){
-      const st=note&&note.step?{step:note.step,deadline:note.deadline,planned:Number(note['minutes planned']||note.planned)||0,
-        fineRate:Number(note['fine/late min']||note.fineRate)||0.2,maxFine:Number(note['max fine/step']||note.maxFine)||2,
-        order:Number(note.order)||0,date:note.date,cap:Number(note.cap)||TN_CAP,updatedAt:Number(note.updatedAt)||0}
-        :(r.step?{step:r.step,deadline:r.deadline,planned:Number(r['minutes planned'])||0,fineRate:Number(r['fine/late min'])||0.2,maxFine:Number(r['max fine/step'])||2,order:0,date:r.date,cap:TN_CAP,updatedAt:0}:null);
-      if(!st||st.date!==today())return;
-      if(!best||st.updatedAt>best.updatedAt)best={updatedAt:st.updatedAt,date:st.date,cap:st.cap,steps:[]};
-      if(st.updatedAt===best.updatedAt)best.steps.push(st);
-    }
-    if(r.cat==='PLAN_DONE'&&note&&note.date===today()&&note.idx!=null){
-      doneFromSheet[note.idx]={finish:note.finish,overMin:Number(note.overMin)||0,fine:Number(note.fine)||0,onTime:!!note.onTime};
-    }
-  });
-  let changed=false;
-  if(best&&best.steps.length&&best.updatedAt>=(TN.updatedAt||0)){
-    best.steps.sort((a,b)=>a.order-b.order);
-    TN.steps=best.steps.map(({step,deadline,planned,fineRate,maxFine})=>({step,deadline,planned,fineRate,maxFine}));
-    TN.date=best.date;TN.cap=best.cap;TN.updatedAt=best.updatedAt;
-    TN.src='Google Sheet「今晚计划」';changed=true;
+function tnTick(){
+  const s=tnState();
+  if(!s.cur&&s.date!==today()){X.single=tnFresh();tnSave(true);tnRender();return}
+  const cur=s.cur;
+  if(cur){
+    const st=cur.steps[cur.idx];
+    if(st&&st.status==='run'&&(Date.now()-st.startedAt)>=st.plannedMin*2*60000){tnNotDone('超时一倍还没点完成');return}
   }
-  Object.keys(doneFromSheet).forEach(k=>{if(!TN.done[k]){TN.done[k]=doneFromSheet[k];changed=true}});
-  if(changed){tnSave();tnRender()}
-  return !!(best&&best.steps.length);
-}
-function tnLoadSheet(){
-  if(!window.__gasReady)return;
-  fetch(GAS_URL).then(r=>r.json()).then(rows=>{
-    const had=tnApplyRows(rows);
-    if(!had&&TN.date===today()){TN.src='本地兜底计划（已写入表格「今晚计划」）';tnSeedSheet();tnSave();tnRender()}
-  }).catch(()=>{});
-}
-$('tnDone').onclick=()=>{
-  const i=tnIdx();if(i<0)return;
-  const now=Date.now(),st=TN.steps[i],live=tnLive(i,now);
-  const rec={finish:hm(now),overMin:Math.round(live.overMin*100)/100,fine:live.fine,onTime:live.overMin<=0};
-  TN.done[i]=rec;tnSave();
-  const fineRec={id:'planfine_'+now+'_'+i,date:today(),time:hm(now),ts:now,
-    task:'[今晚计划] '+st.step,planMin:st.planned,actualMin:Math.round(live.overMin*100)/100,
-    amt:live.fine,type:live.fine>0?'FINE':'PLAN_DONE',
-    reason:live.overMin>0?('迟到'+rec.overMin+'分钟（截止'+st.deadline+'+45秒缓冲），¥'+st.fineRate+'/分钟，本步上限¥'+st.maxFine):('准时完成（截止'+st.deadline+'）')};
-  FINES.push(fineRec);saveFines();postMoney(fineRec);updateMoneyTop();
-  postTab('今晚计划','PLAN_DONE',st.step,
-    JSON.stringify({date:TN.date,idx:i,step:st.step,deadline:st.deadline,finish:rec.finish,overMin:rec.overMin,fine:rec.fine,onTime:rec.onTime}),
-    rec.overMin,{id:'plandone_'+TN.date.replace(/-/g,'')+'_'+i+'_'+now,l1:rec.finish,l2:rec.overMin,l3:rec.fine});
   tnRender();
-  pop(rec.onTime?'准时完成：'+st.step:'完成：'+st.step+'，罚 ¥'+live.fine.toFixed(2)+'（已记真钱账）');
+}
+$('tnStart').onclick=()=>tnStart($('tnTaskName').value,$('tnTaskMin').value,$('tnSubsteps').value);
+$('tnSubsteps').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('tnStart').click()}};
+$('tnDone').onclick=tnDone;
+$('tnAbandon').onclick=()=>tnNotDone('点了放弃');
+$('tnChange').onclick=tnChange;
+$('tnReset').onclick=()=>tnReset(false);
+$('tnAskGo').onclick=()=>{
+  const v=$('tnAskInput').value.trim(),s=tnState();
+  if(v){$('tnTaskName').value=v;tnHist('现在在做：'+v,'',0,Date.now())}
+  s.askPending=false;$('tnAskInput').value='';
+  tnSave(true);tnRender();
+  const el=$('tnTaskMin');if(el)el.focus();
+  pop(v?'好，就做「'+v+'」：写几分钟，点开始':'写好下一件，点开始');
 };
-$('tnUndo').onclick=()=>{
-  const ks=Object.keys(TN.done).map(Number);if(!ks.length){pop('还没有完成的步骤');return}
-  delete TN.done[Math.max(...ks)];tnSave();tnRender();pop('已撤销上一步（真钱账里的记录如需改，去真钱账处理）');
-};
-$('tnReload').onclick=()=>{tnLoadSheet();pop('重新读表格「今晚计划」…')};
-tnRender();tnLoadSheet();
-setInterval(tnRender,1000);
-setInterval(tnLoadSheet,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)tnLoadSheet()});
-window.addEventListener('focus',tnLoadSheet);
+window.__tnSingle={state:tnState,parse:tnParseSubsteps,start:tnStart,done:tnDone,abandon:()=>tnNotDone('点了放弃'),change:tnChange,reset:tnReset,tick:tnTick,render:tnRender,capLeft:tnCapLeft};
+tnTick();
+setInterval(tnTick,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tnTick()});
+window.addEventListener('focus',tnTick);
 
 }
 </script>
