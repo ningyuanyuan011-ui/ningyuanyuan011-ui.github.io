@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>饮食熏习 · 贪吃周</title><style>
+*{box-sizing:border-box}body{margin:0;background:#17332e;color:#F3EEDC;font-family:"Noto Serif SC","PingFang SC",serif}
+header{position:fixed;top:0;left:0;right:0;padding:12px;text-align:center;background:rgba(23,51,46,.94);z-index:5}
+header b{color:#FFC83D;font-size:22px}header div{font-size:13px;opacity:.85;margin-top:3px}
+main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory}
+section{min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 14px 28px;text-align:center}
+video{width:min(92vw,430px);max-height:76dvh;aspect-ratio:9/16;object-fit:contain;border:3px solid #FFC83D;border-radius:24px;background:#000}
+h2{color:#FFC83D;margin:14px 0 4px;font-size:22px}.zh{opacity:.9;font-size:15px}
+button{background:#FFC83D;color:#17332e;border:0;border-radius:999px;padding:10px 26px;font-size:17px;font-weight:700;margin-top:10px}
+</style></head><body>
+<header><b>饮食熏习 · 贪吃周</b><div>吃饭时刷这个 · 精准对峙贪吃 · 13条</div></header>
+<main id="feed"></main>
+<script>
+const CLIPS=[
+["videos/01-when-you-eat.mp4","01 · 什么时候吃，和吃什么一样重要","Andrew Huberman · 41秒"],
+["videos/02-40-teaspoons.mp4","02 · 每天40茶匙糖","That Sugar Film 官方预告 · 35秒"],
+["videos/03-same-calories.mp4","03 · 热量一样，却吃不饱","That Sugar Film 官方预告 · 36秒"],
+["videos/04-fatty-liver.mp4","04 · 几周就脂肪肝","That Sugar Film 官方预告 · 26秒"],
+["videos/05-healthy-breakfast.mp4","05 · 健康早餐21茶匙糖","That Sugar Film 官方片段 · 20秒"],
+["videos/06-breakfast-sugar.mp4","06 · 早餐近20茶匙糖","That Sugar Film 整片 · 49秒"],
+["videos/07-four-apples.mp4","07 · 四只苹果一杯汁","That Sugar Film 整片 · 65秒"],
+["videos/08-12-days.mp4","08 · 12天胖3.2公斤","That Sugar Film 整片 · 53秒"],
+["videos/09-insulin.mp4","09 · 胰岛素关掉燃脂","That Sugar Film 整片 · 54秒"],
+["videos/10-sugar-crash.mp4","10 · 血糖崩了更想吃糖","That Sugar Film 整片 · 60秒"],
+["videos/11-mattson-bdnf.mp4","11 · 断食让大脑长新连接","Mark Mattson TEDx · 51秒"],
+["videos/12-mattson-ketones.mp4","12 · 酮体给神经元更多能量","Mark Mattson TEDx · 51秒"],
+["videos/13-mattson-repair.mp4","13 · 轻微压力让细胞修复DNA","Mark Mattson TEDx · 46秒"],
+];
+const feed=document.getElementById('feed');
+CLIPS.forEach((c,i)=>{
+ const s=document.createElement('section');
+ s.innerHTML=`<video src="${c[0]}" controls playsinline preload="${i<2?'auto':'metadata'}"></video><h2>${c[1]}</h2><div class="zh">${c[2]} · 上滑下一条 ↑</div>`;
+ feed.appendChild(s);
+});
+const end=document.createElement('section');
+end.innerHTML=`<h2>刷完了</h2><div class="zh">13条刷完了，后面还会继续加。</div><button onclick="feed.scrollTo({top:0,behavior:'smooth'})">回到第一条</button>`;
+feed.appendChild(end);
+const vids=[...feed.querySelectorAll('video')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{
+ const v=e.target.querySelector('video'); if(!v)return;
+ if(e.isIntersecting&&e.intersectionRatio>0.6){vids.forEach(o=>{if(o!==v)o.pause()});v.play().catch(()=>{})}
+ else v.pause();
+})},{root:feed,threshold:[0.6]});
+[...feed.children].forEach(s=>io.observe(s));
+vids.forEach((v,i)=>v.addEventListener('ended',()=>{
+ const n=feed.children[i+1]; if(n)n.scrollIntoView({behavior:'smooth'});
+}));
+document.addEventListener('keydown',e=>{
+ const i=Math.round(feed.scrollTop/innerHeight);
+ if(e.key==='ArrowDown'&&feed.children[i+1])feed.children[i+1].scrollIntoView({behavior:'smooth'});
+ if(e.key==='ArrowUp'&&feed.children[i-1])feed.children[i-1].scrollIntoView({behavior:'smooth'});
+});
+</script></body></html>
