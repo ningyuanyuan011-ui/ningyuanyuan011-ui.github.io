@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打卡台 v1218-2020单任务罚款</title>
+<title>打卡台 v1219-2240转盘自选</title>
 <meta name="theme-color" content="#3F5C4D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="打卡台"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22short_name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%233F5C4D%22%2C%20%22theme_color%22%3A%20%22%233F5C4D%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252736%2527%2520fill%253D%2527%25233F5C4D%2527/%253E%253Ccircle%2520cx%253D%252796%2527%2520cy%253D%252796%2527%2520r%253D%252758%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523D4A24C%2527%2520stroke-width%253D%252710%2527/%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527118%2527%2520font-size%253D%252764%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523F3EEDC%2527%2520font-family%253D%2527serif%2527%253E%25E6%2589%2593%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
 
 <meta name="claude:search" content="A gamified time-tracking punch-in board in sage green, cream and gold. Type what you did or will do in plain Chinese, such as the last ten minutes or the next five minutes, and it logs the time or starts a countdown; finishing drops gold coins with a chime. Records can be renamed, resized, deleted or undone, and each hour of work earns a three-minute reward ticket. Like a pomodoro timer crossed with a coin game.">
@@ -216,7 +216,7 @@ input,textarea,select{font-size:16px}
 #dpDetail{font-size:13.5px;opacity:.92;min-height:20px;margin-top:2px}
 @media(max-width:420px){#dpPie svg{width:132px;height:132px}}
 
-/* 单任务罚款 v1218-2020单任务罚款 */
+/* 单任务罚款 v1219-2240转盘自选 */
 #tonight{border:3px solid var(--gold);text-align:center;padding:20px 16px}
 #tonight .tn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
 #tonight .tn-fine{color:#ffd76e}
@@ -245,7 +245,7 @@ input,textarea,select{font-size:16px}
 #tonight .tn-row.done{opacity:.65}
 #tonight .tn-src{font-size:12.5px;opacity:.75;margin-top:10px;line-height:1.6}
 </style></head><body>
-<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1218-2020单任务罚款</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button></div></header>
+<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1219-2240转盘自选</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button></div></header>
 <main>
 <div id="viewMain">
 
@@ -312,7 +312,7 @@ input,textarea,select{font-size:16px}
 <section id="wsec" hidden>
  <h2>转盘</h2>
  <div class="wheelbox"><svg viewBox="0 0 400 400"><g id="wheelG"></g></svg><svg class="ptr" id="ptr" width="30" height="40" viewBox="0 0 30 40"><path d="M15 38 3 6a12 12 0 0 1 24 0z" fill="#f4d98a" stroke="#24342a" stroke-width="2"/></svg><button class="spin" id="spinBtn">转</button></div>
- <div class="note">转盘上的事和分钟（随时改）</div>
+ <div class="note">勾选现在要转的，不勾的不上转盘</div><div class="row"><button class="ghost" id="wAll">全选</button><button class="ghost" id="wNone">全不选</button></div>
  <div id="eList"></div>
  <div class="row"><button class="ghost" id="eAdd">＋ 加一项</button><button class="ghost" id="wClose">收起转盘</button></div>
 </section>
@@ -872,15 +872,15 @@ if(window.claude&&claude.use){claude.use('db').then(d=>{if(!d){$('sync').textCon
 const W0=[{t:'年度报告',m:15},{t:'晚会整理',m:10},{t:'Suno 换词',m:10},{t:'读经',m:10},{t:'英文',m:10},{t:'回邮件',m:5}];
 if(!Array.isArray(S.wheel))S.wheel=W0.map(x=>Object.assign({},x));syncImpWheel();
 const COLS=['#3f604c','#4c705a','#365645','#45684f'];let rot=0,spinning=false;
-function drawWheel(hi){syncImpWheel();const W=(S.wheel||[]).filter(x=>String(x.t).trim()),n=W.length||1,R=186,st=2*Math.PI/n,o=['<circle cx="200" cy="200" r="194" fill="#24342a" stroke="#e0b54f" stroke-width="2"/>'];
+function drawWheel(hi){syncImpWheel();const W=(S.wheel||[]).filter(x=>String(x.t).trim()&&x.on!==false),n=W.length||1,R=186,st=2*Math.PI/n,o=['<circle cx="200" cy="200" r="194" fill="#24342a" stroke="#e0b54f" stroke-width="2"/>'];
  W.forEach((w,i)=>{const a0=-Math.PI/2-st/2+i*st,a1=a0+st,P=a=>(200+R*Math.cos(a)).toFixed(1)+' '+(200+R*Math.sin(a)).toFixed(1);
   o.push('<path d="M200 200L'+P(a0)+'A'+R+' '+R+' 0 '+(st>Math.PI?1:0)+' 1 '+P(a1)+'Z" fill="'+(i===hi?'#8a9c5e':COLS[i%4])+'" stroke="#e0b54f" stroke-width="1"/>');
   const mid=(a0+a1)/2,fl=Math.cos(mid)<-.01,deg=mid*180/Math.PI+(fl?180:0),tx=fl?200-R*.58:200+R*.58,t=String(w.t);
   o.push('<g transform="rotate('+deg.toFixed(1)+' 200 200)"><text x="'+tx+'" y="196" text-anchor="middle" fill="#f6efdc" font-size="'+(n>16?11:n>12?13:n>8?15:18)+'" font-weight="700">'+esc(t.length>6?t.slice(0,6)+'…':t)+'</text><text x="'+tx+'" y="218" text-anchor="middle" fill="#f4d98a" font-size="'+(n>12?10:13)+'">'+(+w.m||sel.min)+'分</text></g>')});
  $('wheelG').innerHTML=o.join('');$('wheelG').style.transform='rotate('+rot+'deg)'}
-function drawEdit(){syncImpWheel();$('eList').innerHTML=S.wheel.map((w,i)=>'<div class="erow"><input data-i="'+i+'" data-k="t" value="'+esc(w.t)+'" placeholder="事情"><input class="n" data-i="'+i+'" data-k="m" type="number" inputmode="numeric" min="1" max="600" value="'+(w.m||'')+'"><span>分</span><button data-del="'+i+'" aria-label="删除">×</button></div>').join('')}
+function drawEdit(){syncImpWheel();$('eList').innerHTML=S.wheel.map((w,i)=>'<div class="erow"><input type="checkbox" data-on="'+i+'" '+(w.on!==false?'checked':'')+' style="width:28px;height:28px;flex:none"><input data-i="'+i+'" data-k="t" value="'+esc(w.t)+'" placeholder="事情"><input class="n" data-i="'+i+'" data-k="m" type="number" inputmode="numeric" min="1" max="600" value="'+(w.m||'')+'"><span>分</span><button data-del="'+i+'" aria-label="删除">×</button></div>').join('')}
 function click(){tone(1900+Math.random()*300,0,.05,'triangle',.07)}
-function spin(){const W=S.wheel.filter(x=>String(x.t).trim());if(spinning||!W.length)return;ctx();spinning=true;$('spinBtn').disabled=true;drawWheel();
+function spin(){const W=S.wheel.filter(x=>String(x.t).trim()&&x.on!==false);if(spinning||!W.length)return;ctx();spinning=true;$('spinBtn').disabled=true;drawWheel();
  const n=W.length,sg=360/n,pick=Math.floor(Math.random()*n),s0=rot,base=s0-((s0%360)+360)%360,tg=base+360*(5+Math.floor(Math.random()*2))+(360-pick*sg)%360+(Math.random()-.5)*sg*.6;
  const T=matchMedia('(prefers-reduced-motion: reduce)').matches?600:4600,t0=performance.now();let last=Math.floor((s0+sg/2)/sg);const ease=x=>1-Math.pow(1-x,4);
  const fr=now=>{const x=Math.min(1,(now-t0)/T);rot=s0+(tg-s0)*ease(x);$('wheelG').style.transform='rotate('+rot+'deg)';const s=Math.floor((rot+sg/2)/sg);
@@ -897,6 +897,9 @@ $('wTop').onclick=$('wOpen').onclick=()=>{ctx();$('wsec').hidden=false;drawWheel
 $('wClose').onclick=()=>{$('wsec').hidden=true};
 $('eList').oninput=e=>{const el=e.target,i=+el.dataset.i;if(isNaN(i)||!S.wheel[i])return;S.wheel[i][el.dataset.k]=el.dataset.k==='m'?(+el.value||0):el.value;lsSet();drawWheel()};
 $('eList').addEventListener('change',()=>saveS());
+$('eList').onchange=e=>{const c=e.target.closest('[data-on]');if(c){S.wheel[+c.dataset.on].on=c.checked;saveS();drawWheel()}};
+$('wAll').onclick=()=>{S.wheel.forEach(w=>w.on=true);saveS();drawEdit();drawWheel()};
+$('wNone').onclick=()=>{S.wheel.forEach(w=>w.on=false);saveS();drawEdit();drawWheel()};
 $('eList').onclick=e=>{const b=e.target.closest('[data-del]');if(b){S.wheel.splice(+b.dataset.del,1);saveS();drawEdit();drawWheel()}};
 $('eAdd').onclick=()=>{if(S.wheel.length>=60)return;S.wheel.push({t:'',m:10});saveS();drawEdit();const ins=$('eList').querySelectorAll('input:not(.n)');ins[ins.length-1].focus()};
 render();setInterval(tick,1000);
@@ -2015,7 +2018,7 @@ function initX(){
 }
 initX();
 
-/* ===== 单任务罚款 v1218-2020单任务罚款 =====
+/* ===== 单任务罚款 v1219-2240转盘自选 =====
    No fixed evening plan. One task is entered right before starting; the clock
    starts when 开始 is pressed. Substeps count down one by one; leftover minutes
    (total - substeps sum) go to the last step as buffer.
