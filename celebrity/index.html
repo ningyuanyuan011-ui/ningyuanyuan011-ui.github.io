@@ -26,6 +26,7 @@
   .meta{position:absolute;left:18px;top:calc(138px + env(safe-area-inset-top));z-index:5;pointer-events:none;
         text-shadow:0 1px 6px rgba(0,0,0,.45)}
   .meta .no{font-size:12px;letter-spacing:.3em;color:var(--gold)}
+  .seq{position:absolute;left:14px;bottom:calc(56px + env(safe-area-inset-bottom));z-index:6;font-size:13px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:12px;border:1px solid rgba(212,162,76,.8);background:rgba(37,59,43,.72);color:#FFC83D;cursor:pointer;font-family:inherit}
   .meta h2{font-size:19px;font-weight:600;letter-spacing:.04em;margin-top:4px;
            font-family:Palatino,"EB Garamond",Georgia,serif}
   .meta p{font-size:13px;opacity:.85;margin-top:3px;letter-spacing:.06em}
@@ -234,6 +235,21 @@ function seekToClientX(clientX){
   return ratio;
 }
 
+function seqNo(d){const m=String(d.id).match(/^(\d+)/);return m?m[1]:String(DATA.indexOf(d)+1).padStart(2,"0");}
+function seqLabel(d){return "名人"+seqNo(d);}
+function hashIndex(){let h="";try{h=decodeURIComponent(location.hash.slice(1)).trim();}catch(e){}
+  if(!h)return -1;
+  let i=DATA.findIndex(function(d){return d.id===h;});if(i>=0)return i;
+  const m=h.match(/^(?:t|名人)?(\d{1,2})$/);if(m){const n=m[1].padStart(2,"0");
+    i=DATA.findIndex(function(d){return seqNo(d)===n;});if(i>=0)return i;}
+  return -1;}
+function setHash(i){const d=DATA[i];if(!d)return;const h="#t"+seqNo(d);
+  if(location.hash!==h){try{history.replaceState(null,"",h);}catch(e){}}}
+function ensureVideo(i){const v=videos[i];if(!v)return null;
+  if(!v.getAttribute("src")&&v.dataset.src){v.preload="auto";v.src=v.dataset.src;v.load();}
+  return v;}
+function unloadFar(cur){videos.forEach(function(v,i){
+  if(Math.abs(i-cur)>2&&v.getAttribute("src")){v.pause();v.removeAttribute("src");v.load();}});}
 function build(keepIndex){
   feed.innerHTML = ""; videos = [];
   dragging = false; progressBar.classList.remove("dragging"); setProgressUI(0);
@@ -241,15 +257,24 @@ function build(keepIndex){
     const card = document.createElement("section"); card.className = "card";
     const file = d.en_file + (d.id === "08-queen-visitors" ? "?v=queenfix1" : "?v=vertical-gold1");
     card.innerHTML =
-      '<div class="meta"><div class="no">' + String(i+1).padStart(2,"0") + " / " + DATA.length + '</div>' +
+      '<div class="meta"><div class="no">' + seqLabel(d) + '</div>' +
       "<h2 class=\"" + (d.title.length>28?"long":"") + "\">" + d.title + "</h2><p>" + d.person + "</p></div>" +
-      '<div class="stage"><video src="' + encodeURI(file) + '" playsinline loop preload="metadata"></video></div>' +
+      '<div class="stage"><video data-src="' + encodeURI(file) + '" playsinline loop preload="none"></video></div>' +
+      '<button class="seq" title="点一下复制这段链接">' + seqLabel(d) + '</button>' +
       '<div class="pauseIcon">▶</div>';
     const v = card.querySelector("video");
     v.muted = muted; v.playbackRate = SPEEDS[speedIdx];
     card.addEventListener("click", function(){
       if (!started) return;
       if (v.paused){ v.play().catch(function(){}); } else { v.pause(); }
+    });
+    card.querySelector(".seq").addEventListener("click", function(e){
+      e.stopPropagation(); setHash(i);
+      const url=location.href.split("#")[0]+"#t"+seqNo(d), btn=this;
+      const done=function(){btn.textContent="已复制 "+seqLabel(d);
+        setTimeout(function(){btn.textContent=seqLabel(d);},1600);};
+      if(navigator.clipboard&&navigator.clipboard.writeText)
+        navigator.clipboard.writeText(url).then(done).catch(done); else done();
     });
     v.addEventListener("pause", function(){ if (started && !dragging && videos[current] === v) card.classList.add("paused"); });
     v.addEventListener("play", function(){ card.classList.remove("paused"); });
@@ -266,7 +291,8 @@ function build(keepIndex){
       es.forEach(function(e){
         const v = videos[i]; if (!v) return;
         if (e.intersectionRatio > 0.6){
-          current = i; updateDesk(); v.muted = muted; v.playbackRate = SPEEDS[speedIdx];
+          current = i; setHash(i); unloadFar(i); ensureVideo(i); ensureVideo(i+1);
+          updateDesk(); v.muted = muted; v.playbackRate = SPEEDS[speedIdx];
           if (!dragging) syncProgress();
           document.getElementById("swipeHint").textContent = (i < DATA.length-1) ? "↑ 上滑看下一段" : "已经是最后一段";
           if (started && !panel.classList.contains("open")) v.play().catch(function(){});
@@ -274,9 +300,10 @@ function build(keepIndex){
       });
     }, {root: feed, threshold: [0, 0.6, 1]}).observe(c);
   });
-  if (keepIndex && current > 0){
+  if (current > 0){
     feed.scrollTo({top: current * feed.clientHeight, behavior: "instant"});
   }
+  ensureVideo(current); ensureVideo(current+1);
 }
 
 
@@ -325,7 +352,7 @@ document.getElementById("copyBtn").addEventListener("click", function(){
 document.getElementById("startOverlay").addEventListener("click", function(){
   started = true; muted = false;
   this.classList.add("hide");
-  const v = videos[current];
+  const v = ensureVideo(current);
   if (v){ v.muted = false; v.playbackRate = SPEEDS[speedIdx]; v.play().catch(function(){}); }
 });
 progressBar.addEventListener("pointerdown", function(e){
@@ -367,7 +394,7 @@ function buildDesk(){
   }).join("");
   L.querySelectorAll("button").forEach(function(b){
     b.addEventListener("click",function(){
-      const i=+b.dataset.i; current=i; deskSent=-1;
+      const i=+b.dataset.i; current=i; setHash(i); ensureVideo(i); deskSent=-1;
       updateDesk();
       feed.scrollTo({top:i*feed.clientHeight,behavior:"smooth"});
       if(started&&videos[i]){videos.forEach(function(v,j){if(j!==i)v.pause();});videos[i].play().catch(function(){});}
@@ -417,12 +444,20 @@ window.addEventListener("wheel",function(e){
   const next=Math.max(0,Math.min(DATA.length-1,current+dir));
   if(next===current) return;
   wheelLock=true; setTimeout(function(){wheelLock=false;},700);
-  current=next; deskSent=-1; updateDesk();
+  current=next; setHash(next); ensureVideo(next); deskSent=-1; updateDesk();
   feed.scrollTo({top:next*feed.clientHeight,behavior:"smooth"});
   if(started&&videos[next]){videos.forEach(function(v,j){if(j!==next)v.pause();});videos[next].play().catch(function(){});}
 },{passive:false});
+const _hi=hashIndex(); if(_hi>=0) current=_hi;
 build(false);
 buildDesk();
+window.addEventListener("hashchange",function(){
+  const i=hashIndex(); if(i<0||i===current) return;
+  current=i; ensureVideo(i); updateDesk();
+  feed.scrollTo({top:i*feed.clientHeight,behavior:"instant"});
+  if(started&&videos[i]){videos.forEach(function(v,j){if(j!==i)v.pause();});
+    videos[i].play().catch(function(){});}
+});
 </script>
 </body>
 </html>
