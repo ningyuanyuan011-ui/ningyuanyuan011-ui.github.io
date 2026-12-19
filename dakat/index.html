@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打卡台 v1219-2245转盘自定</title>
+<title>打卡台 v1219-2250语音输入</title>
 <meta name="theme-color" content="#3F5C4D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="打卡台"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22short_name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%233F5C4D%22%2C%20%22theme_color%22%3A%20%22%233F5C4D%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252736%2527%2520fill%253D%2527%25233F5C4D%2527/%253E%253Ccircle%2520cx%253D%252796%2527%2520cy%253D%252796%2527%2520r%253D%252758%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523D4A24C%2527%2520stroke-width%253D%252710%2527/%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527118%2527%2520font-size%253D%252764%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523F3EEDC%2527%2520font-family%253D%2527serif%2527%253E%25E6%2589%2593%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
 
 <meta name="claude:search" content="A gamified time-tracking punch-in board in sage green, cream and gold. Type what you did or will do in plain Chinese, such as the last ten minutes or the next five minutes, and it logs the time or starts a countdown; finishing drops gold coins with a chime. Records can be renamed, resized, deleted or undone, and each hour of work earns a three-minute reward ticket. Like a pomodoro timer crossed with a coin game.">
@@ -216,7 +216,7 @@ input,textarea,select{font-size:16px}
 #dpDetail{font-size:13.5px;opacity:.92;min-height:20px;margin-top:2px}
 @media(max-width:420px){#dpPie svg{width:132px;height:132px}}
 
-/* 单任务罚款 v1219-2245转盘自定 */
+/* 单任务罚款 v1219-2250语音输入 */
 #tonight{border:3px solid var(--gold);text-align:center;padding:20px 16px}
 #tonight .tn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
 #tonight .tn-fine{color:#ffd76e}
@@ -245,7 +245,7 @@ input,textarea,select{font-size:16px}
 #tonight .tn-row.done{opacity:.65}
 #tonight .tn-src{font-size:12.5px;opacity:.75;margin-top:10px;line-height:1.6}
 </style></head><body>
-<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1219-2245转盘自定</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button></div></header>
+<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1219-2250语音输入</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button></div></header>
 <main>
 <div id="viewMain">
 
@@ -312,7 +312,7 @@ input,textarea,select{font-size:16px}
 <section id="wsec" hidden>
  <h2>转盘</h2>
  <div class="wheelbox"><svg viewBox="0 0 400 400"><g id="wheelG"></g></svg><svg class="ptr" id="ptr" width="30" height="40" viewBox="0 0 30 40"><path d="M15 38 3 6a12 12 0 0 1 24 0z" fill="#f4d98a" stroke="#24342a" stroke-width="2"/></svg><button class="spin" id="spinBtn">转</button></div>
- <div class="note">一次输入，空格分开，数字是分钟，回车导入。例如：玩手机3 做视频5 读经10</div><input id="wInput" placeholder="玩手机3 做视频5 读经10" autocomplete="off" enterkeyhint="go" style="width:100%;box-sizing:border-box;padding:14px;font-size:18px;border-radius:12px"><div id="eList"></div><div class="row"><button class="ghost" id="wClear">清空转盘</button><button class="ghost" id="wClose">收起转盘</button></div>
+ <div class="note">语音输入也行：中文数字、逗号句号都能分。例：玩手机三分钟，做视频5分钟。读经十分钟</div><input id="wInput" placeholder="玩手机三分钟，做视频5分钟。读经十分钟" autocomplete="off" enterkeyhint="go" style="width:100%;box-sizing:border-box;padding:14px;font-size:18px;border-radius:12px"><div id="eList"></div><div class="row"><button class="ghost" id="wClear">清空转盘</button><button class="ghost" id="wClose">收起转盘</button></div>
 </section>
 <section class="bank">
  <div class="bhead"><h2>刷视频余额</h2><b id="bt"></b></div>
@@ -892,7 +892,18 @@ function sndUI(){$('snd').hidden=!!(ac&&ac.state==='running')}
 document.addEventListener('pointerdown',()=>{ctx();setTimeout(sndUI,200)},true);
 $('wTop').onclick=$('wOpen').onclick=()=>{ctx();$('wsec').hidden=false;drawWheel();drawEdit();$('wsec').scrollIntoView({behavior:'smooth',block:'start'})};
 $('wClose').onclick=()=>{$('wsec').hidden=true};
-function parseWheelInput(txt){const out=[];String(txt||'').replace(/[，,、;；]/g,' ').trim().split(/\s+/).filter(Boolean).forEach(tok=>{if(/^\d+(\.\d+)?$/.test(tok)){if(out.length)out[out.length-1].m=+tok;return}const m=tok.match(/^(.+?)(\d+(\.\d+)?)$/);if(m)out.push({t:m[1],m:+m[2]});else out.push({t:tok,m:10})});return out.slice(0,60)}
+function wheelCnNum(z){const d={'零':0,'〇':0,'一':1,'壹':1,'二':2,'贰':2,'两':2,'三':3,'叁':3,'四':4,'肆':4,'五':5,'伍':5,'六':6,'陆':6,'七':7,'柒':7,'八':8,'捌':8,'九':9,'玖':9};let n=0,cur=0,seen=false;for(const c of z){if(c in d){cur=d[c];seen=true}else if(c==='十'||c==='拾'){n+=(cur||1)*10;cur=0;seen=true}else if(c==='百'||c==='佰'){n+=(cur||1)*100;cur=0;seen=true}else if(c==='廿'){n+=20;cur=0;seen=true}else return NaN}return seen?n+cur:NaN}
+function parseWheelInput(txt){const out=[];let t=String(txt||'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/．/g,'.');
+ t=t.replace(/(?<!\d)[，。,.、;；:：!！?？|/\\·•\n\r\t]+(?!\d)|[，。、;；:：!！?？|/\\·•\n\r\t]+/g,' ');
+ const EN={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60};
+ const NUM='(?:\\d+(?:\\.\\d+)?|[零〇一壹二贰两三叁四肆五伍六陆七柒八捌九玖十拾百佰廿]+|(?<![A-Za-z])(?:'+Object.keys(EN).join('|')+')(?![A-Za-z])|半(?=分钟|分))';
+ const re=new RegExp('('+NUM+')(?:\\s*(?:分钟|分|min(?:ute)?s?))?(\\s*半)?','gi');
+ let last=0,m;const push=(name,min)=>{name=String(name||'').replace(/^(?:然后|再|和|跟|还有|加|，|,|。|\s)+|(?:然后|再|和|跟|还有|加|，|,|。|\s)+$/g,'').trim();if(name)out.push({t:name,m:min>0?min:10})};
+ while((m=re.exec(t))){let name=t.slice(last,m.index);let v=m[1]==='半'?.5:(/^\d/.test(m[1])?parseFloat(m[1]):(EN[m[1].toLowerCase()]!==undefined?EN[m[1].toLowerCase()]:wheelCnNum(m[1])));if(m[2]&&m[1]!=='半')v+=.5;
+  // name may contain previous task without minutes separated by spaces: keep whole phrase as one task
+  if(name.trim())push(name,v);else if(out.length)out[out.length-1].m=v;last=re.lastIndex}
+ const tail=t.slice(last).trim();if(tail){if(/^(?:半|分钟|分)$/.test(tail)&&out.length)out[out.length-1].m+=.5;else tail.split(/\s+/).filter(Boolean).forEach(x=>push(x,10))}
+ return out.slice(0,60)}
 function importWheel(){const items=parseWheelInput($('wInput').value);if(!items.length)return;S.wheel=items;S.wheelUserOnly=true;$('wInput').value='';saveS();drawEdit();drawWheel()}
 $('wInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();importWheel()}});
 $('wClear').onclick=()=>{S.wheel=[];S.wheelUserOnly=true;saveS();drawEdit();drawWheel()};
@@ -2013,7 +2024,7 @@ function initX(){
 }
 initX();
 
-/* ===== 单任务罚款 v1219-2245转盘自定 =====
+/* ===== 单任务罚款 v1219-2250语音输入 =====
    No fixed evening plan. One task is entered right before starting; the clock
    starts when 开始 is pressed. Substeps count down one by one; leftover minutes
    (total - substeps sum) go to the last step as buffer.
