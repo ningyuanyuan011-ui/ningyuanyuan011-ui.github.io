@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打卡台 v1220-1020正圆转盘</title>
+<title>打卡台 v1220-1025无指针系统通知</title>
 <meta name="theme-color" content="#3F5C4D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="打卡台"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22short_name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%233F5C4D%22%2C%20%22theme_color%22%3A%20%22%233F5C4D%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252736%2527%2520fill%253D%2527%25233F5C4D%2527/%253E%253Ccircle%2520cx%253D%252796%2527%2520cy%253D%252796%2527%2520r%253D%252758%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523D4A24C%2527%2520stroke-width%253D%252710%2527/%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527118%2527%2520font-size%253D%252764%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523F3EEDC%2527%2520font-family%253D%2527serif%2527%253E%25E6%2589%2593%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
 
 <meta name="claude:search" content="A gamified time-tracking punch-in board in sage green, cream and gold. Type what you did or will do in plain Chinese, such as the last ten minutes or the next five minutes, and it logs the time or starts a countdown; finishing drops gold coins with a chime. Records can be renamed, resized, deleted or undone, and each hour of work earns a three-minute reward ticket. Like a pomodoro timer crossed with a coin game.">
@@ -106,8 +106,6 @@ li.live{border:1px solid rgba(224,181,79,.5)}
 .wheelbox{position:relative;width:min(84vw,340px);aspect-ratio:1;margin:10px auto;border-radius:50%;overflow:hidden}
 .wheelbox svg{width:100%;height:100%;display:block}
 #wheelG{transform-origin:200px 200px}
-.ptr{position:absolute;left:50%;top:4px;transform:translateX(-50%);transform-origin:50% 0;transition:transform .08s;z-index:2;pointer-events:none}
-.ptr.tick{transform:translateX(-50%) rotate(-14deg)}
 .spin{position:absolute;inset:41%;border-radius:50%;border:2px solid #f6efdc;background:#f6efdc;color:#3f5c4d;font-size:20px;font-weight:800;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:2}
 .erow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .erow input{margin:0;padding:8px 12px;font-size:16px}
@@ -216,7 +214,7 @@ input,textarea,select{font-size:16px}
 #dpDetail{font-size:13.5px;opacity:.92;min-height:20px;margin-top:2px}
 @media(max-width:420px){#dpPie svg{width:132px;height:132px}}
 
-/* 单任务罚款 v1220-1020正圆转盘 */
+/* 单任务罚款 v1220-1025无指针系统通知 */
 #tonight{border:3px solid var(--gold);text-align:center;padding:20px 16px}
 #tonight .tn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
 #tonight .tn-fine{color:#ffd76e}
@@ -251,14 +249,14 @@ input,textarea,select{font-size:16px}
 #remOv{position:fixed;inset:auto 12px 18px 12px;z-index:99;background:#2c4234;border:2px solid var(--gold);border-radius:18px;padding:18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 #remOv button{font-size:24px;padding:16px 28px;margin:6px;border-radius:999px}
 </style></head><body>
-<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1220-1020正圆转盘</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button></div></header>
+<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1220-1025无指针系统通知</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button><button class="pill wtop" id="muteBtn" type="button" title="开了只弹通知不响">静音</button></div></header>
 <main>
 <div id="viewMain">
 
 <section id="wsec" aria-label="转盘">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">转盘</h2><button class="ghost" id="wToggle" type="button" aria-expanded="true">收起转盘</button></div>
  <div id="wBody">
- <div class="wheelbox"><svg viewBox="0 0 400 400"><g id="wheelG"></g></svg><svg class="ptr" id="ptr" width="18" height="22" viewBox="0 0 18 22"><path d="M9 21 1 2h16z" fill="#d4a24c" stroke="#f6efdc" stroke-width="1.5" stroke-linejoin="round"/></svg><button class="spin" id="spinBtn">转</button></div>
+ <div class="wheelbox"><svg viewBox="0 0 400 400"><g id="wheelG"></g></svg><button class="spin" id="spinBtn">转</button></div>
  <div class="note">语音输入也行：中文数字、逗号句号都能分。例：玩手机三分钟，做视频5分钟。读经十分钟</div><input id="wInput" placeholder="玩手机三分钟，做视频5分钟。读经十分钟" autocomplete="off" enterkeyhint="go" style="width:100%;box-sizing:border-box;padding:14px;font-size:18px;border-radius:12px"><div id="eList"></div><div class="row"><button class="ghost" id="wClear">清空转盘</button></div>
 </div>
 </section>
@@ -560,8 +558,17 @@ let alarmT=null;
 let bm=null;
 function btone(ac,f,a,dur,t0,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(a,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(bm);o.start(t0);o.stop(t0+dur+.05)}
 function bowl(k){const ac=ctx();if(!ac)return;if(!bm){bm=ac.createGain();bm.gain.value=.7;bm.connect(ac.destination)}k=k||1;const t=ac.currentTime,f=196;[[1,.5,7],[2.76,.22,5],[5.4,.1,3.2],[8.9,.04,2]].forEach(([r,a,d])=>{btone(ac,f*r,a*k,d,t);btone(ac,f*r+1.6,a*k*.7,d,t)});btone(ac,f*4,.05*k,.25,t,'triangle')}
-function alarmOn(){alarmOff();let n=0;const ring=()=>{n++;bowl(Math.min(1.6,.55+n*.15));try{navigator.vibrate&&navigator.vibrate([400,200,400])}catch(e){}};ring();alarmT=setInterval(ring,10000)}
+function alarmOn(){alarmOff();if(!muted)bowl(.35);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
 function alarmOff(){if(alarmT){clearInterval(alarmT);alarmT=null}}
+/* 系统通知 + 静音 v1220-1025 */
+let muted=false;try{muted=localStorage.getItem('dakatMuted')==='1'}catch(e){}
+function stopBowl(){try{if(bm&&ac){const t=ac.currentTime;bm.gain.cancelScheduledValues(t);bm.gain.setValueAtTime(bm.gain.value,t);bm.gain.exponentialRampToValueAtTime(.0001,t+.15);setTimeout(()=>{try{bm.gain.setValueAtTime(.7,ac.currentTime)}catch(e){}},400)}}catch(e){}}
+function sysNotify(title,body){try{if('Notification' in window&&Notification.permission==='granted'){const n=new Notification(title,{body:body||'',tag:'dakat'});n.onclick=()=>{try{window.focus()}catch(e){}n.close()}}}catch(e){}}
+function remNotify(title,body,focus){sysNotify(title,body);if(!muted&&!focus)bowl(.35)}
+function askNotify(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+askNotify();
+document.addEventListener('pointerdown',()=>{stopBowl();askNotify()},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)stopBowl()});
 function rain(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=$('rain');for(let i=0;i<n;i++){const s=document.createElement('span');s.innerHTML=COIN;s.style.left=(Math.random()*96)+'vw';s.style.animationDelay=(Math.random()*.7)+'s';s.style.animationDuration=(1.1+Math.random()*1)+'s';r.appendChild(s);setTimeout(()=>s.remove(),3000)}}
 let undoSnap=null;
 function pop(t,snap){$('tt').textContent=t;undoSnap=snap||null;$('tu').hidden=!snap;$('toast').hidden=false;clearTimeout(pop.h);pop.h=setTimeout(()=>{$('toast').hidden=true;undoSnap=null},snap?9000:2800)}
@@ -725,7 +732,7 @@ $('task').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.p
 /* 弹出卡 */
 let FL={},ovKey='';const ok=c=>c?c.start+'|'+c.set:'';
 function showOv(mode,title,sub,extra,btns,ring){ovMode=mode;ovKey=ok(S.cur);$('ovt').textContent=title;$('ovs').textContent=sub;$('ovx').innerHTML=extra||'';
- $('ovb').innerHTML=btns.map(b=>'<button class="'+b[2]+'" data-act="'+b[0]+'">'+b[1]+'</button>').join('');$('ov').hidden=false;if(ring)alarmOn();
+ $('ovb').innerHTML=btns.map(b=>'<button class="'+b[2]+'" data-act="'+b[0]+'">'+b[1]+'</button>').join('');$('ov').hidden=false;if(ring){alarmOn();sysNotify(title,sub)}
  const f=$('ovx').querySelector('input')||$('ovb').querySelector('button');if(f)setTimeout(()=>{try{f.focus({preventScroll:true})}catch(e){}},50)}
 function closeOv(){alarmOff();$('ov').hidden=true;ovMode=''}
 const planChips=()=>'<div class="chips" id="ovc">'+cands(80).map(t=>'<button class="chip" data-t="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>';
@@ -773,7 +780,7 @@ function tick(){const c=S.cur;if(c){const el=(Date.now()-c.start)/1000;
   if(c.cat==='rest'){const k=Math.floor(el/300);if(k>(c.rem||0)&&k<6){c.rem=k;chime();pop('已经休息 '+k*5+' 分钟了');lsSet()}
    if(el>=1800&&!FL['r'+c.start]){FL['r'+c.start]=1;showOv('rest','休息30分钟到了','回来接着做吧','',[['rback','回来开工','gold']],true)}}
   if(!FL['r'+c.start]&&!FL[ok(c)]&&el>=c.set*60){FL[ok(c)]=1;
-   if(c.cat==='reward'){bowl(.35);document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),1100);pop('余额用完了，再刷记欠账')}
+   if(c.cat==='reward'){remNotify('刷手机余额用完了','再刷记欠账');document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),1100);pop('余额用完了，再刷记欠账')}
    else if(c.cat==='rest')showOv('rest','休息时间到',c.task,'',[['rback','回来开工','gold']],true);
    else if(!S.scat||isLeader())showRun()}}
  sndUI();if(today()!==curDay){curDay=today();if(S.cur&&S.cur.fine)settleFine('switch',Date.now());E=[];S.phoneCarry=bal();S.workMin=0;S.rmin=0;S.used=0;S.over=0;S.cur=null;S.lastEnd=0;saveS();subE();render()}
@@ -882,17 +889,17 @@ if(!Array.isArray(S.wheel))S.wheel=[];syncImpWheel();
 const COLS=['#3f604c','#4c705a','#365645','#45684f'];let rot=0,spinning=false;
 function drawWheel(hi){syncImpWheel();const W=(S.wheel||[]).filter(x=>String(x.t).trim()&&x.on!==false),n=W.length||1,R=196,st=2*Math.PI/n,o=['<defs><clipPath id="wclip"><circle cx="200" cy="200" r="196"/></clipPath></defs><g clip-path="url(#wclip)"><circle cx="200" cy="200" r="196" fill="#4e6e5d"/>'];
  W.forEach((w,i)=>{const a0=-Math.PI/2-st/2+i*st,a1=a0+st,P=a=>(200+R*Math.cos(a)).toFixed(1)+' '+(200+R*Math.sin(a)).toFixed(1);
-  o.push('<path d="M200 200L'+P(a0)+'A'+R+' '+R+' 0 '+(st>Math.PI?1:0)+' 1 '+P(a1)+'Z" fill="'+(i===hi?'#8a9c5e':COLS[i%4])+'" stroke="#f3eedc" stroke-width="1.5"/>');
+  o.push('<path d="M200 200L'+P(a0)+'A'+R+' '+R+' 0 '+(st>Math.PI?1:0)+' 1 '+P(a1)+'Z" fill="'+(i===hi?'#a9bd7d':COLS[i%4])+'" stroke="#f3eedc" stroke-width="1.5"/>');
   const mid=(a0+a1)/2,fl=Math.cos(mid)<-.01,deg=mid*180/Math.PI+(fl?180:0),tx=fl?200-R*.58:200+R*.58,t=String(w.t);
   o.push('<g transform="rotate('+deg.toFixed(1)+' 200 200)"><text x="'+tx+'" y="196" text-anchor="middle" fill="#f6efdc" font-size="'+(n>16?11:n>12?13:n>8?15:18)+'" font-weight="700">'+esc(t.length>6?t.slice(0,6)+'…':t)+'</text><text x="'+tx+'" y="218" text-anchor="middle" fill="#f4d98a" font-size="'+(n>12?10:13)+'">'+(+w.m||sel.min)+'分</text></g>')});
- o.push('</g><circle cx="200" cy="200" r="196" fill="none" stroke="#d4a24c" stroke-width="3"/>');$('wheelG').innerHTML=o.join('');$('wheelG').style.transform='rotate('+rot+'deg)'}
+ o.push('</g><circle cx="200" cy="200" r="195" fill="none" stroke="#f3eedc" stroke-width="1.5"/>');$('wheelG').innerHTML=o.join('');$('wheelG').style.transform='rotate('+rot+'deg)'}
 function drawEdit(){syncImpWheel();$('eList').innerHTML=S.wheel.length?S.wheel.map((w,i)=>'<div class="erow"><span style="flex:1;font-size:18px">'+esc(w.t)+' '+(+w.m||10)+'分</span><button data-del="'+i+'">×</button></div>').join(''):'<div class="note">转盘是空的，在上面输入后回车</div>'}
 function click(){tone(1900+Math.random()*300,0,.05,'triangle',.07)}
 function spin(){const W=S.wheel.filter(x=>String(x.t).trim()&&x.on!==false);if(spinning||!W.length)return;ctx();spinning=true;$('spinBtn').disabled=true;drawWheel();
  const n=W.length,sg=360/n,pick=Math.floor(Math.random()*n),s0=rot,base=s0-((s0%360)+360)%360,tg=base+360*(5+Math.floor(Math.random()*2))+(360-pick*sg)%360+(Math.random()-.5)*sg*.6;
  const T=matchMedia('(prefers-reduced-motion: reduce)').matches?600:4600,t0=performance.now();let last=Math.floor((s0+sg/2)/sg);const ease=x=>1-Math.pow(1-x,4);
  const fr=now=>{const x=Math.min(1,(now-t0)/T);rot=s0+(tg-s0)*ease(x);$('wheelG').style.transform='rotate('+rot+'deg)';const s=Math.floor((rot+sg/2)/sg);
-  if(s!==last){last=s;click();const p=$('ptr');p.classList.add('tick');setTimeout(()=>p.classList.remove('tick'),70)}
+  if(s!==last){last=s;click()}
   if(x<1)requestAnimationFrame(fr);else land(W[pick],pick)};requestAnimationFrame(fr)}
 let landed=null;
 function land(w,i){spinning=false;$('spinBtn').disabled=false;drawWheel(i);dudu();rain(20);landed=w;
@@ -1689,7 +1696,7 @@ function openMind(scheduled){
   mindScheduled=!!scheduled;mindSelTag='';
   $('mindText').value='';
   $('mindTags').innerHTML=(X.mindTags||[]).map(t=>'<button class="chip" data-mindtag="'+esc(t)+'">'+esc(t)+'</button>').join('');
-  $('mindOv').hidden=false;chime();
+  $('mindOv').hidden=false;chime();if(scheduled)sysNotify('妄想记录','现在脑子里在想什么');
   setTimeout(()=>{try{$('mindText').focus()}catch(_){}},80);
 }
 function closeMind(reschedule){
@@ -2037,7 +2044,7 @@ function initX(){
 }
 initX();
 
-/* ===== 单任务罚款 v1220-1020正圆转盘 =====
+/* ===== 单任务罚款 v1220-1025无指针系统通知 =====
    No fixed evening plan. One task is entered right before starting; the clock
    starts when 开始 is pressed. Substeps count down one by one; leftover minutes
    (total - substeps sum) go to the last step as buffer.
@@ -2267,7 +2274,7 @@ function stepRender(){const sec=$('stepSec');if(!stepState){sec.hidden=true;retu
  const left=st.plan*60-(Date.now()-stepState.start)/1000,a=Math.abs(left);
  $('stepLeft').textContent=(left<0?'已超 ':'还剩 ')+Math.floor(a/60)+':'+String(Math.floor(a%60)).padStart(2,'0');
  $('stepList').innerHTML=stepState.steps.map((x,i)=>'<div class="note">'+(i<stepState.idx?'✓ ':i===stepState.idx?'▶ ':'· ')+esc(x.name)+' '+x.plan+'分钟</div>').join('');
- if(left<=0&&!stepState.rang){stepState.rang=true;bowl(.3);flashScreen()}}
+ if(left<=0&&!stepState.rang){stepState.rang=true;remNotify('分步计划到点',st.name+' 时间到');flashScreen()}}
 function startSteps(steps){stepState={steps,idx:0,start:Date.now(),rang:false,done:false,date:today()};X.stepPlan=stepState;saveX();
  run(()=>{const g=logPast([],'完成','switch');begin(steps[0].name,steps[0].plan,Date.now());return g});stepRender();$('stepSec').scrollIntoView({behavior:'smooth'})}
 $('stepNext').onclick=()=>{if(!stepState||stepState.done)return;const now=Date.now();stepState.steps[stepState.idx].actual=Math.max(1,Math.round((now-stepState.start)/60000));
@@ -2293,9 +2300,11 @@ $('remChange').onclick=()=>{$('remOv').hidden=true;const i=$('task');if(i){i.scr
 function remTick(){const d=new Date(),hm2=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
  X.reminders.forEach(r=>{if(r.time===hm2&&r.last!==today()+' '+hm2){r.last=today()+' '+hm2;saveX();
   const focus=S.cur&&(S.cur.cat==='work'||S.cur.cat==='half'||S.cur.fine);
-  flashScreen();if(!focus){bowl(.35);$('remMsg').textContent=r.time+' '+r.text;$('remOv').hidden=false}}})}
+  if(focus){sysNotify('定时提醒',r.time+' '+r.text)}else{flashScreen();remNotify('定时提醒',r.time+' '+r.text);$('remMsg').textContent=r.time+' '+r.text;$('remOv').hidden=false}}})}
 remRender();stepRender();setInterval(()=>{stepRender();remTick()},1000);
-window.__dkNew={parseSteps,startSteps,reminders:()=>X.reminders};
+function muteUI(){$('muteBtn').textContent=muted?'已静音':'静音';$('muteBtn').style.opacity=muted?'.55':'1'}
+$('muteBtn').onclick=()=>{muted=!muted;try{localStorage.setItem('dakatMuted',muted?'1':'0')}catch(e){}if(muted)stopBowl();muteUI();pop(muted?'静音开了：只弹通知不响':'静音关了')};muteUI();
+window.__dkNew={parseSteps,startSteps,reminders:()=>X.reminders,sysNotify,remNotify,muted:()=>muted};
 
 }
 </script>
