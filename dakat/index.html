@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打卡台 v1220-0005转盘主界面</title>
+<title>打卡台 v1220-1010分步刷手机提醒</title>
 <meta name="theme-color" content="#3F5C4D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="打卡台"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22short_name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%233F5C4D%22%2C%20%22theme_color%22%3A%20%22%233F5C4D%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252736%2527%2520fill%253D%2527%25233F5C4D%2527/%253E%253Ccircle%2520cx%253D%252796%2527%2520cy%253D%252796%2527%2520r%253D%252758%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523D4A24C%2527%2520stroke-width%253D%252710%2527/%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527118%2527%2520font-size%253D%252764%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523F3EEDC%2527%2520font-family%253D%2527serif%2527%253E%25E6%2589%2593%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
 
 <meta name="claude:search" content="A gamified time-tracking punch-in board in sage green, cream and gold. Type what you did or will do in plain Chinese, such as the last ten minutes or the next five minutes, and it logs the time or starts a countdown; finishing drops gold coins with a chime. Records can be renamed, resized, deleted or undone, and each hour of work earns a three-minute reward ticket. Like a pomodoro timer crossed with a coin game.">
@@ -216,7 +216,7 @@ input,textarea,select{font-size:16px}
 #dpDetail{font-size:13.5px;opacity:.92;min-height:20px;margin-top:2px}
 @media(max-width:420px){#dpPie svg{width:132px;height:132px}}
 
-/* 单任务罚款 v1220-0005转盘主界面 */
+/* 单任务罚款 v1220-1010分步刷手机提醒 */
 #tonight{border:3px solid var(--gold);text-align:center;padding:20px 16px}
 #tonight .tn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
 #tonight .tn-fine{color:#ffd76e}
@@ -244,8 +244,14 @@ input,textarea,select{font-size:16px}
 #tonight .tn-row.cur{outline:2px solid var(--gold);font-weight:800}
 #tonight .tn-row.done{opacity:.65}
 #tonight .tn-src{font-size:12.5px;opacity:.75;margin-top:10px;line-height:1.6}
+
+#stepSec .big{font-size:34px;font-weight:900;text-align:center}#stepSec .left{font-size:54px;font-weight:900;text-align:center;color:var(--gold)}
+#stepTable{width:100%;border-collapse:collapse}#stepTable td,#stepTable th{padding:7px;border-bottom:1px solid rgba(255,255,255,.15);text-align:right}#stepTable td:first-child,#stepTable th:first-child{text-align:left}
+.flash{animation:dkflash .5s 2}@keyframes dkflash{50%{filter:brightness(1.7)}}
+#remOv{position:fixed;inset:auto 12px 18px 12px;z-index:99;background:#2c4234;border:2px solid var(--gold);border-radius:18px;padding:18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+#remOv button{font-size:24px;padding:16px 28px;margin:6px;border-radius:999px}
 </style></head><body>
-<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1220-0005转盘主界面</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button></div></header>
+<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1220-1010分步刷手机提醒</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button></div></header>
 <main>
 <div id="viewMain">
 
@@ -317,12 +323,15 @@ input,textarea,select{font-size:16px}
  </div>
 </section>
 <section class="bank">
- <div class="bhead"><h2>刷视频余额</h2><b id="bt"></b></div>
+ <div class="bhead"><h2>刷手机账户</h2><b id="bt"></b></div>
  <div class="adj" id="badj"><span>手动改余额</span><button data-d="-1">−1</button><button data-d="1">+1</button></div>
  <div class="bar"><i id="bfill"></i></div>
  <div id="bnote" class="note"></div>
  <button id="reward" class="gold" type="button">▶ 点我刷视频 3 分钟</button>
 </section>
+<section id="stepSec" hidden><h2>临时分步计划</h2><div class="big" id="stepName"></div><div class="left" id="stepLeft"></div><div id="stepList"></div><button id="stepNext" class="gold" style="width:100%;padding:16px;font-size:20px">下一步</button><div id="stepDone"></div></section>
+<section id="remSec"><h2>定时提醒</h2><div class="row"><input type="time" id="remTime" style="flex:1;padding:12px"><input id="remText" placeholder="要做的事" style="flex:2;padding:12px"><button id="remAdd" class="gold">加提醒</button></div><div id="remList"></div></section>
+<div id="remOv" hidden><div id="remMsg" style="font-size:24px;font-weight:800"></div><button id="remDoing" class="gold">在做</button><button id="remChange" class="ghost">换事</button></div>
 <section>
  <h2>今天的账本</h2>
  <div class="note" style="margin:-6px 0 8px">点名字、分钟可以改，× 点两下删掉</div>
@@ -533,7 +542,7 @@ function saveS(){lsSet();try{pushState()}catch(_){}if(db){const v=JSON.parse(JSO
 function putE(e){norm(e);E=E.filter(x=>x.id!==e.id).concat(e).sort((a,b)=>a.start_ms-b.start_ms);ALL_E=ALL_E.filter(x=>x.id!==e.id).concat(e).sort((a,b)=>a.start_ms-b.start_ms);try{localStorage.setItem(LS_ALL,JSON.stringify(ALL_E))}catch(_){}lsSet();if(db){const v=Object.assign({},e);q=q.then(()=>db.doc('entries/'+v.id).set(v)).catch(()=>{})}}
 function dropE(id){E=E.filter(x=>x.id!==id);ALL_E=ALL_E.filter(x=>x.id!==id);try{localStorage.setItem(LS_ALL,JSON.stringify(ALL_E))}catch(_){}lsSet();if(db)q=q.then(()=>db.doc('entries/'+id).delete()).catch(()=>{})}
 const rmin=()=>S.rmin!=null?S.rmin:(S.used||0)*3+(S.over||0);
-const bal=()=>Math.floor(S.workMin/60)*3-rmin();
+const bal=()=>(S.phoneCarry||0)+Math.floor(S.workMin/60)*3-rmin();
 const tix=()=>Math.floor(S.workMin/60);
 const workMinToday=()=>Math.round(E.reduce((a,e)=>a+cr(e),0));
 const miscToday=()=>E.filter(e=>MISC(e.cat)).reduce((a,e)=>a+e.used_min,0);
@@ -686,7 +695,7 @@ function logPast(items,status,fineKind){const now=Date.now(),c=S.cur;let gained=
  for(let i=items.length-1;i>=0;i--){const p=items[i];let st;
   if(p.min)st=end-p.min*M;else st=(i===0&&bs!=null)?bs:end-sel.min*M;
   if(bs!=null&&!p.min)st=Math.max(st,bs);gained+=rec(p.name||(c&&c.task),st,end,items.length&&p.name?status:status,c?c.set:p.min,(p.name&&c&&p.name!==c.task)?resolveCat(p.name):(c?c.cat:undefined));end=st}
- if(c&&c.cat==='reward'){const usedR=Math.max(1,Math.round((end-c.start)/M));S.rmin=rmin()+(c.rewardPaid?Math.max(0,usedR-c.rewardPaid):usedR)}
+ if(c&&c.cat==='reward'){const usedR=Math.max(1,Math.round((end-c.start)/M));S.rmin=rmin()+(c.rewardPaid?usedR-c.rewardPaid:usedR)}
  if(c&&(end-c.start>=20000||(c.adj||0)>0))gained+=rec(c.task,c.start,end,status,c.set,c.cat,c.adj);
  if(c&&c.chore&&fineKind!=='keep'&&X.chore&&X.chore.active)finishChore(fineKind==='done'?'done':'switch');
  if(c||items.length){S.cur=null;S.lastEnd=now}
@@ -764,10 +773,10 @@ function tick(){const c=S.cur;if(c){const el=(Date.now()-c.start)/1000;
   if(c.cat==='rest'){const k=Math.floor(el/300);if(k>(c.rem||0)&&k<6){c.rem=k;chime();pop('已经休息 '+k*5+' 分钟了');lsSet()}
    if(el>=1800&&!FL['r'+c.start]){FL['r'+c.start]=1;showOv('rest','休息30分钟到了','回来接着做吧','',[['rback','回来开工','gold']],true)}}
   if(!FL['r'+c.start]&&!FL[ok(c)]&&el>=c.set*60){FL[ok(c)]=1;
-   if(c.cat==='reward'){showOv('rover','时间到！','再刷就是透支，会从下次的时间里扣','',[['rstop','停，回来做事','gold']],true)}
+   if(c.cat==='reward'){bowl(.35);document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),1100);pop('余额用完了，再刷记欠账')}
    else if(c.cat==='rest')showOv('rest','休息时间到',c.task,'',[['rback','回来开工','gold']],true);
    else if(!S.scat||isLeader())showRun()}}
- sndUI();if(today()!==curDay){curDay=today();if(S.cur&&S.cur.fine)settleFine('switch',Date.now());E=[];S.workMin=0;S.rmin=0;S.used=0;S.over=0;S.cur=null;S.lastEnd=0;saveS();subE();render()}
+ sndUI();if(today()!==curDay){curDay=today();if(S.cur&&S.cur.fine)settleFine('switch',Date.now());E=[];S.phoneCarry=bal();S.workMin=0;S.rmin=0;S.used=0;S.over=0;S.cur=null;S.lastEnd=0;saveS();subE();render()}
  try{renderDayPanel()}catch(_){} paint()}
 
 function paint(){const c=S.cur;if(!c)return;const now=Date.now();
@@ -796,8 +805,8 @@ function render(){const c=S.cur;$('run').hidden=!c;$('idle').hidden=!!c;
  {let _sm=workMinToday();if(c&&(c.cat==='work'||c.cat==='half'))_sm+=Math.floor((Date.now()-c.start)/(60000))*(c.cat==='half'?0.5:1);_sm=Math.round(_sm);$('studyToday').textContent='今日学习 '+_sm+' 分'+(_sm>=60?'（'+Math.floor(_sm/60)+'小时'+(_sm%60)+'分）':'')}$('coins').innerHTML=COIN+'<span>今日奖励币 '+fmtCoins(todayRewardCoins())+' (≈¥'+fmtCoins(todayRewardCoins())+')</span>';$('misc').textContent='闲杂 '+miscToday()+' 分';if(c)$('catTag').textContent='类别：'+catLabel(c.cat)+'（点我换）';updateMoneyTop();updateFineUI();
  const b=bal();$('tix').innerHTML=TIX+(b<0?'<span class="neg">透支 '+fmtMin(-b)+'</span>':'<span>刷视频 '+fmtMin(b)+'</span>');
  $('bt').textContent=b<0?'透支 '+(-b)+' 分钟':b+' 分钟';$('bt').classList.toggle('neg',b<0);const m=((S.workMin%60)+60)%60;$('bfill').style.width=(m/60*100)+'%';
- $('bnote').textContent=b>=3?'已满 3 分钟：点上面余额或下面按钮，马上开始 3 分钟倒计时（扣 3 分钟）':'每工作 60 分钟得 3 分钟，累计满 3 分钟可玩一次；再工作 '+Math.ceil(60-m)+' 分钟，再加 3 分钟';
- $('reward').disabled=b<3||(c&&c.cat==='reward');$('reward').textContent=(c&&c.cat==='reward')?'正在刷视频计时中…':b>=3?'▶ 点我刷视频 3 分钟（余额 '+b+' 分钟）':'刷视频还差 '+(3-b)+' 分钟（满 3 分钟可玩一次）';$('tix').style.opacity=b>=3?'1':'.75';
+ $('bnote').textContent='每工作满1小时存3分钟，没用完累积到明天；超用记欠账，第二天先扣。再工作 '+Math.ceil(60-m)+' 分钟再加3分钟';
+ $('reward').disabled=b<=0||(c&&c.cat==='reward');$('reward').textContent=(c&&c.cat==='reward')?'正在刷手机…':b>0?'▶ 开始刷手机（余额 '+b+' 分钟）':b<0?'欠账 '+(-b)+' 分钟，明天先扣':'还没有余额';$('tix').style.opacity=b>0?'1':'.75';
  $('tchips').innerHTML=chipsHTML;
  $('mchips').innerHTML=MINS.map(n=>'<button class="chip" data-m="'+n+'" aria-pressed="'+(sel.min===n)+'">'+n+'分</button>').join('');
  $('startnote').textContent=chained()?'开工从 '+hm(S.lastEnd)+'（上一件结束）接着算':'开工从现在开始算';
@@ -838,7 +847,7 @@ $('ccat').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||!S.cur||S.cur.
 $('scatb').onclick=()=>{S.scat=!S.scat;const c=S.cur;if(c&&S.scat&&c.cat!=='reward'&&c.cat!=='rest'){c.set=Math.max(3,Math.ceil((Date.now()-c.start)/M));c.auto=false}saveS();render();pop(S.scat?'零散模式：每 3 分钟问一次在做什么':'零散模式关了')};
 $('fromnow').onclick=()=>{if(S.cur){S.cur.start=Date.now();S.cur.fired=0;saveS();render()}};
 $('quiet').onclick=()=>{ctx();const it=parse($('task').value)[0];$('task').value='';run(()=>{const g=chained()&&Date.now()-S.lastEnd<3*M?0:0;begin((it&&it.name)||'上课/有事',(it&&it.min)||60,null,{quiet:true,cat:'work'});return g})};
-function startReward(){ctx();const b=bal();if(S.cur&&S.cur.cat==='reward'){pop('正在刷视频计时中');return}if(b<3){pop('还差 '+(3-b)+' 分钟，累计满 3 分钟才能玩一次');return}run(()=>{const g=logPast([],'完成','switch');S.rmin=rmin()+3;begin('刷视频奖励',3,Date.now(),{cat:'reward'});S.cur.auto=false;S.cur.rewardPaid=3;return g});pop('刷视频开始，3 分钟倒计时，已扣 3 分钟，余额 '+bal()+' 分钟'+(pendingMoneyMsg?' · '+pendingMoneyMsg:''));pendingMoneyMsg=''}
+function startReward(){ctx();const b=bal();if(S.cur&&S.cur.cat==='reward'){pop('正在刷手机计时中');return}if(b<=0){pop(b<0?'欠账 '+(-b)+' 分钟，先工作还回来':'还没有余额，每工作1小时存3分钟');return}run(()=>{const g=logPast([],'完成','switch');S.rmin=rmin()+b;begin('刷手机',b,Date.now(),{cat:'reward'});S.cur.auto=false;S.cur.rewardPaid=b;return g});pop('开始刷手机，余额 '+b+' 分钟倒计时');pendingMoneyMsg=''}
 $('reward').onclick=startReward;$('tix').onclick=startReward;
 /* 账本：改名字、改分钟、删 */
 function editE(id,fn){const e=E.find(x=>x.id===id);if(!e)return;run(()=>{const o=Object.assign({},e),n=Object.assign({},e);fn(n);
@@ -1056,7 +1065,7 @@ $('endDay').onclick=()=>{
   if(S.cur)logPast([],'完成','switch');
   const now=Date.now();
   postToSheet({id:'dayend_'+now,date:today(),start:hm(now),end:hm(now),min:now,cat:'DAY_END',task:'结束今天',note:'DAY_END',l1:'',l2:'',l3:''}).catch(()=>{});
-  E=[];S.workMin=0;S.rmin=0;S.used=0;S.over=0;S.cur=null;S.lastEnd=0;
+  E=[];S.phoneCarry=bal();S.workMin=0;S.rmin=0;S.used=0;S.over=0;S.cur=null;S.lastEnd=0;
   saveS();render();pop('已开启新的一天');
 };
 
@@ -2028,7 +2037,7 @@ function initX(){
 }
 initX();
 
-/* ===== 单任务罚款 v1220-0005转盘主界面 =====
+/* ===== 单任务罚款 v1220-1010分步刷手机提醒 =====
    No fixed evening plan. One task is entered right before starting; the clock
    starts when 开始 is pressed. Substeps count down one by one; leftover minutes
    (total - substeps sum) go to the last step as buffer.
@@ -2244,6 +2253,49 @@ tnTick();
 setInterval(tnTick,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tnTick()});
 window.addEventListener('focus',tnTick);
+
+/* ===== v1220-1010 分步计划 + 定时提醒 ===== */
+if(!Array.isArray(X.reminders))X.reminders=[];
+let stepState=X.stepPlan||null,pendingGo=null;
+function flashScreen(){document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),1100)}
+function parseSteps(txt){return txt.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{const m=line.match(/^(.*?)[\s,，、]*(\d+(?:\.\d+)?)\s*(分钟|分)?$/);if(m&&m[1].trim())return{name:m[1].trim(),plan:+m[2],actual:null};return{name:line,plan:3,actual:null}})}
+function stepRender(){const sec=$('stepSec');if(!stepState){sec.hidden=true;return}sec.hidden=false;const st=stepState.steps[stepState.idx];
+ if(stepState.done){$('stepName').textContent='全部做完';$('stepLeft').textContent='';$('stepNext').hidden=true;
+  let tp=0,ta=0;const rows=stepState.steps.map(x=>{tp+=x.plan;ta+=x.actual||0;return '<tr><td>'+esc(x.name)+'</td><td>'+x.plan+'</td><td>'+(x.actual||0)+'</td><td>'+(((x.actual||0)-x.plan)>0?'+':'')+((x.actual||0)-x.plan)+'</td></tr>'}).join('');
+  $('stepDone').innerHTML='<table id="stepTable"><tr><th>步骤</th><th>计划</th><th>实际</th><th>相差</th></tr>'+rows+'<tr><td><b>合计</b></td><td><b>'+tp+'</b></td><td><b>'+ta+'</b></td><td><b>'+((ta-tp)>0?'+':'')+(ta-tp)+'</b></td></tr></table>';return}
+ $('stepNext').hidden=false;$('stepDone').innerHTML='';$('stepName').textContent='第'+(stepState.idx+1)+'步：'+st.name;
+ const left=st.plan*60-(Date.now()-stepState.start)/1000,a=Math.abs(left);
+ $('stepLeft').textContent=(left<0?'已超 ':'还剩 ')+Math.floor(a/60)+':'+String(Math.floor(a%60)).padStart(2,'0');
+ $('stepList').innerHTML=stepState.steps.map((x,i)=>'<div class="note">'+(i<stepState.idx?'✓ ':i===stepState.idx?'▶ ':'· ')+esc(x.name)+' '+x.plan+'分钟</div>').join('');
+ if(left<=0&&!stepState.rang){stepState.rang=true;bowl(.3);flashScreen()}}
+function startSteps(steps){stepState={steps,idx:0,start:Date.now(),rang:false,done:false,date:today()};X.stepPlan=stepState;saveX();
+ run(()=>{const g=logPast([],'完成','switch');begin(steps[0].name,steps[0].plan,Date.now());return g});stepRender();$('stepSec').scrollIntoView({behavior:'smooth'})}
+$('stepNext').onclick=()=>{if(!stepState||stepState.done)return;const now=Date.now();stepState.steps[stepState.idx].actual=Math.max(1,Math.round((now-stepState.start)/60000));
+ if(stepState.idx>=stepState.steps.length-1){stepState.done=true;X.stepPlan=stepState;saveX();
+   const summary=stepState.steps.map(x=>x.name+' 计划'+x.plan+'实际'+x.actual).join('；');
+   run(()=>{const g=logPast([],'完成','done');rec('分步计划对比：'+summary,now,now+60000,'完成',0,'misc');return g});stepRender();return}
+ stepState.idx++;stepState.start=now;stepState.rang=false;X.stepPlan=stepState;saveX();
+ run(()=>{const g=logPast([],'完成','done');begin(stepState.steps[stepState.idx].name,stepState.steps[stepState.idx].plan,now);return g});stepRender()};
+/* 开工时先问分步（可跳过） */
+const _goOrig=go;
+go=function(kind){if(kind==='next'&&!S.cur&&(!stepState||stepState.done)){pendingGo=()=>_goOrig(kind);
+ showOv('steps','临时分步计划（可跳过）','一行一步，后面可跟分钟，不写默认3分钟','<textarea id="stepTa" rows="5" style="width:100%;box-sizing:border-box;font-size:18px" placeholder="看视频 5&#10;读经&#10;做视频 10"></textarea>',
+ [['stepGo','按分步开始','gold'],['stepSkip','跳过，直接开工','ghost']],false);return}_goOrig(kind)};
+document.addEventListener('click',e=>{const b=e.target.closest('#ovb [data-act]');if(!b)return;
+ if(b.dataset.act==='stepSkip'){closeOv();const f=pendingGo;pendingGo=null;if(f)f()}
+ if(b.dataset.act==='stepGo'){const steps=parseSteps($('stepTa').value);closeOv();pendingGo=null;if(steps.length)startSteps(steps);else _goOrig('next')}});
+/* 定时提醒 */
+function remRender(){$('remList').innerHTML=X.reminders.map((r,i)=>'<div class="row" style="align-items:center"><span style="flex:1;font-size:18px">'+esc(r.time)+' '+esc(r.text)+'</span><button class="ghost" data-remdel="'+i+'">删</button></div>').join('')||'<div class="note">还没有提醒</div>'}
+$('remAdd').onclick=()=>{const t=$('remTime').value,x=$('remText').value.trim();if(!t||!x){pop('写时间和要做的事');return}X.reminders.push({time:t,text:x,last:''});saveX();remRender();pop('提醒加好了 '+t)};
+$('remList').onclick=e=>{const b=e.target.closest('[data-remdel]');if(!b)return;X.reminders.splice(+b.dataset.remdel,1);saveX();remRender()};
+$('remDoing').onclick=()=>{$('remOv').hidden=true};
+$('remChange').onclick=()=>{$('remOv').hidden=true;const i=$('task');if(i){i.scrollIntoView({behavior:'smooth'});i.focus()}};
+function remTick(){const d=new Date(),hm2=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ X.reminders.forEach(r=>{if(r.time===hm2&&r.last!==today()+' '+hm2){r.last=today()+' '+hm2;saveX();
+  const focus=S.cur&&(S.cur.cat==='work'||S.cur.cat==='half'||S.cur.fine);
+  flashScreen();if(!focus){bowl(.35);$('remMsg').textContent=r.time+' '+r.text;$('remOv').hidden=false}}})}
+remRender();stepRender();setInterval(()=>{stepRender();remTick()},1000);
+window.__dkNew={parseSteps,startSteps,reminders:()=>X.reminders};
 
 }
 </script>
