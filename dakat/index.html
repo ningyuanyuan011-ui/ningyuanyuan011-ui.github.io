@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打卡台 v1220-1645计时没开提醒</title>
+<title>打卡台 v1220-1906刷视频模式</title>
 <meta name="theme-color" content="#3F5C4D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="打卡台"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22short_name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%233F5C4D%22%2C%20%22theme_color%22%3A%20%22%233F5C4D%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252736%2527%2520fill%253D%2527%25233F5C4D%2527/%253E%253Ccircle%2520cx%253D%252796%2527%2520cy%253D%252796%2527%2520r%253D%252758%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523D4A24C%2527%2520stroke-width%253D%252710%2527/%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527118%2527%2520font-size%253D%252764%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523F3EEDC%2527%2520font-family%253D%2527serif%2527%253E%25E6%2589%2593%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
 
 <meta name="claude:search" content="A gamified time-tracking punch-in board in sage green, cream and gold. Type what you did or will do in plain Chinese, such as the last ten minutes or the next five minutes, and it logs the time or starts a countdown; finishing drops gold coins with a chime. Records can be renamed, resized, deleted or undone, and each hour of work earns a three-minute reward ticket. Like a pomodoro timer crossed with a coin game.">
@@ -214,7 +214,7 @@ input,textarea,select{font-size:16px}
 #dpDetail{font-size:13.5px;opacity:.92;min-height:20px;margin-top:2px}
 @media(max-width:420px){#dpPie svg{width:132px;height:132px}}
 
-/* 单任务罚款 v1220-1645计时没开提醒 */
+/* 单任务罚款 v1220-1906刷视频模式 */
 #tonight{border:3px solid var(--gold);text-align:center;padding:20px 16px}
 #tonight .tn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
 #tonight .tn-fine{color:#ffd76e}
@@ -249,7 +249,7 @@ input,textarea,select{font-size:16px}
 #remOv{position:fixed;inset:auto 12px 18px 12px;z-index:99;background:#2c4234;border:2px solid var(--gold);border-radius:18px;padding:18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 #remOv button{font-size:24px;padding:16px 28px;margin:6px;border-radius:999px}
 </style></head><body>
-<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1220-1645计时没开提醒</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button><button class="pill wtop" id="muteBtn" type="button" title="开了只弹通知不响">静音</button></div></header>
+<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1220-1906刷视频模式</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button><button class="pill wtop" id="muteBtn" type="button" title="开了只弹通知不响">静音</button></div></header>
 <main>
 <div id="viewMain">
 
@@ -327,7 +327,7 @@ input,textarea,select{font-size:16px}
  <div id="bnote" class="note"></div>
  <button id="reward" class="gold" type="button">▶ 点我刷视频 3 分钟</button>
 </section>
-<section id="stepSec" hidden><h2>临时分步计划</h2><div class="big" id="stepName"></div><div class="left" id="stepLeft"></div><div id="stepList"></div><button id="stepNext" class="gold" style="width:100%;padding:16px;font-size:20px">下一步</button><div id="stepDone"></div></section>
+<section id="brushSec"><h2>刷视频模式（做一件，刷一条）</h2><label style="font-size:18px"><input type="checkbox" id="brushOn"> 打开刷视频模式</label><div id="brushBody" hidden><div class="row"><label><input type="radio" name="brushCat" value="en" checked> 英文</label><label><input type="radio" name="brushCat" value="ai"> AI</label></div><div class="note">先定任务（可用上面转盘转，或自己写），做完点确定才解锁一条。只从清单随机挑，一条最长5分钟自动停。</div><div class="row"><input id="brushTask" placeholder="任务，如 读经" style="flex:1;padding:12px;font-size:17px"><input id="brushMin" type="number" value="5" min="1" style="width:70px;padding:12px"><button id="brushStart" class="gold">开始任务</button></div><div id="brushMsg" class="note"></div><video id="brushVid" controls playsinline style="width:100%;max-height:70vh;background:#000" hidden></video><details><summary>AI清单（从云盘「刷到的好视频_清单」把标AI的链接粘这里，一行一条，只用这些）</summary><textarea id="brushAi" rows="4" style="width:100%" placeholder="https://..."></textarea><button id="brushAiSave" class="ghost">保存AI清单</button></details><div id="brushCount" class="note"></div></div></section><section id="stepSec" hidden><h2>临时分步计划</h2><div class="big" id="stepName"></div><div class="left" id="stepLeft"></div><div id="stepList"></div><button id="stepNext" class="gold" style="width:100%;padding:16px;font-size:20px">下一步</button><div id="stepDone"></div></section>
 <section id="remSec"><h2>定时提醒</h2><div class="row"><input type="time" id="remTime" style="flex:1;padding:12px"><input id="remText" placeholder="要做的事" style="flex:2;padding:12px"><button id="remAdd" class="gold">加提醒</button></div><div id="remList"></div></section>
 <div id="remOv" hidden><div id="remMsg" style="font-size:24px;font-weight:800"></div><button id="remDoing" class="gold">在做</button><button id="remChange" class="ghost">换事</button></div>
 <section>
@@ -737,9 +737,9 @@ function showOv(mode,title,sub,extra,btns,ring){ovMode=mode;ovKey=ok(S.cur);$('o
 function closeOv(){alarmOff();$('ov').hidden=true;ovMode=''}
 const planChips=()=>'<div class="chips" id="ovc">'+cands(80).map(t=>'<button class="chip" data-t="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div>';
 function showRun(){const c=S.cur,mins=Math.max(1,Math.round((Date.now()-c.start)/M));
- showOv('run',c.quiet?'勿扰时间到':'时间到！','刚才这 '+mins+' 分钟在做什么？不改就记「'+c.task+'」',
-  '<input id="ovi" placeholder="'+esc(c.task)+'" autocomplete="off" enterkeyhint="done">'+planChips(),
-  [['done','完成了 ✓','gold'],['cont','记上，接着做','ghost'],['add5','再做5分钟','ghost'],['rest','记上，去休息','ghost']],true)}
+ showOv('run',c.task,'刚才这 '+mins+' 分钟 · 不改就按这个任务名记下',
+  '<input id="ovi" placeholder="实际做了什么（选填）" autocomplete="off" enterkeyhint="done" style="font-size:15px;padding:10px">',
+  [['done','确定','gold']],true)}
 function showGap(){const g=Math.round((Date.now()-S.lastEnd)/M);
  showOv('gap','中间这 '+g+' 分钟在做什么？','选一个就记上，不留空档','<input id="ovi" placeholder="或者写一下" autocomplete="off" enterkeyhint="done"><div class="chips" id="ovc">'+['刷视频','吃东西','休息','聊天','家务'].map(t=>'<button class="chip" data-t="'+t+'">'+t+'</button>').join('')+'</div>',
   [['gin','算进下一件','gold'],['gnone','没做什么','ghost'],['gtext','记上写的','ghost']],false)}
@@ -756,7 +756,7 @@ function act(a){const v=($('ovi')&&$('ovi').value.trim())||'';const mode=ovMode;
   if(!past.length)past=[{kind:'past',min:0,name:S.cur?S.cur.task:''}];
   const c=S.cur;
   run(()=>{const last=past[past.length-1].name||(c&&c.task);const set=c?c.set:sel.min,auto=c&&c.auto;
-   const g=logPast(past,'完成',a==='done'?'done':a==='cont'&&!nx?'keep':'switch');
+   const g=logPast(past,'完成',a==='done'?'done':a==='cont'&&!nx?'keep':'switch');if(window.__brushUnlock)window.__brushUnlock(last);
    if(nx)begin(nx.name,nx.min);
    else if(a==='cont'){begin(last,S.scat?3:auto?Math.min(12,Math.round(set*1.5)):set,Date.now(),{fine:lastKeptFine,keepManual:1,cont:1});if(auto&&!S.scat)S.cur.auto=true}
    else if(a==='rest')begin('休息',5,Date.now(),{cat:'rest'});
@@ -2044,7 +2044,7 @@ function initX(){
 }
 initX();
 
-/* ===== 单任务罚款 v1220-1645计时没开提醒 =====
+/* ===== 单任务罚款 v1220-1906刷视频模式 =====
    No fixed evening plan. One task is entered right before starting; the clock
    starts when 开始 is pressed. Substeps count down one by one; leftover minutes
    (total - substeps sum) go to the last step as buffer.
@@ -2316,6 +2316,18 @@ function idleTick(){const now=Date.now(),d=new Date(),mins=d.getHours()*60+d.get
   sysNotify('计时没开，点这里开工','已经15分钟没开计时了');if(!muted)bowl(.35);flashScreen()}}
 setInterval(idleTick,30000);idleTick();
 window.__dkNew={parseSteps,startSteps,reminders:()=>X.reminders,sysNotify,remNotify,muted:()=>muted,anyTimer,idleTick,idleState:()=>({idleSince,idleLastNotify})};
+
+/* 刷视频模式 v1220-1906 */
+X.brush=X.brush||{on:false,cat:'en',ai:[],groups:{}};let brushTimer=null,brushTaskDone='';
+const EN_VIDS=['t03','t04','t06','t07','t08','t10','t11','t12'].map(x=>({name:'名人演讲 '+x,url:'https://ningyuanyuan011-ui.github.io/shifu/m/'+x+'.mp4'}));
+function brushRender(){$('brushOn').checked=!!X.brush.on;$('brushBody').hidden=!X.brush.on;document.querySelectorAll('input[name=brushCat]').forEach(r=>r.checked=r.value===(X.brush.cat||'en'));$('brushAi').value=(X.brush.ai||[]).join('\n');const g=(X.brush.groups||{})[today()]||[];$('brushCount').textContent='今天已做 '+g.length+' 组'+(g.length?'：'+g.join('；'):'')}
+$('brushOn').onchange=e=>{X.brush.on=e.target.checked;saveX();brushRender();pop(X.brush.on?'刷视频模式开：做一件，刷一条':'刷视频模式关')};
+document.querySelectorAll('input[name=brushCat]').forEach(r=>r.onchange=()=>{X.brush.cat=r.value;saveX()});
+$('brushAiSave').onclick=()=>{X.brush.ai=$('brushAi').value.split(/\s+/).filter(x=>/^https?:\/\//.test(x));saveX();pop('AI清单已保存 '+X.brush.ai.length+' 条')};
+$('brushStart').onclick=()=>{const t=$('brushTask').value.trim();if(!t){pop('先写任务，或用转盘转一个');return}run(()=>{const g=S.cur?logPast([],'完成','switch'):0;begin(t,Math.max(1,+$('brushMin').value||5));return g});$('brushMsg').textContent='正在做：'+t+'，做完到点点确定解锁视频'};
+window.__brushUnlock=function(task){if(!X.brush.on)return;brushTaskDone=task||'任务';const list=X.brush.cat==='ai'?(X.brush.ai||[]).map(u=>({name:'AI视频',url:u})):EN_VIDS;if(!list.length){$('brushMsg').textContent='AI清单是空的，先把标AI的链接粘进来保存';return}const v=list[Math.floor(Math.random()*list.length)];const vid=$('brushVid');vid.hidden=false;vid.src=v.url;$('brushMsg').textContent='解锁一条：'+v.name+'（最长5分钟）';vid.play().catch(()=>{});clearTimeout(brushTimer);brushTimer=setTimeout(()=>brushFinish(v),5*60000);vid.onended=()=>brushFinish(v);vid.scrollIntoView({behavior:'smooth'})};
+function brushFinish(v){clearTimeout(brushTimer);const vid=$('brushVid');try{vid.pause()}catch(e){}vid.hidden=true;vid.removeAttribute('src');vid.load();const now=Date.now(),label=brushTaskDone+' + '+v.name;X.brush.groups=X.brush.groups||{};X.brush.groups[today()]=(X.brush.groups[today()]||[]).concat(label);saveX();run(()=>{rec('刷视频模式组：'+label,now,now+60000,'完成',0,'misc');return 0});$('brushMsg').textContent='这一组记好了。定下一个任务吧';$('brushTask').value='';brushRender();$('brushTask').focus()}
+brushRender();window.__dkBrush={unlock:window.__brushUnlock,render:brushRender};
 
 }
 </script>
