@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打卡台 v1220-1906刷视频模式</title>
+<title>打卡台 v1223-0802今日排程</title>
 <meta name="theme-color" content="#3F5C4D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="打卡台"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22short_name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%233F5C4D%22%2C%20%22theme_color%22%3A%20%22%233F5C4D%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252736%2527%2520fill%253D%2527%25233F5C4D%2527/%253E%253Ccircle%2520cx%253D%252796%2527%2520cy%253D%252796%2527%2520r%253D%252758%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523D4A24C%2527%2520stroke-width%253D%252710%2527/%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527118%2527%2520font-size%253D%252764%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523F3EEDC%2527%2520font-family%253D%2527serif%2527%253E%25E6%2589%2593%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
 
 <meta name="claude:search" content="A gamified time-tracking punch-in board in sage green, cream and gold. Type what you did or will do in plain Chinese, such as the last ten minutes or the next five minutes, and it logs the time or starts a countdown; finishing drops gold coins with a chime. Records can be renamed, resized, deleted or undone, and each hour of work earns a three-minute reward ticket. Like a pomodoro timer crossed with a coin game.">
@@ -214,7 +214,7 @@ input,textarea,select{font-size:16px}
 #dpDetail{font-size:13.5px;opacity:.92;min-height:20px;margin-top:2px}
 @media(max-width:420px){#dpPie svg{width:132px;height:132px}}
 
-/* 单任务罚款 v1220-1906刷视频模式 */
+/* 单任务罚款 v1223-0802今日排程 */
 #tonight{border:3px solid var(--gold);text-align:center;padding:20px 16px}
 #tonight .tn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
 #tonight .tn-fine{color:#ffd76e}
@@ -248,11 +248,42 @@ input,textarea,select{font-size:16px}
 .flash{animation:dkflash .5s 2}@keyframes dkflash{50%{filter:brightness(1.7)}}
 #remOv{position:fixed;inset:auto 12px 18px 12px;z-index:99;background:#2c4234;border:2px solid var(--gold);border-radius:18px;padding:18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 #remOv button{font-size:24px;padding:16px 28px;margin:6px;border-radius:999px}
+
+/* 今日排程 v1223-0802 */
+#schedSec{border:2px solid var(--gold);text-align:center;margin-bottom:16px}
+#schedSec h2{color:var(--gold)}
+.sched-now{font:700 clamp(22px,6vw,30px)/1.25 "Songti SC","Noto Serif SC",serif;overflow-wrap:anywhere}
+.sched-big{font:800 clamp(56px,16vw,84px)/1.05 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold);margin:6px 0}
+.sched-big.over{color:#ffd76e;animation:pulse 1s infinite alternate}
+.sched-next{font-size:17px;opacity:.92}
+.sched-praise{min-height:28px;font-size:18px;color:#ffe9a8;font-weight:700;margin-top:8px}
+.sched-list{text-align:left;margin:12px auto 0;max-width:520px;display:grid;gap:4px;font-size:15px}
+.sched-list div{padding:5px 10px;border-radius:10px;background:rgba(0,0,0,.16);display:flex;justify-content:space-between;gap:10px}
+.sched-list .cur{outline:2px solid var(--gold);font-weight:800}
+.sched-list .done{opacity:.55;text-decoration:line-through}
+.sched-ov{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:9999;display:grid;place-items:center;padding:18px}
+.sched-ov[hidden]{display:none!important}
+.sched-card{background:var(--bg2);border:2px solid var(--gold);border-radius:22px;padding:26px 22px;max-width:440px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.sched-card .q{font:700 30px/1.25 "Songti SC","Noto Serif SC",serif;margin:6px 0 4px}
+.sched-card .t{font-size:19px;opacity:.92;overflow-wrap:anywhere}
+.sched-card button{width:100%;margin-top:14px}
 </style></head><body>
-<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1220-1906刷视频模式</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button><button class="pill wtop" id="muteBtn" type="button" title="开了只弹通知不响">静音</button></div></header>
+<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1223-0802今日排程</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button><button class="pill wtop" id="muteBtn" type="button" title="开了只弹通知不响">静音</button></div></header>
 <main>
 <div id="viewMain">
 
+
+<section id="schedSec" aria-label="今日排程">
+ <h2>今日排程 🌸 从 8:02 开始</h2>
+ <div class="sched-now" id="schedNow">正在开始…</div>
+ <div class="sched-big" id="schedBig">--:--</div>
+ <div class="sched-next" id="schedNext"></div>
+ <div class="sched-praise" id="schedPraise" role="status"></div>
+ <div class="row"><button id="schedDone" class="gold" type="button">完成 ✓</button><button id="schedPlus" class="ghost" type="button">再给5分钟</button></div>
+ <div class="note">到点会响一声并弹窗问你。没声音就先点一下页面。</div>
+ <div class="sched-list" id="schedList"></div>
+ <button id="schedReset" class="ghost" type="button" style="margin-top:12px;min-height:36px;padding:4px 14px;font-size:13px;opacity:.8">重新开始排程</button>
+</section>
 <section id="wsec" aria-label="转盘">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">转盘</h2><button class="ghost" id="wToggle" type="button" aria-expanded="true">收起转盘</button></div>
  <div id="wBody">
@@ -485,6 +516,14 @@ input,textarea,select{font-size:16px}
  <textarea id="mindText" rows="3" style="width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:10px" placeholder="写一句就行"></textarea>
  <div class="row" style="margin-top:10px"><button id="mindSave" class="gold">记下</button><button id="mindNone" class="ghost">没在妄想</button><button id="mindSkip" class="ghost">跳过</button></div>
 </div></div>
+
+<div id="schedOv" class="sched-ov" hidden><div class="sched-card" role="alertdialog" aria-label="排程到点">
+ <div style="font-size:34px">🌸</div>
+ <div class="q">完成了吗？</div>
+ <div class="t" id="schedOvTask"></div>
+ <button id="schedOvDone" class="gold" type="button">完成 ✓</button>
+ <button id="schedOvPlus" class="ghost" type="button">再给5分钟</button>
+</div></div>
 <div id="toast" class="toast" hidden role="status"><span id="tt"></span><button id="tu" hidden>撤销</button></div>
 <div id="rain" aria-hidden="true"></div>
 <script>
@@ -498,7 +537,7 @@ function next4AmDarwin(ms){const wd=darwinWorkDay(ms);const [y,m,d]=wd.split('-'
 const today=()=>darwinWorkDay(Date.now());
 const M=60000;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CAT={work:'工作',half:'边做边学',misc:'闲杂',meal:'闲杂',rest:'休息',play:'闲杂',reward:'刷视频奖励'};
+const CAT={work:'工作',half:'边做边学',misc:'闲杂',meal:'闲杂',rest:'休息',play:'闲杂',reward:'刷视频奖励','发布':'发布','修行':'修行'};
 const MISC=c=>c==='misc'||c==='meal'||c==='rest'||c==='play';
 const cr=e=>e.cat==='work'?e.used_min:e.cat==='half'?e.used_min/2:0;
 const grp=c=>['work','half','misc','rest'].includes(c)?c:'misc';
@@ -637,7 +676,7 @@ function loadFromSheet(){
     rows.forEach(r=>{
       if(r.cat==='STATE'&&r.note){try{const st=JSON.parse(r.note);if(st&&st.updatedAt&&(!bestState||st.updatedAt>bestState.updatedAt))bestState=st}catch(_){}return}
       if(r.cat==='DAY_END'&&r.date===td){closedAt=Math.max(closedAt,Number(r.min)||0);return}
-      if(!['work','half','misc','rest','meal','play','reward'].includes(r.cat))return;
+      if(!['work','half','misc','rest','meal','play','reward','发布','修行'].includes(r.cat))return;
       if(!r.date||!r.task)return;
       let dStr=String(r.date);
       if(dStr.includes('T'))dStr=darwinWorkDay(Date.parse(dStr));
@@ -1082,6 +1121,8 @@ const DP_CATS=[['学习','#4E6E5D'],['修行','#D4A24C'],['工作','#7A9B76'],['
 const DP_CHORE=/吃|饭|做饭|家务|洗碗|洗澡|洗|扫|拖地|收拾|整理房间|散步|走路|买菜|摘菜|聊天/;
 function dpSplit(task,cat){
   const n=String(task||'');
+  if(cat==='修行')return[['修行',1]];
+  if(cat==='发布')return[['工作',1]];
   if(cat==='reward'||/刷视频|刷手机|刷抖音|玩手机|reward/i.test(n))return[['刷视频',1]];
   if(/读经|念佛|念经|诵经|打坐|静坐|冥想|忏悔|发愿|感恩|修行|楞严|百业|师父讲经|拜佛|回向|供佛|上香|早课|晚课/.test(n))return[['修行',1]];
   if(cat==='rest'||/睡|休息|午睡|小睡|躺|rest/i.test(n))return[['睡觉休息',1]];
@@ -2308,7 +2349,7 @@ $('muteBtn').onclick=()=>{muted=!muted;try{localStorage.setItem('dakatMuted',mut
 /* 计时没开提醒 v1220-1645：无任何计时>15分钟才提醒，每15分钟一次，23:30-5:55不提醒 */
 let idleSince=(S.lastEnd&&Date.now()-S.lastEnd<12*3600e3)?S.lastEnd:Date.now(),idleLastNotify=0;
 try{idleLastNotify=+localStorage.getItem('dakatIdleNotify')||0}catch(e){}
-function anyTimer(){return !!(S.cur||(X.sideTimers||[]).some(t=>!t.done)||(stepState&&!stepState.done)||X.chore)}
+function anyTimer(){return !!(window.__schedOn||S.cur||(X.sideTimers||[]).some(t=>!t.done)||(stepState&&!stepState.done)||X.chore)}
 function idleTick(){const now=Date.now(),d=new Date(),mins=d.getHours()*60+d.getMinutes();
  if(anyTimer()){idleSince=now;return}
  if(mins>=23*60+30||mins<5*60+55)return;
@@ -2328,6 +2369,83 @@ $('brushStart').onclick=()=>{const t=$('brushTask').value.trim();if(!t){pop('先
 window.__brushUnlock=function(task){if(!X.brush.on)return;brushTaskDone=task||'任务';const list=X.brush.cat==='ai'?(X.brush.ai||[]).map(u=>({name:'AI视频',url:u})):EN_VIDS;if(!list.length){$('brushMsg').textContent='AI清单是空的，先把标AI的链接粘进来保存';return}const v=list[Math.floor(Math.random()*list.length)];const vid=$('brushVid');vid.hidden=false;vid.src=v.url;$('brushMsg').textContent='解锁一条：'+v.name+'（最长5分钟）';vid.play().catch(()=>{});clearTimeout(brushTimer);brushTimer=setTimeout(()=>brushFinish(v),5*60000);vid.onended=()=>brushFinish(v);vid.scrollIntoView({behavior:'smooth'})};
 function brushFinish(v){clearTimeout(brushTimer);const vid=$('brushVid');try{vid.pause()}catch(e){}vid.hidden=true;vid.removeAttribute('src');vid.load();const now=Date.now(),label=brushTaskDone+' + '+v.name;X.brush.groups=X.brush.groups||{};X.brush.groups[today()]=(X.brush.groups[today()]||[]).concat(label);saveX();run(()=>{rec('刷视频模式组：'+label,now,now+60000,'完成',0,'misc');return 0});$('brushMsg').textContent='这一组记好了。定下一个任务吧';$('brushTask').value='';brushRender();$('brushTask').focus()}
 brushRender();window.__dkBrush={unlock:window.__brushUnlock,render:brushRender};
+
+
+/* 今日排程 v1223-0802：12项倒计时，复用 rec/颂钵/系统通知，原功能不动 */
+const SCHED=[
+ ['看马斯克视频两个版本＋下载',10,'发布','两个版本都看完还下载好了，眼光真准，第一步稳稳落地 👏'],
+ ['把X提示词发给Muse',3,'发布','提示词发出去啦，X 那边有着落了，你办事就是利索 🌸'],
+ ['视频号发布（中英版）',10,'发布','视频号中英版发好了，朋友们一打开就能看到 😊'],
+ ['朋友圈发布（中英版）',5,'发布','朋友圈也发啦，熟人先看到你的好东西 🌼'],
+ ['小红书发布（中英版）',10,'发布','小红书发好了，又多一个地方有人能刷到你 👏'],
+ ['抖音发布（中英版）',10,'发布','抖音也上线啦，今天这波发布过半了，真能干 🌸'],
+ ['哔哩哔哩发布（中英版）',15,'发布','B站最费时的一项拿下了，剩下的都是顺路的事 😊'],
+ ['Facebook发布（英文版）',10,'发布','Facebook 英文版发好了，国外的朋友也能看到了 🌼'],
+ ['YouTube Shorts发布（英文版）',10,'发布','YouTube Shorts 上线啦，英文版全线开花 👏'],
+ ['看Muse写的X草稿，同意后发布',10,'发布','X 也发完了，十个平台一个没落，你太厉害了 🌸🌸'],
+ ['休息喝水',2,'发布','水喝了，人也歇了，对自己好就是修行的一部分 😊'],
+ ['思维「若真修道人，不见世间过」：写15分钟＋说15分钟',30,'修行','写了也说了，「不见世间过」在心里扎根了，今天圆满 🌸🙏']];
+const SCHED_TEST=/[?&]schedtest=1/.test(location.search);
+const SCHED_UNIT=SCHED_TEST?1000:60000;
+const SCHED_KEY='dakatSched1223'+(SCHED_TEST?'_test':'');
+const SCHED_ANCHOR=Date.UTC(2026,11,22,22,32,0); /* 2026-12-23 08:02 Darwin */
+let sched=null;
+try{sched=JSON.parse(localStorage.getItem(SCHED_KEY)||'null')}catch(_){}
+if(!sched||typeof sched.idx!=='number'){sched={idx:0,start:SCHED_TEST?Date.now():SCHED_ANCHOR,end:(SCHED_TEST?Date.now():SCHED_ANCHOR)+SCHED[0][1]*SCHED_UNIT,done:[],praise:'',asked:''}}
+function schedSave(){try{localStorage.setItem(SCHED_KEY,JSON.stringify(sched))}catch(_){}}
+function schedFmt(ms){const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+pad(t%60)}
+function schedRender(){
+ const list=$('schedList');
+ list.innerHTML=SCHED.map((it,i)=>'<div class="'+(i<sched.idx?'done':i===sched.idx?'cur':'')+'"><span>'+(i+1)+'. '+esc(it[0])+'</span><span>'+it[1]+'分钟'+(i<sched.idx?' ✓':'')+'</span></div>').join('');
+ $('schedPraise').textContent=sched.praise||'';
+ if(sched.idx>=SCHED.length){window.__schedOn=false;$('schedNow').textContent='今天排程全部完成 🎉';$('schedBig').textContent='✓';$('schedBig').classList.remove('over');$('schedNext').textContent='12项都做完了，好好歇一会儿 🌸';$('schedDone').disabled=true;$('schedPlus').disabled=true;return}
+ window.__schedOn=true;
+ const it=SCHED[sched.idx],rem=sched.end-Date.now();
+ $('schedNow').textContent='第'+(sched.idx+1)+'项：'+it[0];
+ $('schedBig').textContent=schedFmt(rem);
+ $('schedBig').classList.toggle('over',rem<=0);
+ $('schedNext').textContent=rem<=0?'时间到啦，点「完成」或「再给5分钟」':(sched.idx+1<SCHED.length?'下一项：'+SCHED[sched.idx+1][0]+'（'+SCHED[sched.idx+1][1]+'分钟）':'这是最后一项，做完就圆满啦');
+}
+function schedAsk(){
+ const it=SCHED[sched.idx];if(!it)return;
+ $('schedOvTask').textContent='第'+(sched.idx+1)+'项：'+it[0];
+ $('schedOv').hidden=false;
+ if(!muted)bowl(.35);
+ sysNotify('完成了吗？🌸','第'+(sched.idx+1)+'项：'+it[0]);
+ try{navigator.vibrate&&navigator.vibrate(200)}catch(_){}
+ const b=$('schedOvDone');if(b)setTimeout(()=>{try{b.focus({preventScroll:true})}catch(_){}},50);
+}
+function schedTick(){
+ if(sched.idx<SCHED.length&&Date.now()>=sched.end){
+  const key=sched.idx+'|'+sched.end;
+  if(sched.asked!==key){sched.asked=key;schedSave();schedAsk()}
+ }
+ schedRender();
+}
+function schedComplete(){
+ if(sched.idx>=SCHED.length)return;
+ ctx();$('schedOv').hidden=true;
+ const it=SCHED[sched.idx],now=Date.now();
+ if(!SCHED_TEST){rec(it[0],sched.start,now,'完成',it[1],it[2]);saveS();render();try{renderDayPanel()}catch(_){}}
+ sched.done.push(sched.idx);sched.praise=it[3];sched.idx++;sched.asked='';
+ if(sched.idx<SCHED.length){sched.start=now;sched.end=now+SCHED[sched.idx][1]*SCHED_UNIT}
+ schedSave();schedRender();pop(it[3]);
+ if(sched.idx<SCHED.length)$('schedSec').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function schedPlus5(){
+ if(sched.idx>=SCHED.length)return;
+ ctx();$('schedOv').hidden=true;
+ sched.end=Math.max(sched.end,Date.now())+5*SCHED_UNIT;sched.asked='';schedSave();schedRender();
+ pop('好，再给5分钟，慢慢来 🌸');
+}
+$('schedDone').onclick=schedComplete;
+$('schedOvDone').onclick=schedComplete;
+$('schedPlus').onclick=schedPlus5;
+$('schedOvPlus').onclick=schedPlus5;
+$('schedReset').onclick=()=>{if(!confirm('确定从第1项重新开始排程吗？已记录的时间不会删。'))return;const now=Date.now();sched={idx:0,start:now,end:now+SCHED[0][1]*SCHED_UNIT,done:[],praise:'',asked:''};$('schedDone').disabled=false;$('schedPlus').disabled=false;$('schedOv').hidden=true;schedSave();schedRender()};
+document.addEventListener('pointerdown',()=>{try{ctx()}catch(_){}},true);
+schedSave();schedRender();setInterval(schedTick,250);schedTick();
+window.__sched={state:()=>JSON.parse(JSON.stringify(sched)),complete:schedComplete,plus5:schedPlus5,tick:schedTick,test:SCHED_TEST};
 
 }
 </script>
