@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>够了，就停下来</title>
+<style>
+:root{--sage:#4E6E5D;--deep:#3F5C4D;--cream:#F3EEDC;--gold:#D4A24C;--ink:#24352C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Serif SC",Georgia,serif;line-height:1.9}
+main{max-width:760px;margin:0 auto;padding:32px 22px 64px}
+.kicker{color:var(--sage);font-size:17px;letter-spacing:.15em;margin:0}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.35;color:var(--deep);margin:10px 0 8px}
+.summary{font-size:20px;color:var(--sage);border-left:4px solid var(--gold);padding-left:14px;margin:18px 0 28px}
+h2{font-size:25px;color:var(--deep);margin:34px 0 8px}
+p{font-size:20px;margin:12px 0}
+.quote{font-size:24px;text-align:center;color:var(--deep);background:#fff8;border:1px solid #d8cfae;border-radius:16px;padding:22px 16px;margin:26px 0}
+.note{background:#fff;border:1px solid #ddd2b2;border-radius:16px;padding:18px 20px;margin-top:36px}
+.note p{font-size:18px}
+.en{font-family:Palatino,Georgia,serif}
+hr{border:0;border-top:2px solid var(--gold);margin:44px 0}
+.review{background:var(--deep);color:var(--cream);border-radius:18px;padding:24px;font-size:22px;margin-top:40px;text-align:center}
+.review label{display:block;text-align:left;background:#ffffff22;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:20px}
+.review input{width:24px;height:24px;vertical-align:-4px;margin-right:10px}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">协会网站 · 待审文章 · 12月22日</p>
+<h1>够了，就停下来</h1>
+<p class="summary">摘要：身体需要的其实不多，多吃的那一部分，往往不是饿，而是贪。学会在「够了」的时候停下来，心就多一分自在。</p>
+
+<div class="quote">「一餐饭足够了，多吃的都是你身体不需要的。」</div>
+
+<h2>一、身体需要的，其实不多</h2>
+<p>一餐饭，吃到不饿，身体就已经得到了它需要的。再往下吃，多出来的每一口，都要身体花力气去处理，变成负担，而不是滋养。</p>
+<p>我们常常把「吃得下」当成「需要吃」。其实吃得下，只是习惯；真正需要的，远比我们想的少。</p>
+
+<h2>二、停不下来的，是贪</h2>
+<p>明明已经饱了，手却还想再伸一次。那不是肚子在说话，是贪在说话：再来一口，心里才安慰。</p>
+<p>可是那份安慰只有一瞬间。吃完之后，身体沉重，心里也不清净。贪给的满足，永远差那么一点，所以永远要下一次。</p>
+
+<h2>三、这一餐，练习知足</h2>
+<p>下一次吃饭，吃到七八分饱，就轻轻放下筷子，问自己一句：够了吗？够了，就停下来。</p>
+<p>停下来不是委屈自己，而是爱护自己。少一分贪欲，身体就轻一分，心也安一分。</p>
+<p>愿我们吃得简单，活得清净；知足的人，处处都是安乐。</p>
+
+<div class="note">
+<p><strong>配图建议：</strong>一双筷子轻轻放在碗边，碗里是简单的清粥青菜，窗边自然光，色调温和清净，不出现人物正脸。</p>
+</div>
+
+<hr>
+
+<div class="en">
+<h1>When It Is Enough, Stop</h1>
+<p class="summary">Summary: The body needs far less than we think. What we eat beyond enough is usually not hunger, but craving. Learning to stop at "enough" brings a little more freedom to the heart.</p>
+<h2>1. The body needs very little</h2>
+<p>Once a meal has taken away our hunger, the body has received what it needs. Every bite beyond that must be processed with effort; it becomes a burden rather than nourishment.</p>
+<p>We often mistake "I can still eat" for "I need to eat". Being able to eat more is only habit. What we truly need is far less than we imagine.</p>
+<h2>2. What cannot stop is craving</h2>
+<p>We are already full, yet the hand reaches out once more. That is not the stomach speaking; it is craving: one more bite, and the heart will feel comforted.</p>
+<p>But that comfort lasts only a moment. Afterwards the body feels heavy and the mind unsettled. The satisfaction craving offers is always slightly short, so it always demands a next time.</p>
+<h2>3. Practise contentment at this meal</h2>
+<p>At your next meal, when you are about seventy or eighty percent full, gently put down your chopsticks and ask: Is it enough? If it is enough, stop.</p>
+<p>Stopping is not depriving ourselves; it is caring for ourselves. With a little less craving, the body is lighter and the heart more at peace.</p>
+<p>May we eat simply and live with a clear mind. For the contented, peace is everywhere.</p>
+</div>
+
+<div class="review">
+审完只要回「可以」，或告诉我改哪里就好。🌸
+<label><input type="checkbox" id="ok">可以，就这样发</label>
+<label><input type="checkbox" id="fix">要改，我回来说改哪里</label>
+</div>
+</main>
+<script>
+['ok','fix'].forEach(function(id){var c=document.getElementById(id);c.checked=localStorage.getItem('bpi1222-'+id)==1;c.onchange=function(){localStorage.setItem('bpi1222-'+id,c.checked?1:0)}});
+</script>
+</body>
+</html>
