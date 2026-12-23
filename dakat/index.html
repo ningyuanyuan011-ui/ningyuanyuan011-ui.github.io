@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打卡台 v1223-1352粘贴排任务</title>
+<title>打卡台 v1223-1855粘贴切分修复</title>
 <meta name="theme-color" content="#3F5C4D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="打卡台"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22short_name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%233F5C4D%22%2C%20%22theme_color%22%3A%20%22%233F5C4D%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252736%2527%2520fill%253D%2527%25233F5C4D%2527/%253E%253Ccircle%2520cx%253D%252796%2527%2520cy%253D%252796%2527%2520r%253D%252758%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523D4A24C%2527%2520stroke-width%253D%252710%2527/%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527118%2527%2520font-size%253D%252764%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523F3EEDC%2527%2520font-family%253D%2527serif%2527%253E%25E6%2589%2593%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
 
 <meta name="claude:search" content="A gamified time-tracking punch-in board in sage green, cream and gold. Type what you did or will do in plain Chinese, such as the last ten minutes or the next five minutes, and it logs the time or starts a countdown; finishing drops gold coins with a chime. Records can be renamed, resized, deleted or undone, and each hour of work earns a three-minute reward ticket. Like a pomodoro timer crossed with a coin game.">
@@ -214,7 +214,7 @@ input,textarea,select{font-size:16px}
 #dpDetail{font-size:13.5px;opacity:.92;min-height:20px;margin-top:2px}
 @media(max-width:420px){#dpPie svg{width:132px;height:132px}}
 
-/* 单任务罚款 v1223-1352粘贴排任务 */
+/* 单任务罚款 v1223-1855粘贴切分修复 */
 #tonight{border:3px solid var(--gold);text-align:center;padding:20px 16px}
 #tonight .tn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
 #tonight .tn-fine{color:#ffd76e}
@@ -288,7 +288,7 @@ input,textarea,select{font-size:16px}
 #tonight details summary::-webkit-details-marker{display:none}
 #tnDetails:not([open])>*:not(summary){display:none!important}
 </style></head><body>
-<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1223-1352粘贴排任务</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button><button class="pill wtop" id="muteBtn" type="button" title="开了只弹通知不响">静音</button></div></header>
+<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1223-1855粘贴切分修复</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button><button class="pill wtop" id="muteBtn" type="button" title="开了只弹通知不响">静音</button></div></header>
 <main>
 <div id="viewMain">
 
@@ -310,7 +310,7 @@ input,textarea,select{font-size:16px}
  <div id="singleForm" class="single-form">
   <textarea id="singlePaste" rows="4" placeholder="一键粘贴，一行一件，后面写分钟：&#10;读经 10&#10;做视频 15&#10;休息喝水 2" autocomplete="off"></textarea>
   <button id="singleStart" class="gold" type="button">按这个排好，开始 ▶</button>
-  <div class="note">只粘一行就是单任务；粘多行就自动逐项倒计时。不写分钟默认10分钟。进行时可改时间、暂停、加时间；下面零散的 3 分钟不弹窗、不自动续上。</div>
+  <div class="note">只粘一件就是单任务；多件用换行、顿号、逗号、空格隔开都行（如：搜视频8、录屏5。发Claude 5），自动逐项倒计时。不写分钟默认10分钟。进行时可改时间、暂停、加时间；下面零散的 3 分钟不弹窗、不自动续上。</div>
  </div>
  <div id="singleRun" hidden>
   <div class="single-now" id="singleNow"></div>
@@ -2360,7 +2360,19 @@ window.addEventListener('focus',tnTick);
 if(!Array.isArray(X.reminders))X.reminders=[];
 let stepState=X.stepPlan||null,pendingGo=null;
 function flashScreen(){document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),1100)}
-function parseSteps(txt){return txt.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{const m=line.match(/^(.*?)[\s,，、]*(\d+(?:\.\d+)?)\s*(分钟|分)?$/);if(m&&m[1].trim())return{name:m[1].trim(),plan:+m[2],actual:null};return{name:line,plan:3,actual:null}})}
+function splitSpaceTasks(seg){
+ /* 空格分隔：每件任务以数字(分钟)结尾就拆开，如「搜视频8 录屏5」「发Claude 5 对接分工 8」；
+    下一个词是纯数字时不拆(账户1 5 = 账户1做5分钟)；没数字的名字带空格保持一件 */
+ const toks=String(seg).trim().split(/\s+/).filter(Boolean);
+ if(toks.length<2)return[seg];
+ const isNum=t=>/^\d+(?:\.\d+)?(?:分钟|分)?$/.test(t),endsNum=t=>/\d(?:分钟|分)?$/.test(t);
+ const out=[];let cur=[];
+ toks.forEach((t,i)=>{cur.push(t);const next=toks[i+1];
+  if(next!==undefined&&endsNum(t)&&!isNum(next)&&cur.join(' ').replace(/\d+(?:\.\d+)?(?:分钟|分)?$/,'').trim()){out.push(cur.join(' '));cur=[]}});
+ if(cur.length)out.push(cur.join(' '));
+ return out.length?out:[seg];
+}
+function parseSteps(txt){return String(txt).replace(/[、，,。；;·•|]+/g,'\n').replace(/\.(?!\d)/g,'\n').replace(/(?<!\d)\./g,'\n').split(/\n+/).map(x=>x.trim()).filter(x=>x&&!/^\d+$/.test(x)).flatMap(splitSpaceTasks).map(line=>{const m=line.match(/^(.*?)[\s,，、]*(\d+(?:\.\d+)?)\s*(分钟|分)?$/);if(m&&m[1].trim())return{name:m[1].trim(),plan:+m[2],actual:null};return{name:line,plan:3,actual:null}})}
 function stepRender(){const sec=$('stepSec');window.__stepOn=!!(stepState&&!stepState.done);if(!stepState){sec.hidden=true;return}sec.hidden=false;const st=stepState.steps[stepState.idx];
  if(stepState.done){$('stepName').textContent='全部做完';$('stepLeft').textContent='';$('stepNext').hidden=true;
   let tp=0,ta=0;const rows=stepState.steps.map(x=>{tp+=x.plan;ta+=x.actual||0;return '<tr><td>'+esc(x.name)+'</td><td>'+x.plan+'</td><td>'+(x.actual||0)+'</td><td>'+(((x.actual||0)-x.plan)>0?'+':'')+((x.actual||0)-x.plan)+'</td></tr>'}).join('');
@@ -2520,8 +2532,10 @@ function singleRender(){
 }
 
 function pasteParse(txt){
- let segs=String(txt).split(/\n|；|;/).map(x=>x.trim()).filter(Boolean);
- if(segs.length===1&&/[，。]/.test(segs[0]))segs=segs[0].split(/[，。]/).map(x=>x.trim()).filter(Boolean);
+ /* 分隔符：换行、顿号、逗号、句号、分号都切开；小数点(1.5)不切；纯数字段(编号1、2、)丢掉 */
+ const norm=String(txt).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248))
+  .replace(/[、，,。；;·•|]+/g,'\n').replace(/\.(?!\d)/g,'\n').replace(/(?<!\d)\./g,'\n');
+ let segs=norm.split(/\n+/).map(x=>x.trim()).filter(x=>x&&!/^\d+$/.test(x)).flatMap(splitSpaceTasks);
  return segs.map(seg=>{
   let m=seg.match(/^(.*?)[\s:：]*(\d+(?:\.\d+)?)\s*(?:分钟|分|min(?:utes?)?)?$/i);
   if(m&&m[1].trim())return{name:m[1].trim(),plan:+m[2]||10,actual:null};
