@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打卡台 v1223-1345单任务计时</title>
+<title>打卡台 v1223-1352粘贴排任务</title>
 <meta name="theme-color" content="#3F5C4D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="打卡台"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22short_name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%233F5C4D%22%2C%20%22theme_color%22%3A%20%22%233F5C4D%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252736%2527%2520fill%253D%2527%25233F5C4D%2527/%253E%253Ccircle%2520cx%253D%252796%2527%2520cy%253D%252796%2527%2520r%253D%252758%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523D4A24C%2527%2520stroke-width%253D%252710%2527/%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527118%2527%2520font-size%253D%252764%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523F3EEDC%2527%2520font-family%253D%2527serif%2527%253E%25E6%2589%2593%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
 
 <meta name="claude:search" content="A gamified time-tracking punch-in board in sage green, cream and gold. Type what you did or will do in plain Chinese, such as the last ten minutes or the next five minutes, and it logs the time or starts a countdown; finishing drops gold coins with a chime. Records can be renamed, resized, deleted or undone, and each hour of work earns a three-minute reward ticket. Like a pomodoro timer crossed with a coin game.">
@@ -214,7 +214,7 @@ input,textarea,select{font-size:16px}
 #dpDetail{font-size:13.5px;opacity:.92;min-height:20px;margin-top:2px}
 @media(max-width:420px){#dpPie svg{width:132px;height:132px}}
 
-/* 单任务罚款 v1223-1345单任务计时 */
+/* 单任务罚款 v1223-1352粘贴排任务 */
 #tonight{border:3px solid var(--gold);text-align:center;padding:20px 16px}
 #tonight .tn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
 #tonight .tn-fine{color:#ffd76e}
@@ -282,8 +282,13 @@ input,textarea,select{font-size:16px}
 #singleRun .single-setrow{display:flex;gap:10px;margin:10px 0}
 #singleRun .single-setrow input{flex:1;min-width:0}
 #singleRun .single-setrow button{min-height:54px;font-size:18px;flex:1}
+
+#singlePaste{width:100%;box-sizing:border-box;padding:14px;font-size:19px;line-height:1.5;border-radius:12px;min-height:110px}
+#tonight details summary{cursor:pointer;font-size:17px;font-weight:700;padding:10px;list-style:none}
+#tonight details summary::-webkit-details-marker{display:none}
+#tnDetails:not([open])>*:not(summary){display:none!important}
 </style></head><body>
-<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1223-1345单任务计时</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button><button class="pill wtop" id="muteBtn" type="button" title="开了只弹通知不响">静音</button></div></header>
+<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1223-1352粘贴排任务</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button><button class="pill wtop" id="muteBtn" type="button" title="开了只弹通知不响">静音</button></div></header>
 <main>
 <div id="viewMain">
 
@@ -301,12 +306,11 @@ input,textarea,select{font-size:16px}
 </section>
 
 <section id="singleSec" aria-label="单任务计时">
- <h2>单任务计时 🌸</h2>
+ <h2>粘贴排任务 🌸</h2>
  <div id="singleForm" class="single-form">
-  <label>任务名字<input id="singleName" type="text" placeholder="如：读经" autocomplete="off" enterkeyhint="next"></label>
-  <label>几分钟<input id="singleMin" type="number" min="0" step="any" inputmode="decimal" value="10" autocomplete="off" enterkeyhint="go"></label>
-  <button id="singleStart" class="gold" type="button">开始 ▶</button>
-  <div class="note">时间可以改、可以暂停、可以加时间。进行时，下面零散的 3 分钟不弹窗、不自动续上。</div>
+  <textarea id="singlePaste" rows="4" placeholder="一键粘贴，一行一件，后面写分钟：&#10;读经 10&#10;做视频 15&#10;休息喝水 2" autocomplete="off"></textarea>
+  <button id="singleStart" class="gold" type="button">按这个排好，开始 ▶</button>
+  <div class="note">只粘一行就是单任务；粘多行就自动逐项倒计时。不写分钟默认10分钟。进行时可改时间、暂停、加时间；下面零散的 3 分钟不弹窗、不自动续上。</div>
  </div>
  <div id="singleRun" hidden>
   <div class="single-now" id="singleNow"></div>
@@ -328,6 +332,7 @@ input,textarea,select{font-size:16px}
 <section id="tonight" aria-label="单任务罚款">
  <div class="tn-top"><span>单任务 · 罚款驱动</span><span class="tn-fine" id="tnFineTop"></span><span id="tnBudget"></span></div>
  <div class="tn-counters" id="tnCounters"></div>
+ <details id="tnDetails"><summary>单任务罚款（不用填，点开才看）▸</summary>
  <div id="tnForm" class="tn-form">
   <div class="tn-step" style="text-align:center">下一件做什么？</div>
   <div class="tn-deadline" style="text-align:center">现在写、现在开始，点「开始」那一刻才起算。没在计时就不罚。</div>
@@ -353,6 +358,7 @@ input,textarea,select{font-size:16px}
  <div class="tn-list" id="tnList"></div>
  <button id="tnReset" type="button">从现在开始 / 归零</button>
  <div class="tn-src" id="tnSrc">迟做：超时 ¥0.05/分钟，每步最多 ¥1。没做：点放弃，或超时一倍还没点完成，固定 ¥1.5。改计划：没超时前点，今晚免费 3 次，第 4 次起按没做 ¥1.5。今晚罚款上限 ¥10。罚款记进真钱账并同步表格，手机电脑一样。</div>
+ </details>
 </section>
 <section id="dayPanel" aria-label="今日一览">
  <div class="dp-head"><h2>今日一览</h2><div class="dp-tabs" id="dpTabs"><button type="button" data-dp="today" class="on">今天</button><button type="button" data-dp="yesterday">昨天</button><button type="button" data-dp="week">本周</button></div></div>
@@ -2276,7 +2282,7 @@ function tnReset(skipConfirm){
   return true;
 }
 function tnRender(){
-  const box=$('tonight');if(!box)return;
+  const box=$('tonight');if(!box)return;{const d=$('tnDetails');if(d&&tnState().cur)d.open=true}
   const s=tnState(),cur=s.cur,now=Date.now();
   $('tnFineTop').textContent='今晚罚款 ¥'+s.fined.toFixed(2)+' / 上限 ¥'+TN_CAP.toFixed(2);
   $('tnBudget').textContent='今晚还剩可罚 ¥'+tnCapLeft().toFixed(2);
@@ -2512,13 +2518,32 @@ function singleRender(){
  $('singleNote').textContent='计划 '+c.set+' 分钟'+(c.pausedAt?' · 暂停中，时间不走':'')+' · 零散3分钟已暂停，不会来打扰';
  $('singlePause').textContent=c.pausedAt?'继续 ▶':'暂停';
 }
+
+function pasteParse(txt){
+ let segs=String(txt).split(/\n|；|;/).map(x=>x.trim()).filter(Boolean);
+ if(segs.length===1&&/[，。]/.test(segs[0]))segs=segs[0].split(/[，。]/).map(x=>x.trim()).filter(Boolean);
+ return segs.map(seg=>{
+  let m=seg.match(/^(.*?)[\s:：]*(\d+(?:\.\d+)?)\s*(?:分钟|分|min(?:utes?)?)?$/i);
+  if(m&&m[1].trim())return{name:m[1].trim(),plan:+m[2]||10,actual:null};
+  m=seg.match(/^(.*?)([零〇一二两三四五六七八九十百]+)\s*(?:分钟|分)$/);
+  if(m&&m[1].trim()){const v=wheelCnNum(m[2]);if(v>0)return{name:m[1].trim(),plan:v,actual:null}}
+  return{name:seg,plan:10,actual:null};
+ }).filter(x=>x.name);
+}
 function singleStart(){
  ctx();
- const name=$('singleName').value.trim(),min=Number($('singleMin').value);
- if(!name){pop('先写任务名字');$('singleName').focus();return}
- if(!(min>0)){pop('写一下几分钟');$('singleMin').focus();return}
- run(()=>{const g=S.cur?logPast([],'完成','switch'):0;begin(name,min,Date.now(),{src:'single'});return g});
- singleRender();pop('开始：'+name+'，'+min+' 分钟 🌸');
+ const txt=$('singlePaste').value.trim();
+ if(!txt){pop('先粘贴任务，一行一件，如：读经 10');$('singlePaste').focus();return}
+ const items=pasteParse(txt);
+ if(!items.length){pop('没看懂，写成这样：读经 10');$('singlePaste').focus();return}
+ if(items.length===1){
+  run(()=>{const g=S.cur?logPast([],'完成','switch'):0;begin(items[0].name,items[0].plan,Date.now(),{src:'single'});return g});
+  pop('开始：'+items[0].name+'，'+items[0].plan+' 分钟 🌸');
+ }else{
+  startSteps(items);
+  pop('排好了 '+items.length+' 件，第一件：'+items[0].name+' '+items[0].plan+' 分钟 🌸');
+ }
+ singleRender();
  $('singleSec').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function singlePauseToggle(){
@@ -2550,7 +2575,7 @@ function singleFinish(){
  singleRender();pop('完成：'+name+' 👏');
 }
 $('singleStart').onclick=singleStart;
-$('singleMin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();singleStart()}};
+/* 粘贴框回车是换行，不触发开始 */
 $('singlePause').onclick=singlePauseToggle;
 $('singlePlus1').onclick=()=>singleAdd(1);
 $('singlePlus5').onclick=()=>singleAdd(5);
@@ -2558,6 +2583,12 @@ $('singleSetRemain').onclick=singleSetRemain;
 $('singleRemain').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();singleSetRemain()}};
 $('singleDone').onclick=singleFinish;
 singleRender();
+try{const _q=new URLSearchParams(location.search),_plan=_q.get('plan')||_q.get('tasks');
+ if(_plan){$('singlePaste').value=_plan;
+  history.replaceState(null,'',location.pathname);
+  if(_q.get('go')==='1')setTimeout(singleStart,600);
+  else pop('任务已排进粘贴框，点「按这个排好，开始」🌸');
+  $('singleSec').scrollIntoView({block:'start'})}}catch(_){}
 window.__single={start:singleStart,pause:singlePauseToggle,add:singleAdd,setRemain:singleSetRemain,finish:singleFinish,render:singleRender,suppressed:scatSuppressed,external:externalFocus};
 
 }
