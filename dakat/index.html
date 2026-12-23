@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>打卡台 v1223-0802今日排程</title>
+<title>打卡台 v1223-1345单任务计时</title>
 <meta name="theme-color" content="#3F5C4D"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="打卡台"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2736%27%20fill%3D%27%233F5C4D%27/%3E%3Ccircle%20cx%3D%2796%27%20cy%3D%2796%27%20r%3D%2758%27%20fill%3D%27none%27%20stroke%3D%27%23D4A24C%27%20stroke-width%3D%2710%27/%3E%3Ctext%20x%3D%2796%27%20y%3D%27118%27%20font-size%3D%2764%27%20text-anchor%3D%27middle%27%20fill%3D%27%23F3EEDC%27%20font-family%3D%27serif%27%3E%E6%89%93%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22short_name%22%3A%20%22%E6%89%93%E5%8D%A1%E5%8F%B0%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%233F5C4D%22%2C%20%22theme_color%22%3A%20%22%233F5C4D%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2527http%253A//www.w3.org/2000/svg%2527%2520viewBox%253D%25270%25200%2520192%2520192%2527%253E%253Crect%2520width%253D%2527192%2527%2520height%253D%2527192%2527%2520rx%253D%252736%2527%2520fill%253D%2527%25233F5C4D%2527/%253E%253Ccircle%2520cx%253D%252796%2527%2520cy%253D%252796%2527%2520r%253D%252758%2527%2520fill%253D%2527none%2527%2520stroke%253D%2527%2523D4A24C%2527%2520stroke-width%253D%252710%2527/%253E%253Ctext%2520x%253D%252796%2527%2520y%253D%2527118%2527%2520font-size%253D%252764%2527%2520text-anchor%253D%2527middle%2527%2520fill%253D%2527%2523F3EEDC%2527%2520font-family%253D%2527serif%2527%253E%25E6%2589%2593%253C/text%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%7D%5D%7D">
 
 <meta name="claude:search" content="A gamified time-tracking punch-in board in sage green, cream and gold. Type what you did or will do in plain Chinese, such as the last ten minutes or the next five minutes, and it logs the time or starts a countdown; finishing drops gold coins with a chime. Records can be renamed, resized, deleted or undone, and each hour of work earns a three-minute reward ticket. Like a pomodoro timer crossed with a coin game.">
@@ -214,7 +214,7 @@ input,textarea,select{font-size:16px}
 #dpDetail{font-size:13.5px;opacity:.92;min-height:20px;margin-top:2px}
 @media(max-width:420px){#dpPie svg{width:132px;height:132px}}
 
-/* 单任务罚款 v1223-0802今日排程 */
+/* 单任务罚款 v1223-1345单任务计时 */
 #tonight{border:3px solid var(--gold);text-align:center;padding:20px 16px}
 #tonight .tn-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:800}
 #tonight .tn-fine{color:#ffd76e}
@@ -267,8 +267,23 @@ input,textarea,select{font-size:16px}
 .sched-card .q{font:700 30px/1.25 "Songti SC","Noto Serif SC",serif;margin:6px 0 4px}
 .sched-card .t{font-size:19px;opacity:.92;overflow-wrap:anywhere}
 .sched-card button{width:100%;margin-top:14px}
+
+/* 单任务计时 v1223-1345 */
+#singleSec{border:2px solid var(--gold);text-align:center}
+#singleSec h2{color:var(--gold)}
+.single-form{display:grid;gap:10px;max-width:520px;margin:10px auto 0;text-align:left}
+.single-form label{display:grid;gap:6px;font-size:17px;font-weight:700}
+.single-form input,#singleRemain{width:100%;box-sizing:border-box;padding:14px;font-size:19px;border-radius:12px}
+#singleStart,#singleDone{width:100%;min-height:56px;font-size:20px}
+.single-now{font:700 clamp(22px,6vw,30px)/1.25 "Songti SC","Noto Serif SC",serif;overflow-wrap:anywhere;margin-top:6px}
+.single-big{font:800 clamp(56px,16vw,84px)/1.05 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold);margin:6px 0}
+.single-big.over{color:#ffd76e}
+#singleRun .row button{min-height:54px;font-size:18px;flex:1}
+#singleRun .single-setrow{display:flex;gap:10px;margin:10px 0}
+#singleRun .single-setrow input{flex:1;min-width:0}
+#singleRun .single-setrow button{min-height:54px;font-size:18px;flex:1}
 </style></head><body>
-<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1223-0802今日排程</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button><button class="pill wtop" id="muteBtn" type="button" title="开了只弹通知不响">静音</button></div></header>
+<header><h1>打卡台 <span style="font-size:13px;opacity:.75;letter-spacing:0">v1223-1345单任务计时</span></h1><div class="stats"><button class="pill" id="studyToday" type="button" title="点开看饼图和分类分钟；工作全算，边做边学算一半，含正在计时的" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="coins"></span><span class="pill" id="moneyTop"></span><button class="pill" id="tix" type="button" title="满3分钟点我刷视频" style="color:inherit;font:inherit;cursor:pointer"></button><span class="pill" id="misc"></span><button class="pill wtop" id="choreBtn" type="button">干活模式</button><button class="pill wtop" id="mindBtn" type="button">妄想</button><button class="pill wtop" id="sideBtn" type="button">并行计时</button><button class="pill wtop" id="impBtn" type="button">导入任务</button><button class="pill wtop" id="bgBtn" type="button">+背景挑战</button><button class="pill wtop" id="wTop" type="button">转盘</button><button class="pill wtop snd" id="snd" type="button">点我开声音</button><button class="pill wtop" id="muteBtn" type="button" title="开了只弹通知不响">静音</button></div></header>
 <main>
 <div id="viewMain">
 
@@ -283,6 +298,25 @@ input,textarea,select{font-size:16px}
  <div class="note">到点会响一声并弹窗问你。没声音就先点一下页面。</div>
  <div class="sched-list" id="schedList"></div>
  <button id="schedReset" class="ghost" type="button" style="margin-top:12px;min-height:36px;padding:4px 14px;font-size:13px;opacity:.8">重新开始排程</button>
+</section>
+
+<section id="singleSec" aria-label="单任务计时">
+ <h2>单任务计时 🌸</h2>
+ <div id="singleForm" class="single-form">
+  <label>任务名字<input id="singleName" type="text" placeholder="如：读经" autocomplete="off" enterkeyhint="next"></label>
+  <label>几分钟<input id="singleMin" type="number" min="0" step="any" inputmode="decimal" value="10" autocomplete="off" enterkeyhint="go"></label>
+  <button id="singleStart" class="gold" type="button">开始 ▶</button>
+  <div class="note">时间可以改、可以暂停、可以加时间。进行时，下面零散的 3 分钟不弹窗、不自动续上。</div>
+ </div>
+ <div id="singleRun" hidden>
+  <div class="single-now" id="singleNow"></div>
+  <div class="single-big" id="singleBig">--:--</div>
+  <div class="note" id="singleNote"></div>
+  <div class="row"><button id="singlePause" class="ghost" type="button">暂停</button><button id="singlePlus1" class="ghost" type="button">+1分钟</button><button id="singlePlus5" class="ghost" type="button">+5分钟</button></div>
+  <div class="single-setrow"><input id="singleRemain" type="number" min="0" step="any" inputmode="decimal" placeholder="改成还剩几分钟" autocomplete="off" enterkeyhint="done"><button id="singleSetRemain" class="ghost" type="button">改剩余时间</button></div>
+  <button id="singleDone" class="gold" type="button">完成 ✓</button>
+ </div>
+ <div class="note" id="singleIdleNote"></div>
 </section>
 <section id="wsec" aria-label="转盘">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 style="margin:0">转盘</h2><button class="ghost" id="wToggle" type="button" aria-expanded="true">收起转盘</button></div>
@@ -724,18 +758,26 @@ function rec(name,start,end,status,setMin,cat,adj){
  putE(_e);syncSheet(_e);
  const k=cr({cat,used_min:used});S.workMin+=k;return Math.round(k);
 }
+
+/* 单任务/转盘/分步等专注任务进行时，零散3分钟暂停：不弹窗、不自动续、不重复记 */
+const FOCUS_SRC=['single','wheel','step','brush'];
+function isFocusCur(c){return !!(c&&FOCUS_SRC.includes(c.src)&&c.cat!=='reward')}
+function externalFocus(){return !!(window.__schedOn||(typeof X!=='undefined'&&X.single&&X.single.cur))}
+function scatSuppressed(){return !!(isFocusCur(S.cur)||externalFocus()||window.__stepOn)}
+function curNowMs(c){return c&&c.pausedAt?c.pausedAt:Date.now()}
+function afterFocusDone(){if(S.scat&&!externalFocus())begin(nextName(),3,Date.now(),{cont:1})}
 function begin(name,min,start,opt){opt=opt||{};name=name||'未填写';if(S.cur&&S.cur.fine&&!opt.fine)settleFine('switch',Date.now());
  const keepManual=!!(opt.cont||opt.keepManual);
  if(!keepManual&&!opt.cat)X.manualCat=null;
  const cat=resolveCat(name,{cat:opt.cat,keepManual});
- if(S.scat&&!min&&!opt.cat&&cat!=='rest')min=3;
- S.cur={task:name,cat,catManual:!!(keepManual&&X.manualCat),chore:!!opt.chore,start:start||(chained()?S.lastEnd:Date.now()),set:min||sel.min,auto:!min,quiet:!!opt.quiet,cont:!!opt.cont&&name!=='（待填）',fired:0,rem:0,fine:opt.fine||null};
+ if(S.scat&&!min&&!opt.cat&&cat!=='rest'&&!opt.src)min=3;
+ S.cur={task:name,cat,catManual:!!(keepManual&&X.manualCat),chore:!!opt.chore,start:start||(chained()?S.lastEnd:Date.now()),set:min||sel.min,auto:!min&&!opt.src,src:opt.src||'',pausedAt:0,quiet:!!opt.quiet,cont:!!opt.cont&&name!=='（待填）',fired:0,rem:0,fine:opt.fine||null};
  if(S.cur.fine)S.cur.fine.task=name;wake();tone(784,0,.12,'square',.06);tone(1047,.1,.2,'sine',.12)}
 /* 把文字里的「刚才」记下；cur 这一段到现在为止。点「完成」按实际分钟发奖励币（虚拟） */
 let lastKeptFine=null;
-function logPast(items,status,fineKind){const now=Date.now(),c=S.cur;let gained=0,end=now;lastKeptFine=null;
+function logPast(items,status,fineKind){const now=Date.now(),c=S.cur;let gained=0,end=(c&&c.pausedAt)?c.pausedAt:now;lastKeptFine=null;
  if(c&&c.fine){if(fineKind==='keep')lastKeptFine=c.fine;else settleFine(fineKind==='done'?'done':'switch',now)}
- if(fineKind==='done'&&c&&c.cat!=='reward')awardRewardCoins(c.task,Math.max(0,(now-c.start)/60000+(c.adj||0)),now);
+ if(fineKind==='done'&&c&&c.cat!=='reward')awardRewardCoins(c.task,Math.max(0,(end-c.start)/60000+(c.adj||0)),now);
  else if(!c&&status==='完成'&&items.length)items.forEach(p=>{if(p.min)awardRewardCoins(p.name||'未填写',p.min,now)});
  const bs=c?c.start:(chained()?S.lastEnd:null);
  for(let i=items.length-1;i>=0;i--){const p=items[i];let st;
@@ -794,11 +836,13 @@ function act(a){const v=($('ovi')&&$('ovi').value.trim())||'';const mode=ovMode;
   let past=items.filter(i=>i.kind==='past');const nx=items.find(i=>i.kind==='next');
   if(!past.length)past=[{kind:'past',min:0,name:S.cur?S.cur.task:''}];
   const c=S.cur;
-  run(()=>{const last=past[past.length-1].name||(c&&c.task);const set=c?c.set:sel.min,auto=c&&c.auto;
+  run(()=>{const last=past[past.length-1].name||(c&&c.task);const set=c?c.set:sel.min,auto=c&&c.auto,wasFocus=isFocusCur(c);
    const g=logPast(past,'完成',a==='done'?'done':a==='cont'&&!nx?'keep':'switch');if(window.__brushUnlock)window.__brushUnlock(last);
    if(nx)begin(nx.name,nx.min);
+   else if(a==='cont'&&wasFocus){begin(last,set,Date.now(),{keepManual:1,cont:1,src:c.src})}
    else if(a==='cont'){begin(last,S.scat?3:auto?Math.min(12,Math.round(set*1.5)):set,Date.now(),{fine:lastKeptFine,keepManual:1,cont:1});if(auto&&!S.scat)S.cur.auto=true}
    else if(a==='rest')begin('休息',5,Date.now(),{cat:'rest'});
+   else if(wasFocus)afterFocusDone();
    else begin(nextName(),0,Date.now(),{cont:1});
    return g});
   if(S.cur)$('rname').focus();return}
@@ -809,21 +853,25 @@ function act(a){const v=($('ovi')&&$('ovi').value.trim())||'';const mode=ovMode;
    begin(nx&&nx.name,nx&&nx.min);return g});return}
  if(mode==='rover'){run(()=>{const g=logPast([],'完成','done');begin(nextName(),0,Date.now(),{cont:1});return g});$('rname').focus();return}
  if(mode==='rest'){run(()=>{const g=logPast([],'完成','done');begin(nextName(),0,Date.now(),{cont:1});return g});$('rname').focus();return}
- if(mode==='wheel'){if(a==='wagain'){spin();return}const w=landed;setWheelOpen(true);run(()=>{const g=S.cur?logPast([],'完成','switch'):0;begin(w.t,+w.m||sel.min);return g});setTimeout(()=>{const r=$('run');if(r&&!r.hidden)r.scrollIntoView({behavior:'smooth',block:'start'})},80);return}
+ if(mode==='wheel'){if(a==='wagain'){spin();return}const w=landed;setWheelOpen(true);run(()=>{const g=S.cur?logPast([],'完成','switch'):0;begin(w.t,+w.m||sel.min,Date.now(),{src:'wheel'});return g});setTimeout(()=>{const r=$('run');if(r&&!r.hidden)r.scrollIntoView({behavior:'smooth',block:'start'})},80);return}
  render();if(!S.cur)$('task').focus()}
 
-function extend(n){const c=S.cur;if(!c||c.cat==='reward')return;const el=Math.ceil((Date.now()-c.start)/M);let s=(el>=c.set?el:c.set)+n;
+function extend(n){const c=S.cur;if(!c||c.cat==='reward')return;const el=Math.ceil((curNowMs(c)-c.start)/M);let s=(el>=c.set?el:c.set)+n;
  if(c.cat==='rest'&&s>30){s=30;pop('休息最多30分钟')}c.set=s;c.fired=0;saveS();render()}
 
-function tick(){const c=S.cur;if(c){const el=(Date.now()-c.start)/1000;
+function tick(){const c=S.cur;if(c&&c.pausedAt){/* 真暂停：不走、不弹窗 */}
+ else if(c){const _nowMs=Date.now();const _hold=externalFocus()&&!isFocusCur(c)&&c.cat!=='reward'&&c.cat!=='rest'&&(c.auto||S.scat);
+  if(_hold){if(c.heldAt)c.start+=_nowMs-c.heldAt;c.heldAt=_nowMs}
+  else if(c.heldAt){c.start+=_nowMs-c.heldAt;delete c.heldAt;saveS()}
+  const el=(Date.now()-c.start)/1000;
   if(c.cat==='rest'){const k=Math.floor(el/300);if(k>(c.rem||0)&&k<6){c.rem=k;chime();pop('已经休息 '+k*5+' 分钟了');lsSet()}
    if(el>=1800&&!FL['r'+c.start]){FL['r'+c.start]=1;showOv('rest','休息30分钟到了','回来接着做吧','',[['rback','回来开工','gold']],true)}}
   if(!FL['r'+c.start]&&!FL[ok(c)]&&el>=c.set*60){FL[ok(c)]=1;
    if(c.cat==='reward'){remNotify('刷手机余额用完了','再刷记欠账');document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),1100);pop('余额用完了，再刷记欠账')}
    else if(c.cat==='rest')showOv('rest','休息时间到',c.task,'',[['rback','回来开工','gold']],true);
-   else if(!S.scat||isLeader())showRun()}}
+   else if(_hold){/* 连续任务进行中：下面3分钟不弹窗 */}else if(!S.scat||isLeader())showRun()}}
  sndUI();if(today()!==curDay){curDay=today();if(S.cur&&S.cur.fine)settleFine('switch',Date.now());E=[];S.phoneCarry=bal();S.workMin=0;S.rmin=0;S.used=0;S.over=0;S.cur=null;S.lastEnd=0;saveS();subE();render()}
- try{renderDayPanel()}catch(_){} paint()}
+ try{renderDayPanel()}catch(_){} paint();try{singleRender()}catch(_){}}
 
 function paint(){const c=S.cur;if(!c)return;const now=Date.now();
  if(c.fine){const fel=Math.max(0,(now-c.fine.startMs)/1000),ftot=c.fine.planMin*60,fleft=ftot-fel,fa=Math.abs(fleft);
@@ -832,7 +880,7 @@ function paint(){const c=S.cur;if(!c)return;const now=Date.now();
   const calc=calcMoney(c.fine,now,'done');
   $('rsub').textContent='带罚款 · 计划 '+fmtPlanMin(c.fine.planMin)+' · '+(fleft>0?'提前完成无罚款':calc.amt>0?'已超时，将罚 '+fmtMoney(calc.amt):'已超时，宽限内将罚 ¥0.00');
   updateFineUI();return}
- const el=Math.max(0,(now-c.start)/1000),tot=c.set*60,left=tot-el,a=Math.abs(left);
+ const el=Math.max(0,(curNowMs(c)-c.start)/1000),tot=c.set*60,left=tot-el,a=Math.abs(left);
  $('rtime').textContent=(left<0?'+':'')+Math.floor(a/60)+':'+pad(Math.floor(a%60));$('rtime').classList.toggle('over',left<0);
  $('prog').style.strokeDashoffset=553*(1-Math.min(1,el/tot));if(c.cat==='reward'&&left<0)$('rsub').textContent='已透支 '+Math.max(1,Math.round(-left/60))+' 分，会从下次的时间里扣';updateFineUI()}
 
@@ -845,8 +893,8 @@ function render(){const c=S.cur;$('run').hidden=!c;$('idle').hidden=!!c;
  const restChips=[...new Set(cands(60).concat(rec))].filter(t=>!impL.includes(t)).sort((a,b)=>oi(a)-oi(b)).slice(0,12);
  const chipsHTML=impShow.map(x=>'<button class="chip imp'+(did.has(x.label)?' did':'')+'" data-t="'+esc(x.label)+'" data-impname="'+esc(x.name)+'">'+esc(x.label)+'<span class="cx" data-delimp="'+esc(x.name)+'" title="删掉这个导入任务">×</span></button>').join('')
   +restChips.map(t=>'<button class="chip'+(did.has(t)?' did':'')+'" data-t="'+esc(t)+'">'+esc(t)+'</button>').join('');
- if(c){$('rwho').textContent=c.quiet?'勿扰中':S.scat&&c.cat!=='reward'?'零散时间 · 3 分钟一件':c.cont?'接着上一件（要换就点下面或直接打字）':c.cat==='work'||c.cat==='half'?'正在做':CAT[c.cat];$('rtask').textContent=levelText(c.task)||c.task;$('rtask').title=c.task;
-  $('rname').hidden=$('rchips').hidden=c.cat==='reward';$('rchips').innerHTML=chipsHTML;$('rtask').classList.toggle('over',c.task==='（待填）');const aj=c.adj||0;$('rsub').textContent='从 '+hm(c.start)+' 开始 · 计划 '+c.set+' 分钟'+(aj<0?' · 已扣 '+(-aj)+' 分':aj>0?' · 补 '+aj+' 分':'');$('cadj').hidden=$('ccat').hidden=c.cat==='reward';[...$('ccat').querySelectorAll('[data-c]')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===grp(c.cat)));$('ext').hidden=c.cat==='reward';$('restb').hidden=c.cat==='rest';$('done').textContent=c.cat==='reward'?'停，回来做事':'完成 ✓';$('scatb').hidden=c.cat==='reward';$('scatb').textContent=S.scat?'零散中（每 3 分钟提醒）· 点这里关掉':'零散时间：每 3 分钟提醒一次';$('scatb').classList.toggle('on',!!S.scat)}
+ if(c){$('rwho').textContent=c.pausedAt?'已暂停':c.quiet?'勿扰中':S.scat&&c.cat!=='reward'&&!scatSuppressed()?'零散时间 · 3 分钟一件':S.scat&&scatSuppressed()?'正在做 · 零散3分钟已暂停':c.cont?'接着上一件（要换就点下面或直接打字）':c.cat==='work'||c.cat==='half'?'正在做':CAT[c.cat];$('rtask').textContent=levelText(c.task)||c.task;$('rtask').title=c.task;
+  $('rname').hidden=$('rchips').hidden=c.cat==='reward';$('rchips').innerHTML=chipsHTML;$('rtask').classList.toggle('over',c.task==='（待填）');const aj=c.adj||0;$('rsub').textContent='从 '+hm(c.start)+' 开始 · 计划 '+c.set+' 分钟'+(aj<0?' · 已扣 '+(-aj)+' 分':aj>0?' · 补 '+aj+' 分':'');$('cadj').hidden=$('ccat').hidden=c.cat==='reward';[...$('ccat').querySelectorAll('[data-c]')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===grp(c.cat)));$('ext').hidden=c.cat==='reward';$('restb').hidden=c.cat==='rest';$('done').textContent=c.cat==='reward'?'停，回来做事':'完成 ✓';$('scatb').hidden=c.cat==='reward';$('scatb').textContent=S.scat?(scatSuppressed()?'零散3分钟已暂停（任务进行中）· 点这里关掉':'零散中（每 3 分钟提醒）· 点这里关掉'):'零散时间：每 3 分钟提醒一次';$('scatb').classList.toggle('on',!!S.scat)}
  if((ovMode==='run'||ovMode==='rest'||ovMode==='rover')&&(!c||ok(c)!==ovKey))closeOv();
  {let _sm=workMinToday();if(c&&(c.cat==='work'||c.cat==='half'))_sm+=Math.floor((Date.now()-c.start)/(60000))*(c.cat==='half'?0.5:1);_sm=Math.round(_sm);$('studyToday').textContent='今日学习 '+_sm+' 分'+(_sm>=60?'（'+Math.floor(_sm/60)+'小时'+(_sm%60)+'分）':'')}$('coins').innerHTML=COIN+'<span>今日奖励币 '+fmtCoins(todayRewardCoins())+' (≈¥'+fmtCoins(todayRewardCoins())+')</span>';$('misc').textContent='闲杂 '+miscToday()+' 分';if(c)$('catTag').textContent='类别：'+catLabel(c.cat)+'（点我换）';updateMoneyTop();updateFineUI();
  const b=bal();$('tix').innerHTML=TIX+(b<0?'<span class="neg">透支 '+fmtMin(-b)+'</span>':'<span>刷视频 '+fmtMin(b)+'</span>');
@@ -860,7 +908,7 @@ function render(){const c=S.cur;$('run').hidden=!c;$('idle').hidden=!!c;
   let h=c?'<li class="live"><span class="t">'+hm(c.start)+'–现在</span><span class="n">'+esc(c.task)+(levelText(c.task)?'<div class="lvline">'+esc(levelText(c.task))+'</div>':'')+'</span><span class="m">进行中</span><span></span></li>':'';
   h+=E.slice().reverse().map(e=>'<li data-id="'+esc(e.id)+'"><span class="t">'+esc(e.start)+'–'+esc(e.end)+'</span><span><input class="nm" value="'+esc(e.task)+'" aria-label="改名字">'+(levelText(e.task)?'<div class="lvline">'+esc(levelText(e.task))+'</div>':'')+'</span><span class="m"><input class="mn" type="number" inputmode="numeric" min="1" max="600" value="'+e.used_min+'" aria-label="改分钟">'+(e.cat==='half'?' 分·半':' 分')+'</span><button class="x" aria-label="删除">×</button><div class="adj">'+(e.cat==='reward'?'':'<button class="cb g-'+grp(e.cat)+'" aria-label="换类别">'+GL[grp(e.cat)]+'</button>')+'<button data-d="-1">−1</button><button data-d="-3">−3</button><button data-d="1">+1</button><button data-d="3">+3</button></div></li>').join('');
   L.innerHTML=h||'<li><span></span><span class="n">还没有记录，写一件事点「开工」</span><span></span><span></span></li>'}
- paint()}
+ paint();try{singleRender()}catch(_){}}
 
 $('tchips').onclick=e=>{
  if(window.__chipDragged){window.__chipDragged=false;return}
@@ -871,7 +919,7 @@ $('tchips').onclick=e=>{
 $('mchips').onclick=e=>{const b=e.target.closest('[data-m]');if(b){sel.min=+b.dataset.m;lsSet();render()}};
 $('planb').onclick=()=>{$('planed').hidden=false;$('planb').hidden=true;$('planta').value=S.plan.join('、');$('planta').focus()};
 $('plano').onclick=()=>{S.plan=$('planta').value.split(/[,，、;；\n]+/).map(x=>x.trim()).filter(Boolean);S.planDay=today();$('planed').hidden=true;$('planb').hidden=false;saveS();render()};
-$('done').onclick=()=>{ctx();closeOv();run(()=>{const g=logPast([],S.cur&&S.cur.cat==='reward'?'提前结束':'完成','done');begin(nextName(),0,Date.now(),{cont:1});return g});$('rname').focus()};
+$('done').onclick=()=>{ctx();closeOv();const wasFocus=isFocusCur(S.cur);run(()=>{const g=logPast([],S.cur&&S.cur.cat==='reward'?'提前结束':'完成','done');if(wasFocus)afterFocusDone();else begin(nextName(),0,Date.now(),{cont:1});return g});if(S.cur)$('rname').focus()};
 $('ext').onclick=e=>{const b=e.target.closest('[data-add]');if(b)extend(+b.dataset.add)};
 $('restb').onclick=()=>{ctx();run(()=>{const g=logPast([],'完成','switch');begin('休息',5,Date.now(),{cat:'rest'});return g})};
 function rn(v){const c=S.cur;if(!c||!v)return;const it=parse(v).find(x=>x.name||x.min);if(!it)return;
@@ -890,7 +938,7 @@ $('rchips').onclick=e=>{
 $('badj').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=+b.dataset.d;run(()=>{S.rmin=rmin()-d;return 0});pop(d<0?'余额扣 1 分':'余额加 1 分',undoSnap)};
 $('cadj').onclick=e=>{const b=e.target.closest('[data-d]');if(!b||!S.cur)return;const d=+b.dataset.d,el=Math.round((Date.now()-S.cur.start)/M);S.cur.adj=Math.max(-el,Math.min(600,(S.cur.adj||0)+d));saveS();render();pop(S.cur.adj<0?'这件事扣掉 '+(-S.cur.adj)+' 分':S.cur.adj>0?'这件事补上 '+S.cur.adj+' 分':'不加不减')};
 $('ccat').onclick=e=>{const b=e.target.closest('[data-c]');if(!b||!S.cur||S.cur.cat==='reward')return;setManualCat(b.dataset.c)};
-$('scatb').onclick=()=>{S.scat=!S.scat;const c=S.cur;if(c&&S.scat&&c.cat!=='reward'&&c.cat!=='rest'){c.set=Math.max(3,Math.ceil((Date.now()-c.start)/M));c.auto=false}saveS();render();pop(S.scat?'零散模式：每 3 分钟问一次在做什么':'零散模式关了')};
+$('scatb').onclick=()=>{S.scat=!S.scat;const c=S.cur;if(c&&S.scat&&c.cat!=='reward'&&c.cat!=='rest'&&!scatSuppressed()){c.set=Math.max(3,Math.ceil((curNowMs(c)-c.start)/M));c.auto=false}saveS();render();pop(S.scat?(scatSuppressed()?'零散3分钟已暂停：这个任务做完再恢复':'零散模式：每 3 分钟问一次在做什么'):'零散模式关了')};
 $('fromnow').onclick=()=>{if(S.cur){S.cur.start=Date.now();S.cur.fired=0;saveS();render()}};
 $('quiet').onclick=()=>{ctx();const it=parse($('task').value)[0];$('task').value='';run(()=>{const g=chained()&&Date.now()-S.lastEnd<3*M?0:0;begin((it&&it.name)||'上课/有事',(it&&it.min)||60,null,{quiet:true,cat:'work'});return g})};
 function startReward(){ctx();const b=bal();if(S.cur&&S.cur.cat==='reward'){pop('正在刷手机计时中');return}if(b<=0){pop(b<0?'欠账 '+(-b)+' 分钟，先工作还回来':'还没有余额，每工作1小时存3分钟');return}run(()=>{const g=logPast([],'完成','switch');S.rmin=rmin()+b;begin('刷手机',b,Date.now(),{cat:'reward'});S.cur.auto=false;S.cur.rewardPaid=b;return g});pop('开始刷手机，余额 '+b+' 分钟倒计时');pendingMoneyMsg=''}
@@ -2307,23 +2355,23 @@ if(!Array.isArray(X.reminders))X.reminders=[];
 let stepState=X.stepPlan||null,pendingGo=null;
 function flashScreen(){document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),1100)}
 function parseSteps(txt){return txt.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{const m=line.match(/^(.*?)[\s,，、]*(\d+(?:\.\d+)?)\s*(分钟|分)?$/);if(m&&m[1].trim())return{name:m[1].trim(),plan:+m[2],actual:null};return{name:line,plan:3,actual:null}})}
-function stepRender(){const sec=$('stepSec');if(!stepState){sec.hidden=true;return}sec.hidden=false;const st=stepState.steps[stepState.idx];
+function stepRender(){const sec=$('stepSec');window.__stepOn=!!(stepState&&!stepState.done);if(!stepState){sec.hidden=true;return}sec.hidden=false;const st=stepState.steps[stepState.idx];
  if(stepState.done){$('stepName').textContent='全部做完';$('stepLeft').textContent='';$('stepNext').hidden=true;
   let tp=0,ta=0;const rows=stepState.steps.map(x=>{tp+=x.plan;ta+=x.actual||0;return '<tr><td>'+esc(x.name)+'</td><td>'+x.plan+'</td><td>'+(x.actual||0)+'</td><td>'+(((x.actual||0)-x.plan)>0?'+':'')+((x.actual||0)-x.plan)+'</td></tr>'}).join('');
   $('stepDone').innerHTML='<table id="stepTable"><tr><th>步骤</th><th>计划</th><th>实际</th><th>相差</th></tr>'+rows+'<tr><td><b>合计</b></td><td><b>'+tp+'</b></td><td><b>'+ta+'</b></td><td><b>'+((ta-tp)>0?'+':'')+(ta-tp)+'</b></td></tr></table>';return}
  $('stepNext').hidden=false;$('stepDone').innerHTML='';$('stepName').textContent='第'+(stepState.idx+1)+'步：'+st.name;
- const left=st.plan*60-(Date.now()-stepState.start)/1000,a=Math.abs(left);
+ const left=st.plan*60-((S.cur&&S.cur.pausedAt?S.cur.pausedAt:Date.now())-stepState.start)/1000,a=Math.abs(left);
  $('stepLeft').textContent=(left<0?'已超 ':'还剩 ')+Math.floor(a/60)+':'+String(Math.floor(a%60)).padStart(2,'0');
  $('stepList').innerHTML=stepState.steps.map((x,i)=>'<div class="note">'+(i<stepState.idx?'✓ ':i===stepState.idx?'▶ ':'· ')+esc(x.name)+' '+x.plan+'分钟</div>').join('');
- if(left<=0&&!stepState.rang){stepState.rang=true;remNotify('分步计划到点',st.name+' 时间到');flashScreen()}}
+ if(left<=0&&!stepState.rang&&!(S.cur&&S.cur.pausedAt)){stepState.rang=true;remNotify('分步计划到点',st.name+' 时间到');flashScreen()}}
 function startSteps(steps){stepState={steps,idx:0,start:Date.now(),rang:false,done:false,date:today()};X.stepPlan=stepState;saveX();
- run(()=>{const g=logPast([],'完成','switch');begin(steps[0].name,steps[0].plan,Date.now());return g});stepRender();$('stepSec').scrollIntoView({behavior:'smooth'})}
+ run(()=>{const g=logPast([],'完成','switch');begin(steps[0].name,steps[0].plan,Date.now(),{src:'step'});return g});stepRender();$('stepSec').scrollIntoView({behavior:'smooth'})}
 $('stepNext').onclick=()=>{if(!stepState||stepState.done)return;const now=Date.now();stepState.steps[stepState.idx].actual=Math.max(1,Math.round((now-stepState.start)/60000));
  if(stepState.idx>=stepState.steps.length-1){stepState.done=true;X.stepPlan=stepState;saveX();
    const summary=stepState.steps.map(x=>x.name+' 计划'+x.plan+'实际'+x.actual).join('；');
-   run(()=>{const g=logPast([],'完成','done');rec('分步计划对比：'+summary,now,now+60000,'完成',0,'misc');return g});stepRender();return}
+   run(()=>{const g=logPast([],'完成','done');rec('分步计划对比：'+summary,now,now+60000,'完成',0,'misc');afterFocusDone();return g});stepRender();return}
  stepState.idx++;stepState.start=now;stepState.rang=false;X.stepPlan=stepState;saveX();
- run(()=>{const g=logPast([],'完成','done');begin(stepState.steps[stepState.idx].name,stepState.steps[stepState.idx].plan,now);return g});stepRender()};
+ run(()=>{const g=logPast([],'完成','done');begin(stepState.steps[stepState.idx].name,stepState.steps[stepState.idx].plan,now,{src:'step'});return g});stepRender()};
 /* 开工时先问分步（可跳过） */
 const _goOrig=go;
 go=function(kind){if(kind==='next'&&!S.cur&&(!stepState||stepState.done)){pendingGo=()=>_goOrig(kind);
@@ -2365,7 +2413,7 @@ function brushRender(){$('brushOn').checked=!!X.brush.on;$('brushBody').hidden=!
 $('brushOn').onchange=e=>{X.brush.on=e.target.checked;saveX();brushRender();pop(X.brush.on?'刷视频模式开：做一件，刷一条':'刷视频模式关')};
 document.querySelectorAll('input[name=brushCat]').forEach(r=>r.onchange=()=>{X.brush.cat=r.value;saveX()});
 $('brushAiSave').onclick=()=>{X.brush.ai=$('brushAi').value.split(/\s+/).filter(x=>/^https?:\/\//.test(x));saveX();pop('AI清单已保存 '+X.brush.ai.length+' 条')};
-$('brushStart').onclick=()=>{const t=$('brushTask').value.trim();if(!t){pop('先写任务，或用转盘转一个');return}run(()=>{const g=S.cur?logPast([],'完成','switch'):0;begin(t,Math.max(1,+$('brushMin').value||5));return g});$('brushMsg').textContent='正在做：'+t+'，做完到点点确定解锁视频'};
+$('brushStart').onclick=()=>{const t=$('brushTask').value.trim();if(!t){pop('先写任务，或用转盘转一个');return}run(()=>{const g=S.cur?logPast([],'完成','switch'):0;begin(t,Math.max(1,+$('brushMin').value||5),Date.now(),{src:'brush'});return g});$('brushMsg').textContent='正在做：'+t+'，做完到点点确定解锁视频'};
 window.__brushUnlock=function(task){if(!X.brush.on)return;brushTaskDone=task||'任务';const list=X.brush.cat==='ai'?(X.brush.ai||[]).map(u=>({name:'AI视频',url:u})):EN_VIDS;if(!list.length){$('brushMsg').textContent='AI清单是空的，先把标AI的链接粘进来保存';return}const v=list[Math.floor(Math.random()*list.length)];const vid=$('brushVid');vid.hidden=false;vid.src=v.url;$('brushMsg').textContent='解锁一条：'+v.name+'（最长5分钟）';vid.play().catch(()=>{});clearTimeout(brushTimer);brushTimer=setTimeout(()=>brushFinish(v),5*60000);vid.onended=()=>brushFinish(v);vid.scrollIntoView({behavior:'smooth'})};
 function brushFinish(v){clearTimeout(brushTimer);const vid=$('brushVid');try{vid.pause()}catch(e){}vid.hidden=true;vid.removeAttribute('src');vid.load();const now=Date.now(),label=brushTaskDone+' + '+v.name;X.brush.groups=X.brush.groups||{};X.brush.groups[today()]=(X.brush.groups[today()]||[]).concat(label);saveX();run(()=>{rec('刷视频模式组：'+label,now,now+60000,'完成',0,'misc');return 0});$('brushMsg').textContent='这一组记好了。定下一个任务吧';$('brushTask').value='';brushRender();$('brushTask').focus()}
 brushRender();window.__dkBrush={unlock:window.__brushUnlock,render:brushRender};
@@ -2446,6 +2494,71 @@ $('schedReset').onclick=()=>{if(!confirm('确定从第1项重新开始排程吗�
 document.addEventListener('pointerdown',()=>{try{ctx()}catch(_){}},true);
 schedSave();schedRender();setInterval(schedTick,250);schedTick();
 window.__sched={state:()=>JSON.parse(JSON.stringify(sched)),complete:schedComplete,plus5:schedPlus5,tick:schedTick,test:SCHED_TEST};
+
+
+/* 单任务计时 v1223-1345：与主计时同一本账（S.cur），不另开平行计时 */
+function singleFmt(sec){const a=Math.abs(Math.round(sec));return (sec<0?'+':'')+Math.floor(a/60)+':'+pad(a%60)}
+function singleRender(){
+ const form=$('singleForm'),runBox=$('singleRun');if(!form||!runBox)return;
+ const c=S.cur,show=!!(c&&c.cat!=='reward'&&c.cat!=='rest'&&!c.fine&&(isFocusCur(c)||(!c.auto&&!S.scat)));
+ form.hidden=show;runBox.hidden=!show;
+ const note=$('singleIdleNote');
+ if(!show){if(note)note.textContent=scatSuppressed()?'连续任务进行中：下面零散 3 分钟已暂停，不弹窗、不重复记。':'';
+  return}
+ if(note)note.textContent='';
+ const left=c.set*60-(curNowMs(c)-c.start)/1000;
+ $('singleNow').textContent=(c.pausedAt?'已暂停：':'正在做：')+c.task;
+ const big=$('singleBig');big.textContent=singleFmt(left);big.classList.toggle('over',left<0);
+ $('singleNote').textContent='计划 '+c.set+' 分钟'+(c.pausedAt?' · 暂停中，时间不走':'')+' · 零散3分钟已暂停，不会来打扰';
+ $('singlePause').textContent=c.pausedAt?'继续 ▶':'暂停';
+}
+function singleStart(){
+ ctx();
+ const name=$('singleName').value.trim(),min=Number($('singleMin').value);
+ if(!name){pop('先写任务名字');$('singleName').focus();return}
+ if(!(min>0)){pop('写一下几分钟');$('singleMin').focus();return}
+ run(()=>{const g=S.cur?logPast([],'完成','switch'):0;begin(name,min,Date.now(),{src:'single'});return g});
+ singleRender();pop('开始：'+name+'，'+min+' 分钟 🌸');
+ $('singleSec').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function singlePauseToggle(){
+ const c=S.cur;if(!c)return;ctx();
+ if(c.pausedAt){const dur=Date.now()-c.pausedAt;c.start+=dur;c.pausedAt=0;
+  if(c.src==='step'&&typeof stepState!=='undefined'&&stepState&&!stepState.done){stepState.start+=dur;X.stepPlan=stepState;saveX()}
+  saveS();render();singleRender();pop('继续：'+c.task)}
+ else{c.pausedAt=Date.now();saveS();render();singleRender();pop('已暂停：'+c.task+'，时间不走')}
+}
+function singleAdd(n){
+ const c=S.cur;if(!c||c.cat==='reward')return;ctx();
+ const el=(curNowMs(c)-c.start)/60000;
+ c.set=Math.round((Math.max(c.set,el)+n)*100)/100;c.fired=0;delete FL[ok(c)];
+ saveS();render();singleRender();pop('加了 '+n+' 分钟，现在计划 '+c.set+' 分钟');
+}
+function singleSetRemain(){
+ const c=S.cur;if(!c)return;ctx();
+ const v=Number($('singleRemain').value);
+ if(!(v>0)){pop('写一下改成还剩几分钟');$('singleRemain').focus();return}
+ const el=(curNowMs(c)-c.start)/60000;
+ c.set=Math.round((el+v)*100)/100;c.fired=0;delete FL[ok(c)];
+ $('singleRemain').value='';saveS();render();singleRender();
+ pop('好，还剩 '+v+' 分钟');
+}
+function singleFinish(){
+ const c=S.cur;if(!c)return;ctx();closeOv();
+ const wasFocus=isFocusCur(c),name=c.task;
+ run(()=>{const g=logPast([],'完成','done');if(wasFocus)afterFocusDone();else begin(nextName(),0,Date.now(),{cont:1});return g});
+ singleRender();pop('完成：'+name+' 👏');
+}
+$('singleStart').onclick=singleStart;
+$('singleMin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();singleStart()}};
+$('singlePause').onclick=singlePauseToggle;
+$('singlePlus1').onclick=()=>singleAdd(1);
+$('singlePlus5').onclick=()=>singleAdd(5);
+$('singleSetRemain').onclick=singleSetRemain;
+$('singleRemain').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();singleSetRemain()}};
+$('singleDone').onclick=singleFinish;
+singleRender();
+window.__single={start:singleStart,pause:singlePauseToggle,add:singleAdd,setRemain:singleSetRemain,finish:singleFinish,render:singleRender,suppressed:scatSuppressed,external:externalFocus};
 
 }
 </script>
