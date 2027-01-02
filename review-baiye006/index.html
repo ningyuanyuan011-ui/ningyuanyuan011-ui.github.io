@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>百业006 审看（已有13+补选10）</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sage:#4E6E5D;--deep:#3F5C4D;--cream:#F3EEDC;--gold:#D4A24C}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--deep);color:var(--cream);overflow:hidden;font-family:"Noto Serif SC","Songti SC",serif;-webkit-tap-highlight-color:transparent}
+#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+#feed::-webkit-scrollbar{display:none}
+.clip{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:linear-gradient(180deg,var(--sage),var(--deep))}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent}
+.top{position:absolute;left:0;right:0;top:0;padding:calc(14px + env(safe-area-inset-top)) 16px 26px;background:linear-gradient(180deg,rgba(63,92,77,.88),transparent);pointer-events:none;z-index:2}
+.top h1{margin:0;font-size:19px;letter-spacing:.06em;font-weight:700}
+.top p{margin:4px 0 0;font-size:13px;color:rgba(243,238,220,.75);letter-spacing:.04em}
+.badge{position:absolute;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:3;border:1px solid rgba(212,162,76,.75);background:rgba(63,92,77,.72);color:var(--cream);border-radius:999px;padding:6px 12px;font-size:13px;letter-spacing:.05em;cursor:pointer;font-family:inherit}
+.badge:active{background:var(--gold);color:var(--deep)}
+.tag{position:absolute;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2;font-size:12px;color:rgba(243,238,220,.8);background:rgba(63,92,77,.55);border-radius:999px;padding:5px 10px;pointer-events:none}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(243,238,220,.16);z-index:4}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.toast{position:fixed;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(63,92,77,.92);border:1px solid var(--gold);color:var(--cream);border-radius:999px;padding:8px 16px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
+.toast.show{opacity:1}
+.hint{position:absolute;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom));text-align:center;font-size:12px;color:rgba(243,238,220,.55);pointer-events:none;z-index:2}
+</style></head>
+<body>
+<div id="feed"></div>
+<div class="toast" id="toast">链接已复制</div>
+<script>
+const CLIPS = [{"id": "by006-01", "src": "https://drive.usercontent.google.com/download?id=1SefxNeAj4XYZDrO40gYblywrUintDzED&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 01 / 13 · 共23段审看", "badge": "已有 01", "tag": "已有段"}, {"id": "by006-02", "src": "https://drive.usercontent.google.com/download?id=12FOziiH3WxB8v6ljkOxF9n5JOCCP6Sti&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 02 / 13 · 共23段审看", "badge": "已有 02", "tag": "已有段"}, {"id": "by006-03", "src": "https://drive.usercontent.google.com/download?id=1uLAnW1tNyFuwXWj7s6Jj0JmbR_In5v1u&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 03 / 13 · 共23段审看", "badge": "已有 03", "tag": "已有段"}, {"id": "by006-04", "src": "https://drive.usercontent.google.com/download?id=1g_7VsILx1Ei_nDU32v8nAhijwuM1RcmF&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 04 / 13 · 共23段审看", "badge": "已有 04", "tag": "已有段"}, {"id": "by006-05", "src": "https://drive.usercontent.google.com/download?id=1YZmiCLK438gpqJkOnWPIDuH_rykBwFvE&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 05 / 13 · 共23段审看", "badge": "已有 05", "tag": "已有段"}, {"id": "by006-06", "src": "https://drive.usercontent.google.com/download?id=1Ka5x3ReCyLySr3YUkZLpG4SempiTuvEb&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 06 / 13 · 共23段审看", "badge": "已有 06", "tag": "已有段"}, {"id": "by006-07", "src": "https://drive.usercontent.google.com/download?id=1gGIS8caWm9uFfe1wr3n3UGvBcwLXuxt4&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 07 / 13 · 共23段审看", "badge": "已有 07", "tag": "已有段"}, {"id": "by006-08", "src": "https://drive.usercontent.google.com/download?id=12JuHIPRA4rlkWv0Cz8Qxq2qzo1yOR-lF&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 08 / 13 · 共23段审看", "badge": "已有 08", "tag": "已有段"}, {"id": "by006-09", "src": "https://drive.usercontent.google.com/download?id=1T2pc0_5ApmQNuOjsiN3TAPv41aurLV7c&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 09 / 13 · 共23段审看", "badge": "已有 09", "tag": "已有段"}, {"id": "by006-10", "src": "https://drive.usercontent.google.com/download?id=1Vrc7M_C1KSYFt9JTGfXlg6pwXst08s90&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 10 / 13 · 共23段审看", "badge": "已有 10", "tag": "已有段"}, {"id": "by006-11", "src": "https://drive.usercontent.google.com/download?id=1iU_JuV-oUBmFvCt9oYaL6kPqjGnMdqUp&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 11 / 13 · 共23段审看", "badge": "已有 11", "tag": "已有段"}, {"id": "by006-12", "src": "https://drive.usercontent.google.com/download?id=1pU5VURXidQoAdbRR8mchpwFyph79LV0x&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 12 / 13 · 共23段审看", "badge": "已有 12", "tag": "已有段"}, {"id": "by006-13", "src": "https://drive.usercontent.google.com/download?id=1oBIjt4rx1yjNzPVGXNnNiPBcwgtAigGR&export=download&confirm=t", "title": "百业经 · 百业006", "sub": "已有段 13 / 13 · 共23段审看", "badge": "已有 13", "tag": "已有段"}, {"id": "by006bu-01", "src": "https://drive.usercontent.google.com/download?id=1bZJx7I_RuXA217eNRqEO3TsjJQZ9Epcc&export=download&confirm=t", "title": "百业经 · 百业006补", "sub": "补选段 01 / 10 · 共23段审看", "badge": "补选 01", "tag": "补选段"}, {"id": "by006bu-02", "src": "https://drive.usercontent.google.com/download?id=16IunDcCjVoc4KO_JorEIMQ4cRw7in_NX&export=download&confirm=t", "title": "百业经 · 百业006补", "sub": "补选段 02 / 10 · 共23段审看", "badge": "补选 02", "tag": "补选段"}, {"id": "by006bu-03", "src": "https://drive.usercontent.google.com/download?id=1TtT73FXO7g3LqbLTHI98Y-TpEweL1W6s&export=download&confirm=t", "title": "百业经 · 百业006补", "sub": "补选段 03 / 10 · 共23段审看", "badge": "补选 03", "tag": "补选段"}, {"id": "by006bu-04", "src": "https://drive.usercontent.google.com/download?id=1H6ghxDeEXH_UbA8SuzNJOdrrFqvjP4G7&export=download&confirm=t", "title": "百业经 · 百业006补", "sub": "补选段 04 / 10 · 共23段审看", "badge": "补选 04", "tag": "补选段"}, {"id": "by006bu-05", "src": "https://drive.usercontent.google.com/download?id=11BnpmSir3iAZvLFVYRBmpwHzF971Y7RP&export=download&confirm=t", "title": "百业经 · 百业006补", "sub": "补选段 05 / 10 · 共23段审看", "badge": "补选 05", "tag": "补选段"}, {"id": "by006bu-06", "src": "https://drive.usercontent.google.com/download?id=1mbHZ76ze8EZYd7MjdDRcnjH4-IXOmU8c&export=download&confirm=t", "title": "百业经 · 百业006补", "sub": "补选段 06 / 10 · 共23段审看", "badge": "补选 06", "tag": "补选段"}, {"id": "by006bu-07", "src": "https://drive.usercontent.google.com/download?id=1kLb0yuNECC1qy05LYTS_AGkFXARse9RK&export=download&confirm=t", "title": "百业经 · 百业006补", "sub": "补选段 07 / 10 · 共23段审看", "badge": "补选 07", "tag": "补选段"}, {"id": "by006bu-08", "src": "https://drive.usercontent.google.com/download?id=1Hipx3AYnRrGohotnoJb_Adi_cylxltLa&export=download&confirm=t", "title": "百业经 · 百业006补", "sub": "补选段 08 / 10 · 共23段审看", "badge": "补选 08", "tag": "补选段"}, {"id": "by006bu-09", "src": "https://drive.usercontent.google.com/download?id=1AASWT0pMJgs1dIYiFuSF1epZwjM2Rnh9&export=download&confirm=t", "title": "百业经 · 百业006补", "sub": "补选段 09 / 10 · 共23段审看", "badge": "补选 09", "tag": "补选段"}, {"id": "by006bu-10", "src": "https://drive.usercontent.google.com/download?id=1Q1WE8RVn_fJx8hjBYjmrxCrBM4-IrabS&export=download&confirm=t", "title": "百业经 · 百业006补", "sub": "补选段 10 / 10 · 共23段审看", "badge": "补选 10", "tag": "补选段"}];
+const feed=document.getElementById('feed'),toast=document.getElementById('toast');
+CLIPS.forEach((c,i)=>{
+  const s=document.createElement('section');s.className='clip';s.id=c.id;s.dataset.i=i;
+  s.innerHTML=`<video playsinline preload="none" data-src="${c.src}"></video>
+  <div class="top"><h1>${c.title}</h1><p>${c.sub}</p></div>
+  ${i===0?'<div class="hint">上滑看下一段 · 点画面暂停/继续</div>':''}
+  <button class="badge" aria-label="复制本段链接">${c.badge}</button>
+  <div class="tag">${c.tag}</div>
+  <div class="bar"><i></i></div>`;
+  feed.appendChild(s);
+});
+const clips=[...document.querySelectorAll('.clip')];
+let cur=-1;
+function load(i){ if(i<0||i>=clips.length)return; const v=clips[i].querySelector('video');
+  if(!v.src&&v.dataset.src){v.src=v.dataset.src;v.preload='auto';} }
+function play(i){ clips.forEach((s,j)=>{const v=s.querySelector('video');
+    if(j===i){load(i);load(i+1);v.play().catch(()=>{});} else if(!v.paused){v.pause();} }); }
+function setCur(i){ if(i===cur)return; cur=i;
+  history.replaceState(null,'','#'+CLIPS[i].id); play(i); }
+const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting&&e.intersectionRatio>0.6) setCur(+e.target.dataset.i); });},{root:feed,threshold:[0.6]});
+clips.forEach(s=>io.observe(s));
+clips.forEach((s,i)=>{ const v=s.querySelector('video'),bar=s.querySelector('.bar i');
+  v.addEventListener('timeupdate',()=>{ if(v.duration) bar.style.width=(v.currentTime/v.duration*100)+'%'; });
+  v.addEventListener('ended',()=>{ if(i+1<clips.length) clips[i+1].scrollIntoView({behavior:'smooth'}); });
+  s.addEventListener('click',e=>{ if(e.target.closest('.badge'))return;
+    if(v.paused) v.play().catch(()=>{}); else v.pause(); });
+  s.querySelector('.badge').addEventListener('click',async()=>{
+    const url=location.origin+location.pathname+'#'+CLIPS[i].id;
+    try{ await navigator.clipboard.writeText(url); }
+    catch(_){ const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove(); }
+    toast.textContent='已复制 '+CLIPS[i].badge+' 链接'; toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'),1600); });
+});
+function goHash(){ const id=location.hash.slice(1); const i=CLIPS.findIndex(c=>c.id===id);
+  const t=i>=0?i:0; clips[t].scrollIntoView(); setCur(t); }
+window.addEventListener('hashchange',goHash);
+goHash();
+</script></body></html>
